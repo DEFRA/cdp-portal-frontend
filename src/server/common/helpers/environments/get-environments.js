@@ -35,7 +35,11 @@ export function getEnvironmentsThatNeed(userScopes) {
   )
 }
 
-export const changeRequestEnvironments = [
-  environments.infraDev,
-  environments.prod
-]
+// When ServiceNow change requests went live per environment. Deployments created before it never had one, so they
+// show no Change Record badge rather than a failed one.
+export const changeRequestsFrom = {
+  [environments.infraDev]: '2026-10-23T00:00:00Z',
+  [environments.prod]: '2026-10-23T00:00:00Z'
+}
+
+export const changeRequestEnvironments = Object.keys(changeRequestsFrom)

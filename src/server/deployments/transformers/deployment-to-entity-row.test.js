@@ -40,8 +40,8 @@ describe('#deploymentToEntityRow', () => {
             .replace(/\s+/g, ' ')
             .trim()
         },
-        changeRecordClass: 'govuk-tag--red',
-        changeRecordText: 'Not Requested',
+        changeRecordClass: undefined,
+        changeRecordText: '- - -',
         deploymentId: '3c439dc3-014f-47ef-9433-57ef0a10d8aa',
         environment: 'dev',
         isOwner: true,
@@ -65,8 +65,8 @@ describe('#deploymentToEntityRow', () => {
         versionRow: {
           html: expect.any(String)
         },
-        changeRecordClass: 'govuk-tag--red',
-        changeRecordText: 'Not Requested',
+        changeRecordClass: undefined,
+        changeRecordText: '- - -',
         deploymentId: undefined,
         environment: 'test',
         isOwner: true,
@@ -90,8 +90,8 @@ describe('#deploymentToEntityRow', () => {
         versionRow: {
           html: expect.any(String)
         },
-        changeRecordClass: 'govuk-tag--red',
-        changeRecordText: 'Not Requested',
+        changeRecordClass: undefined,
+        changeRecordText: '- - -',
         deploymentId: 'a7278885-b997-460f-8d4b-c78dec20ccea',
         environment: 'management',
         isOwner: true,
@@ -115,8 +115,8 @@ describe('#deploymentToEntityRow', () => {
         versionRow: {
           html: expect.any(String)
         },
-        changeRecordClass: 'govuk-tag--red',
-        changeRecordText: 'Not Requested',
+        changeRecordClass: undefined,
+        changeRecordText: '- - -',
         deploymentId: '79d0c642-6758-40c3-af35-ba22697d33cf',
         environment: 'dev',
         isOwner: false,
@@ -140,8 +140,8 @@ describe('#deploymentToEntityRow', () => {
         versionRow: {
           html: expect.any(String)
         },
-        changeRecordClass: 'govuk-tag--red',
-        changeRecordText: 'Not Requested',
+        changeRecordClass: undefined,
+        changeRecordText: '- - -',
         deploymentId: 'd209be38-adc7-4a53-a1d4-3d6b2b33d4a7',
         environment: 'management',
         isOwner: true,
