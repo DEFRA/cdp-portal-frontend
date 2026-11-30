@@ -40,6 +40,7 @@ describe('#deploymentToEntityRow', () => {
             .replace(/\s+/g, ' ')
             .trim()
         },
+        hasChangeRecord: false,
         changeRecordClass: undefined,
         changeRecordRetryable: false,
         changeRecordText: '- - -',
@@ -66,6 +67,7 @@ describe('#deploymentToEntityRow', () => {
         versionRow: {
           html: expect.any(String)
         },
+        hasChangeRecord: false,
         changeRecordClass: undefined,
         changeRecordRetryable: false,
         changeRecordText: '- - -',
@@ -92,6 +94,7 @@ describe('#deploymentToEntityRow', () => {
         versionRow: {
           html: expect.any(String)
         },
+        hasChangeRecord: false,
         changeRecordClass: undefined,
         changeRecordRetryable: false,
         changeRecordText: '- - -',
@@ -118,6 +121,7 @@ describe('#deploymentToEntityRow', () => {
         versionRow: {
           html: expect.any(String)
         },
+        hasChangeRecord: false,
         changeRecordClass: undefined,
         changeRecordRetryable: false,
         changeRecordText: '- - -',
@@ -144,6 +148,7 @@ describe('#deploymentToEntityRow', () => {
         versionRow: {
           html: expect.any(String)
         },
+        hasChangeRecord: false,
         changeRecordClass: undefined,
         changeRecordRetryable: false,
         changeRecordText: '- - -',
@@ -166,5 +171,19 @@ describe('#deploymentToEntityRow', () => {
         version: '0.83.0'
       }
     ])
+  })
+
+  test('Shows the change record the backend worked out', () => {
+    expect(
+      deploymentToEntityRow({
+        ...deploymentsWithTeams[0],
+        changeRecord: { state: 'failed', retryable: true }
+      })
+    ).toMatchObject({
+      hasChangeRecord: true,
+      changeRecordText: 'Failed',
+      changeRecordClass: 'govuk-tag--orange',
+      changeRecordRetryable: true
+    })
   })
 })

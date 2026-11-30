@@ -12,7 +12,6 @@ import {
   renderIcon
 } from '../../common/helpers/nunjucks/render-component.js'
 import { renderTag } from '../../common/helpers/view/render-tag.js'
-import { changeRequestEnvironments } from '#server/common/helpers/environments/get-environments.js'
 import { formatChangeRecord } from '#server/deployments/helpers/format-change-record.js'
 
 const instanceIcon = (classes) =>
@@ -100,10 +99,9 @@ export function transformDeploymentToSummary(
       })
     )
 
-  const showChangeRecords = changeRequestEnvironments.includes(
-    deployment.environment
-  )
-  const changeRecord = formatChangeRecord(deployment)
+  // Only environments with change requests have a Change Record
+  const showChangeRecords = Boolean(deployment.changeRecord)
+  const changeRecord = formatChangeRecord(deployment.changeRecord)
   const retryForm =
     canRetryChangeRecord && changeRecord.retryable
       ? `<form method="post" class="govuk-!-margin-left-2"

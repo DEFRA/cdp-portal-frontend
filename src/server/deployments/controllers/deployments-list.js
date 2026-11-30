@@ -18,7 +18,6 @@ import {
   userIdValidation
 } from '@defra/cdp-validation-kit'
 import { fetchServices } from '../../common/helpers/fetch/fetch-entities.js'
-import { changeRequestEnvironments } from '#server/common/helpers/environments/get-environments.js'
 import { getUserTeamsUnexpanded } from '#server/common/helpers/user/get-users-teams.js'
 import { stringify } from 'qs'
 
@@ -125,18 +124,17 @@ export const deploymentsListController = {
 
       return rowBuilderMap[entity.kind](entity)
     }
-    const showChangeRecords = changeRequestEnvironments.includes(environment)
+    const entityRows = deploymentsWithTeams?.map(rowBuilder) ?? []
+    // Only environments with change requests have a Change Record, and the list shows one environment
+    const showChangeRecords = entityRows.some((row) => row.hasChangeRecord)
     const isAdmin = request.userIsAdmin()
-    const rows =
-      deploymentsWithTeams?.map(rowBuilder).map((row) => ({
-        ...row,
-        showChangeRecords,
-        // Opens the deployment page, where the Retry button is. The backend checks ownership again
-        canRetryChangeRecord:
-          showChangeRecords &&
-          row.changeRecordRetryable === true &&
-          (row.isOwner || isAdmin)
-      })) ?? []
+    const rows = entityRows.map((row) => ({
+      ...row,
+      showChangeRecords,
+      // Opens the deployment page, where the Retry button is. The backend checks ownership again
+      canRetryChangeRecord:
+        row.changeRecordRetryable === true && (row.isOwner || isAdmin)
+    }))
 
     return h.view('deployments/views/list', {
       pageTitle: `${formattedEnvironment} microservice deployments and database updates`,

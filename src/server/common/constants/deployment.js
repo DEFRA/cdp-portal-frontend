@@ -10,13 +10,3 @@ export const deploymentStatus = {
   failed: 'failed',
   undeployed: 'undeployed'
 }
-
-/**
- * @type {{requested: string, pending: string, created: string, failed: string}}
- */
-export const changeRequestStatus = {
-  requested: 'requested',
-  pending: 'pending',
-  created: 'created',
-  failed: 'failed'
-}
