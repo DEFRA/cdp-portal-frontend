@@ -26,7 +26,7 @@ const isProduction = config.get('isProduction')
 /**
  * @satisfies {import('@hapi/hapi').Plugin}
  */
-const contentSecurityPolicy = {
+export const contentSecurityPolicy = {
   plugin: Blankie,
   options: {
     defaultSrc: ['self'],
@@ -40,5 +40,3 @@ const contentSecurityPolicy = {
     generateNonces: false
   }
 }
-
-export { contentSecurityPolicy }
