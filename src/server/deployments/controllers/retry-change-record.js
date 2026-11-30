@@ -4,6 +4,7 @@ import { orderedEnvironments } from '@defra/cdp-validation-kit'
 
 import { config } from '#config/config.js'
 import { sessionNames } from '#server/common/constants/session-names.js'
+import { allEnvironmentsOnlyForAdmin } from '#server/common/helpers/ext/all-environments-only-for-admin.js'
 
 const portalBackendUrl = config.get('portalBackendUrl')
 
@@ -14,6 +15,9 @@ export const retryChangeRecordController = {
     id: 'post:deployments/{environment}/{deploymentId}/change-record/retry',
     auth: {
       mode: 'required'
+    },
+    ext: {
+      onPostAuth: [allEnvironmentsOnlyForAdmin]
     },
     validate: {
       params: Joi.object({
@@ -32,12 +36,12 @@ export const retryChangeRecordController = {
 
     try {
       await request.authedFetchJson(
-        `${portalBackendUrl}/entities/${service}/deployments/${deploymentId}/servicenow-change-request/retry`,
+        `${portalBackendUrl}/entities/${encodeURIComponent(service)}/deployments/${encodeURIComponent(deploymentId)}/servicenow-change-request/retry`,
         { method: 'post' }
       )
 
       request.yar.flash(sessionNames.notifications, {
-        text: 'Retrying the change request. Its status shows in Change Record.',
+        text: 'Retrying the change request. Refresh the page to see its status.',
         type: 'success'
       })
 

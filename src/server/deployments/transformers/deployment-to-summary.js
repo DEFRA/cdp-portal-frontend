@@ -12,6 +12,7 @@ import {
   renderIcon
 } from '../../common/helpers/nunjucks/render-component.js'
 import { renderTag } from '../../common/helpers/view/render-tag.js'
+import { buildPostButton } from '#server/common/helpers/view/build-post-button.js'
 import { formatChangeRecord } from '#server/deployments/helpers/format-change-record.js'
 
 const instanceIcon = (classes) =>
@@ -104,14 +105,22 @@ export function transformDeploymentToSummary(
   const changeRecord = formatChangeRecord(deployment.changeRecord)
   const retryForm =
     canRetryChangeRecord && changeRecord.retryable
-      ? `<form method="post" class="govuk-!-margin-left-2"
-            action="/deployments/${deployment.environment}/${deployment.cdpDeploymentId}/change-record/retry">
-          <input type="hidden" name="csrfToken" value="${csrfToken}" />
-          <input type="hidden" name="service" value="${deployment.service}" />
-          <button type="submit" class="govuk-button app-button app-button--small app-button--secondary govuk-!-margin-bottom-0"
-                  data-module="govuk-button" data-prevent-double-click="true"
-                  data-testid="app-change-record-retry-button">Retry change request</button>
-        </form>`
+      ? buildPostButton({
+          action: `/deployments/${deployment.environment}/${deployment.cdpDeploymentId}/change-record/retry`,
+          text: 'Retry change request',
+          csrf: csrfToken,
+          classes: [
+            'govuk-button',
+            'app-button',
+            'app-button--small',
+            'app-button--secondary',
+            'govuk-!-margin-bottom-0'
+          ],
+          formClasses: ['govuk-!-margin-left-2'],
+          hiddenFields: { service: deployment.service },
+          preventDoubleClick: true,
+          dataTestId: 'app-change-record-retry-button'
+        })
       : ''
   const changeRecordValue = changeRecord.class
     ? {
