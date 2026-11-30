@@ -21,6 +21,8 @@ const grafanaDomains = [
   )
 ]
 
+const isProduction = config.get('isProduction')
+
 /**
  * @satisfies {import('@hapi/hapi').Plugin}
  */
@@ -34,6 +36,7 @@ const contentSecurityPolicy = {
     styleSrc: ['self', 'unsafe-inline'],
     imgSrc: ['self'],
     frameSrc: ['self', ...terminalProxyDomains, ...grafanaDomains],
+    ...(isProduction ? {} : { workerSrc: ['self', 'blob:'] }), // Vite worker
     generateNonces: false
   }
 }
