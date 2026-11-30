@@ -32,6 +32,7 @@ function deploymentToEntityRow(deployment) {
     statusClass: provideDeploymentStatusClassname(status),
     changeRecordText: changeRequest.text,
     changeRecordClass: changeRequest.class,
+    changeRecordRetryable: changeRequest.retryable ?? false,
     teams: deployment.teams,
     by: sanitiseUser(deployment.user?.displayName),
     started: deployment.created

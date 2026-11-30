@@ -86,7 +86,10 @@ function buildInstanceStatus(deployment) {
   }, '')
 }
 
-export function transformDeploymentToSummary(deployment) {
+export function transformDeploymentToSummary(
+  deployment,
+  { canRetryChangeRecord = false, csrfToken } = {}
+) {
   const teams = deployment?.teams
     ?.filter((team) => team.teamId)
     ?.map((team) =>
@@ -101,13 +104,25 @@ export function transformDeploymentToSummary(deployment) {
     deployment.environment
   )
   const changeRecord = formatChangeRecord(deployment)
+  const retryForm =
+    canRetryChangeRecord && changeRecord.retryable
+      ? `<form method="post" class="govuk-!-margin-left-2"
+            action="/deployments/${deployment.environment}/${deployment.cdpDeploymentId}/change-record/retry">
+          <input type="hidden" name="csrfToken" value="${csrfToken}" />
+          <input type="hidden" name="service" value="${deployment.service}" />
+          <button type="submit" class="govuk-button app-button app-button--small app-button--secondary govuk-!-margin-bottom-0"
+                  data-module="govuk-button" data-prevent-double-click="true"
+                  data-testid="app-change-record-retry-button">Retry change request</button>
+        </form>`
+      : ''
   const changeRecordValue = changeRecord.class
     ? {
-        html: `<div class="app-!-layout-centered">
+        html: `<div class="app-!-layout-centered" id="change-record">
               ${renderTag({
                 text: changeRecord.text,
                 classes: `app-tag ${changeRecord.class}`
               })}
+              ${retryForm}
             </div>`
       }
     : { text: changeRecord.text }

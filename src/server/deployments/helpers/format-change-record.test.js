@@ -78,7 +78,8 @@ describe('#formatChangeRecord', () => {
       )
     ).toEqual({
       text: 'Failed',
-      class: 'govuk-tag--orange'
+      class: 'govuk-tag--orange',
+      retryable: true
     })
   })
 
@@ -108,6 +109,20 @@ describe('#formatChangeRecord', () => {
     expect(
       formatChangeRecord(completedDeployment({ created: minutesAgo(26 * 60) }))
     ).toMatchObject({ text: 'Failed' })
+  })
+
+  test('Counts the reply window from the latest request after a Retry', () => {
+    expect(
+      formatChangeRecord(
+        completedDeployment({
+          created: minutesAgo(3 * 24 * 60),
+          serviceNowChangeRequest: {
+            status: 'requested',
+            requestedAt: minutesAgo(1)
+          }
+        })
+      )
+    ).toEqual({ text: 'Attempt 1', class: 'app-tag--purple' })
   })
 
   test('Shows Not Requested when the deployment itself failed', () => {

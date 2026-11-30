@@ -126,10 +126,17 @@ export const deploymentsListController = {
       return rowBuilderMap[entity.kind](entity)
     }
     const showChangeRecords = changeRequestEnvironments.includes(environment)
+    const isAdmin = request.userIsAdmin()
     const rows =
-      deploymentsWithTeams
-        ?.map(rowBuilder)
-        .map((row) => ({ ...row, showChangeRecords })) ?? []
+      deploymentsWithTeams?.map(rowBuilder).map((row) => ({
+        ...row,
+        showChangeRecords,
+        // Opens the deployment page, where the Retry button is. The backend checks ownership again
+        canRetryChangeRecord:
+          showChangeRecords &&
+          row.changeRecordRetryable === true &&
+          (row.isOwner || isAdmin)
+      })) ?? []
 
     return h.view('deployments/views/list', {
       pageTitle: `${formattedEnvironment} microservice deployments and database updates`,

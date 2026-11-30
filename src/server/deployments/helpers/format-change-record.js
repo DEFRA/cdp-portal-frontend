@@ -12,7 +12,8 @@ const serviceDeploymentCompleted = 'SERVICE_DEPLOYMENT_COMPLETED'
 
 const notApplicable = { text: noValue }
 const pending = { text: 'Pending', class: 'app-tag--purple' }
-const failed = { text: 'Failed', class: 'govuk-tag--orange' }
+// Nothing automatic will create the change request any more, so the tenant can retry
+const failed = { text: 'Failed', class: 'govuk-tag--orange', retryable: true }
 const notRequested = { text: 'Not Requested', class: 'govuk-tag--red' }
 
 function attemptBadge(number, maxAttempts) {
@@ -57,6 +58,8 @@ function badgeBeforeChangeRequest(deployment) {
 
 function badgeForChangeRequest(changeRequest, created) {
   const { status, changeRequestNumber, attempt, maxAttempts } = changeRequest
+  // After a Retry the reply window counts from the new request, not from the deployment
+  const sentAt = changeRequest.requestedAt ?? created
 
   switch (status) {
     case changeRequestStatus.created:
@@ -66,10 +69,10 @@ function badgeForChangeRequest(changeRequest, created) {
       return failed
 
     case changeRequestStatus.requested:
-      return isWithinReplyWindow(created) ? attemptBadge(1) : failed
+      return isWithinReplyWindow(sentAt) ? attemptBadge(1) : failed
 
     case changeRequestStatus.pending:
-      if (!isWithinReplyWindow(created)) {
+      if (!isWithinReplyWindow(sentAt)) {
         return failed
       }
       return attemptBadge(attempt + 1, maxAttempts)

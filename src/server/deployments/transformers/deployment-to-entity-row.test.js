@@ -41,6 +41,7 @@ describe('#deploymentToEntityRow', () => {
             .trim()
         },
         changeRecordClass: undefined,
+        changeRecordRetryable: false,
         changeRecordText: '- - -',
         deploymentId: '3c439dc3-014f-47ef-9433-57ef0a10d8aa',
         environment: 'dev',
@@ -66,6 +67,7 @@ describe('#deploymentToEntityRow', () => {
           html: expect.any(String)
         },
         changeRecordClass: undefined,
+        changeRecordRetryable: false,
         changeRecordText: '- - -',
         deploymentId: undefined,
         environment: 'test',
@@ -91,6 +93,7 @@ describe('#deploymentToEntityRow', () => {
           html: expect.any(String)
         },
         changeRecordClass: undefined,
+        changeRecordRetryable: false,
         changeRecordText: '- - -',
         deploymentId: 'a7278885-b997-460f-8d4b-c78dec20ccea',
         environment: 'management',
@@ -116,6 +119,7 @@ describe('#deploymentToEntityRow', () => {
           html: expect.any(String)
         },
         changeRecordClass: undefined,
+        changeRecordRetryable: false,
         changeRecordText: '- - -',
         deploymentId: '79d0c642-6758-40c3-af35-ba22697d33cf',
         environment: 'dev',
@@ -141,6 +145,7 @@ describe('#deploymentToEntityRow', () => {
           html: expect.any(String)
         },
         changeRecordClass: undefined,
+        changeRecordRetryable: false,
         changeRecordText: '- - -',
         deploymentId: 'd209be38-adc7-4a53-a1d4-3d6b2b33d4a7',
         environment: 'management',
