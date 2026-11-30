@@ -118,6 +118,7 @@
             {% call govukFieldset() %}
 
               {{ appAutocomplete({
+                nonce: nonce,
                 id: "auto-test-run-test-suite",
                 name: "testSuite",
                 label: {
