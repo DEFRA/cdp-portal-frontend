@@ -28,12 +28,12 @@ const contentSecurityPolicy = {
   plugin: Blankie,
   options: {
     defaultSrc: ['self'],
-    fontSrc: ['self', 'data:'],
-    connectSrc: ['self', 'data:', 'ws:'],
-    scriptSrc: ['self', 'data:', 'unsafe-inline'],
-    styleSrc: ['self', 'data:', 'unsafe-inline'],
-    imgSrc: ['self', 'data:'],
-    frameSrc: ['self', 'data:', ...terminalProxyDomains, ...grafanaDomains],
+    fontSrc: ['self'],
+    connectSrc: ['self', 'ws:'],
+    scriptSrc: ['self', 'unsafe-inline'],
+    styleSrc: ['self', 'unsafe-inline'],
+    imgSrc: ['self'],
+    frameSrc: ['self', ...terminalProxyDomains, ...grafanaDomains],
     generateNonces: false
   }
 }
