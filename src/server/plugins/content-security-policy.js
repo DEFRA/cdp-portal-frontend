@@ -30,8 +30,8 @@ const contentSecurityPolicy = {
     defaultSrc: ['self'],
     fontSrc: ['self', 'data:'],
     connectSrc: ['self', 'data:', 'ws:'],
-    scriptSrc: ['self', 'data:', 'unsafe-inline', 'https://cdn.jsdelivr.net'],
-    styleSrc: ['self', 'data:', 'unsafe-inline', 'https://cdn.jsdelivr.net'],
+    scriptSrc: ['self', 'data:', 'unsafe-inline'],
+    styleSrc: ['self', 'data:', 'unsafe-inline'],
     imgSrc: ['self', 'data:'],
     frameSrc: ['self', 'data:', ...terminalProxyDomains, ...grafanaDomains],
     generateNonces: false
