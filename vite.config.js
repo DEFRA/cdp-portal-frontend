@@ -31,6 +31,7 @@ export default defineConfig({
     outDir: '.public',
     manifest: true,
     copyPublicDir: false,
+    assetsInlineLimit: 0,
     rolldownOptions: {
       input: {
         htmlAssets: 'src/client/assets.html',
