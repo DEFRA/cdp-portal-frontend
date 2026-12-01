@@ -21,7 +21,7 @@ const grafanaDomains = [
   )
 ]
 
-const isProduction = process.env.ENVIRONMENT === 'production'
+const isProduction = config.get('isProduction')
 const isTest = process.env.ENVIRONMENT === 'test'
 
 /**
