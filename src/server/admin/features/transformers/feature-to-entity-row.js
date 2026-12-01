@@ -1,6 +1,4 @@
-import { noValue } from '#server/common/constants/no-value.js'
-
-export function featureToEntityRow(feature) {
+function featureToEntityRow(feature) {
   const actionClasses = ['app-button--small']
 
   if (feature.active) {
@@ -15,10 +13,11 @@ export function featureToEntityRow(feature) {
       },
       {
         headers: 'url',
-        // Flags (e.g. servicenow-down) have no URL: they don't disable a page
-        entity: feature.url
-          ? { kind: 'link', value: feature.url, url: feature.url }
-          : { kind: 'text', value: noValue }
+        entity: {
+          kind: 'link',
+          value: feature.url,
+          url: feature.url
+        }
       },
       {
         headers: 'status',
@@ -40,3 +39,5 @@ export function featureToEntityRow(feature) {
     ]
   }
 }
+
+export { featureToEntityRow }
