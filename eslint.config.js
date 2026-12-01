@@ -22,7 +22,8 @@ const customIgnores = [
   '.vite/setup-files.js',
   '*.config.*',
   'vite.config.*',
-  'vitest.config.*'
+  'vitest.config.*',
+  'public/mockServiceWorker.js'
 ]
 
 export default [
