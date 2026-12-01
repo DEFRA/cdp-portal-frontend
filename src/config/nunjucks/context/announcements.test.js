@@ -207,17 +207,22 @@ describe('#getAnnouncements', () => {
       announcements
         .map(({ html }) => stripHtml(html))
         .find((text) => text.startsWith('ServiceNow'))
+    const listRoute = '/deployments/{environment}'
+    const deploymentRoute = '/deployments/{environment}/{deploymentId}'
 
     test('Shows on infra-dev and prod deployment pages while the flag is on', async () => {
       isFeatureToggleActive.mockResolvedValue(true)
 
-      for (const path of [
-        '/deployments/prod',
-        '/deployments/prod/3c439dc3',
-        '/deployments/infra-dev'
+      for (const request of [
+        { route: { path: listRoute }, params: { environment: 'prod' } },
+        {
+          route: { path: deploymentRoute },
+          params: { environment: 'prod', deploymentId: '3c439dc3' }
+        },
+        { route: { path: listRoute }, params: { environment: 'infra-dev' } }
       ]) {
         const announcements = await getAnnouncements({
-          request: { path },
+          request,
           userSession: null,
           isInternetExplorer: false
         })
@@ -233,7 +238,10 @@ describe('#getAnnouncements', () => {
       isFeatureToggleActive.mockResolvedValue(false)
 
       const announcements = await getAnnouncements({
-        request: { path: '/deployments/prod' },
+        request: {
+          route: { path: listRoute },
+          params: { environment: 'prod' }
+        },
         userSession: null,
         isInternetExplorer: false
       })
@@ -244,13 +252,18 @@ describe('#getAnnouncements', () => {
     test('Not looked up on other pages', async () => {
       isFeatureToggleActive.mockClear()
 
-      for (const path of [
-        '/deployments/dev',
-        '/deployments/database-updates/prod/1',
-        '/services'
+      for (const request of [
+        { route: { path: listRoute }, params: { environment: 'dev' } },
+        {
+          route: {
+            path: '/deployments/database-updates/{environment}/{migrationId}'
+          },
+          params: { environment: 'prod', migrationId: '1' }
+        },
+        { route: { path: '/services' }, params: {} }
       ]) {
         await getAnnouncements({
-          request: { path },
+          request,
           userSession: null,
           isInternetExplorer: false
         })

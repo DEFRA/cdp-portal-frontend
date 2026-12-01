@@ -118,11 +118,15 @@ export async function getAnnouncements({
 
 // Deployment lists and pages in the environments with ServiceNow change requests, where Change Record shows
 const serviceNowEnvironments = ['infra-dev', 'prod']
+const serviceNowDeploymentRoutes = [
+  '/deployments/{environment}',
+  '/deployments/{environment}/{deploymentId}'
+]
 
 function isServiceNowDeploymentPage(request) {
-  const [section, environment] = request?.path?.split('/').filter(Boolean) ?? []
   return (
-    section === 'deployments' && serviceNowEnvironments.includes(environment)
+    serviceNowDeploymentRoutes.includes(request?.route?.path) &&
+    serviceNowEnvironments.includes(request.params?.environment)
   )
 }
 
