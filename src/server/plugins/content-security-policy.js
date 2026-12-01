@@ -34,7 +34,7 @@ export const contentSecurityPolicy = {
     fontSrc: ['self'],
     connectSrc: ['self', 'ws:'],
     scriptSrc: ['self'],
-    styleSrc: ['self', 'unsafe-inline'],
+    styleSrc: ['self', 'unsafe-inline'], // unsafe-inline needed for mermaid.js
     imgSrc: ['self'],
     frameSrc: ['self', ...terminalProxyDomains, ...grafanaDomains],
     ...(isProduction ? {} : { workerSrc: ['self', 'blob:'] }), // Vite worker
