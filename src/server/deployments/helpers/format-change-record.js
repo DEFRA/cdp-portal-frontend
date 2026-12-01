@@ -1,48 +1,30 @@
-import { config } from '#config/config.js'
-import { deploymentStatus } from '#server/common/constants/deployment.js'
+import { noValue } from '#server/common/constants/no-value.js'
 
-const changeRequestRecentWindowMs = config.get('changeRequestRecentWindowMs')
+const purple = 'app-tag--purple'
 
-export function formatChangeRecord(deployment) {
-  const { created, serviceNowChangeRequest: changeRequest } = deployment
-  const { status, changeRequestNumber } = changeRequest ?? {}
+function attemptText({ attempt, maxAttempts }) {
+  return maxAttempts
+    ? `Attempt ${attempt} of ${maxAttempts}`
+    : `Attempt ${attempt}`
+}
 
-  if (status === 'created' && changeRequestNumber) {
-    return { text: changeRequestNumber }
+// The backend works out the state, including when it can be retried. This only picks the badge for it
+const badges = {
+  rollingOut: () => ({ text: 'Pending', class: purple }),
+  notApplicable: () => ({ text: noValue }),
+  notRequested: () => ({ text: 'Not Requested', class: 'govuk-tag--red' }),
+  inProgress: (changeRecord) => ({
+    text: attemptText(changeRecord),
+    class: purple
+  }),
+  created: ({ changeRequestNumber }) => ({ text: changeRequestNumber }),
+  failed: () => ({ text: 'Failed', class: 'govuk-tag--orange' })
+}
+
+export function formatChangeRecord(changeRecord) {
+  const badge = badges[changeRecord?.state]?.(changeRecord) ?? {
+    text: noValue
   }
 
-  const isRecent =
-    created &&
-    Date.now() - new Date(created).getTime() < changeRequestRecentWindowMs
-
-  if (
-    isRecent &&
-    [deploymentStatus.requested, deploymentStatus.pending].includes(
-      deployment.status
-    )
-  ) {
-    return {
-      text: 'Pending',
-      class: 'app-tag--purple'
-    }
-  }
-
-  if (isRecent && ['requested', 'pending'].includes(status)) {
-    return {
-      text: 'Requested',
-      class: 'app-tag--purple'
-    }
-  }
-
-  if (status === 'failed') {
-    return {
-      text: 'Not Created',
-      class: 'govuk-tag--orange'
-    }
-  }
-
-  return {
-    text: 'Not Requested',
-    class: 'govuk-tag--red'
-  }
+  return { ...badge, retryable: changeRecord?.retryable ?? false }
 }

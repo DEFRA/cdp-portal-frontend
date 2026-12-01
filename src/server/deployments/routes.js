@@ -3,6 +3,7 @@ import { deploymentController } from './controllers/deployment.js'
 import { deploymentsListController } from './controllers/deployments-list.js'
 import { pagination } from '../common/constants/pagination.js'
 import { databaseUpdateController } from './controllers/database-update.js'
+import { retryChangeRecordController } from './controllers/retry-change-record.js'
 import qs from 'qs'
 
 const deployments = {
@@ -48,6 +49,11 @@ const deployments = {
           method: 'GET',
           path: '/deployments/{environment}/{deploymentId}',
           ...deploymentController
+        },
+        {
+          method: 'POST',
+          path: '/deployments/{environment}/{deploymentId}/change-record/retry',
+          ...retryChangeRecordController
         },
         {
           method: 'GET',

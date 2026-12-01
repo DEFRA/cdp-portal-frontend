@@ -57,7 +57,11 @@ const deploymentController = {
         deployment,
         ecsDeployment
       ),
-      deploymentSummaryList: transformDeploymentToSummary(deployment),
+      deploymentSummaryList: transformDeploymentToSummary(deployment, {
+        canRetryChangeRecord:
+          request.userIsOwner(deployment) || request.userIsAdmin(),
+        csrfToken: request.plugins.crumb
+      }),
       secretDetail,
       teams: deployment?.teams?.filter((team) => team.teamId),
       breadcrumbs: [

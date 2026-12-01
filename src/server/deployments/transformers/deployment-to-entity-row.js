@@ -8,7 +8,7 @@ import { getIcon } from '#server/deployments/transformers/deployment-to-summary.
 
 function deploymentToEntityRow(deployment) {
   const status = augmentStatus(deployment)
-  const changeRequest = formatChangeRecord(deployment)
+  const changeRecord = formatChangeRecord(deployment.changeRecord)
 
   const icon = getIcon(status)
   const versionRow = {
@@ -30,8 +30,10 @@ function deploymentToEntityRow(deployment) {
     kindClass: 'govuk-tag--blue',
     statusText: formatText(status),
     statusClass: provideDeploymentStatusClassname(status),
-    changeRecordText: changeRequest.text,
-    changeRecordClass: changeRequest.class,
+    hasChangeRecord: Boolean(deployment.changeRecord),
+    changeRecordText: changeRecord.text,
+    changeRecordClass: changeRecord.class,
+    changeRecordRetryable: changeRecord.retryable,
     teams: deployment.teams,
     by: sanitiseUser(deployment.user?.displayName),
     started: deployment.created

@@ -1,7 +1,7 @@
 /**
  * @type {{requested: string, pending: string, running: string, stopped: string, stopping: string, failed: string, undeployed: string}}
  */
-const deploymentStatus = {
+export const deploymentStatus = {
   requested: 'requested',
   pending: 'pending',
   running: 'running',
@@ -10,5 +10,3 @@ const deploymentStatus = {
   failed: 'failed',
   undeployed: 'undeployed'
 }
-
-export { deploymentStatus }

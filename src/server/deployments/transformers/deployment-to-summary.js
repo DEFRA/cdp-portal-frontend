@@ -12,7 +12,7 @@ import {
   renderIcon
 } from '../../common/helpers/nunjucks/render-component.js'
 import { renderTag } from '../../common/helpers/view/render-tag.js'
-import { changeRequestEnvironments } from '#server/common/helpers/environments/get-environments.js'
+import { buildPostButton } from '#server/common/helpers/view/build-post-button.js'
 import { formatChangeRecord } from '#server/deployments/helpers/format-change-record.js'
 
 const instanceIcon = (classes) =>
@@ -86,7 +86,10 @@ function buildInstanceStatus(deployment) {
   }, '')
 }
 
-export function transformDeploymentToSummary(deployment) {
+export function transformDeploymentToSummary(
+  deployment,
+  { canRetryChangeRecord = false, csrfToken } = {}
+) {
   const teams = deployment?.teams
     ?.filter((team) => team.teamId)
     ?.map((team) =>
@@ -97,17 +100,36 @@ export function transformDeploymentToSummary(deployment) {
       })
     )
 
-  const showChangeRecords = changeRequestEnvironments.includes(
-    deployment.environment
-  )
-  const changeRecord = formatChangeRecord(deployment)
+  // Only environments with change requests have a Change Record
+  const showChangeRecords = Boolean(deployment.changeRecord)
+  const changeRecord = formatChangeRecord(deployment.changeRecord)
+  const retryForm =
+    canRetryChangeRecord && changeRecord.retryable
+      ? buildPostButton({
+          action: `/deployments/${deployment.environment}/${deployment.cdpDeploymentId}/change-record/retry`,
+          text: 'Retry change request',
+          csrf: csrfToken,
+          classes: [
+            'govuk-button',
+            'app-button',
+            'app-button--small',
+            'app-button--secondary',
+            'govuk-!-margin-bottom-0'
+          ],
+          formClasses: ['govuk-!-margin-left-2'],
+          hiddenFields: { service: deployment.service },
+          preventDoubleClick: true,
+          dataTestId: 'app-change-record-retry-button'
+        })
+      : ''
   const changeRecordValue = changeRecord.class
     ? {
-        html: `<div class="app-!-layout-centered">
+        html: `<div class="app-!-layout-centered" id="change-record">
               ${renderTag({
                 text: changeRecord.text,
                 classes: `app-tag ${changeRecord.class}`
               })}
+              ${retryForm}
             </div>`
       }
     : { text: changeRecord.text }

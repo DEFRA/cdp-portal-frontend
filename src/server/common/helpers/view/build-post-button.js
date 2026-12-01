@@ -8,14 +8,26 @@ export function buildPostButton({
     'app-button--primary',
     'app-button--small'
   ],
+  formClasses = [],
+  hiddenFields = {},
+  preventDoubleClick = false,
   dataTestId = 'app-button'
 }) {
-  return `<form action="${action}" method="POST">
-    <input type="hidden" name="csrfToken" value="${csrf}">
+  const formClassAttribute = formClasses.length
+    ? ` class="${formClasses.join(' ')}"`
+    : ''
+  const hiddenInputs = Object.entries(hiddenFields)
+    .map(
+      ([name, value]) => `<input type="hidden" name="${name}" value="${value}">`
+    )
+    .join('')
+
+  return `<form action="${action}" method="POST"${formClassAttribute}>
+    <input type="hidden" name="csrfToken" value="${csrf}">${hiddenInputs}
     <button
       type="submit"
       class="${classes.join(' ')}"
-      data-module="govuk-button"
+      data-module="govuk-button"${preventDoubleClick ? ' data-prevent-double-click="true"' : ''}
       data-testid="${dataTestId}">
       ${text}
     </button>
