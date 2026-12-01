@@ -21,7 +21,8 @@ const grafanaDomains = [
   )
 ]
 
-const isProduction = config.get('isProduction')
+const isProduction = process.env.ENVIRONMENT === 'production'
+const isTest = process.env.ENVIRONMENT === 'test'
 
 export const defaultOptions = {
   defaultSrc: ['self'],
@@ -50,6 +51,6 @@ export const contentSecurityPolicy = {
     imgSrc: ['self'],
     frameSrc: ['self', ...terminalProxyDomains, ...grafanaDomains],
     ...(isProduction ? {} : { workerSrc: ['self', 'blob:'] }), // Vite worker
-    generateNonces: 'script'
+    generateNonces: isTest ? false : 'script' // Skip nonces for test snapshots
   }
 }
