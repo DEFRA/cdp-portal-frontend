@@ -23,20 +23,22 @@ const grafanaDomains = [
 
 const isProduction = config.get('isProduction')
 
+export const defaultOptions = {
+  defaultSrc: ['self'],
+  fontSrc: ['self'],
+  connectSrc: ['self', 'ws:'],
+  scriptSrc: ['self', 'unsafe-inline'],
+  styleSrc: ['self', 'unsafe-inline'],
+  imgSrc: ['self'],
+  frameSrc: ['self', ...terminalProxyDomains, ...grafanaDomains],
+  ...(isProduction ? {} : { workerSrc: ['self', 'blob:'] }), // Vite worker
+  generateNonces: false
+}
+
 /**
  * @satisfies {import('@hapi/hapi').Plugin}
  */
 export const contentSecurityPolicy = {
   plugin: Blankie,
-  options: {
-    defaultSrc: ['self'],
-    fontSrc: ['self'],
-    connectSrc: ['self', 'ws:'],
-    scriptSrc: ['self', 'unsafe-inline'],
-    styleSrc: ['self', 'unsafe-inline'],
-    imgSrc: ['self'],
-    frameSrc: ['self', ...terminalProxyDomains, ...grafanaDomains],
-    ...(isProduction ? {} : { workerSrc: ['self', 'blob:'] }), // Vite worker
-    generateNonces: false
-  }
+  options: defaultOptions
 }
