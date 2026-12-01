@@ -95,9 +95,8 @@ describe('featureToEntityRow', () => {
         expect.objectContaining({
           headers: 'url',
           entity: {
-            kind: 'link',
-            value: null,
-            url: null
+            kind: 'text',
+            value: '- - -'
           }
         })
       ])

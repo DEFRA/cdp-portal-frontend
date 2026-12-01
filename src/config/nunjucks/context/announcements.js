@@ -1,12 +1,16 @@
 import { config } from '../../config.js'
 import { renderComponent } from '#server/common/helpers/nunjucks/render-component.js'
 import { fetchActiveBreakGlass } from '#server/admin/permissions/helpers/fetchers.js'
+import { isFeatureToggleActive } from '#server/admin/features/helpers/fetch-feature-toggles.js'
 
 /**
  * Retrieves the support channel URL from the configuration.
  * @type {string}
  */
 const supportChannel = config.get('supportChannel')
+
+// Admin → Features flag an admin switches on while ServiceNow is down
+const serviceNowDownToggleId = 'servicenow-down'
 
 /**
  * @typedef {object} BreakGlassScope
@@ -30,6 +34,10 @@ announcements.set('unRegisteredUser', (userSession) => ({
 
 announcements.set('isIe', {
   html: `You are using an unsupported browser Internet Explorer. This application will not work as intended in this browser. Use an evergreen browser. If you require further help contact the Platform team via Slack <a class="app-link" href="${supportChannel}" rel="noopener noreferrer">#cdp-support</a>`
+})
+
+announcements.set('serviceNowDown', {
+  html: "ServiceNow is having problems. Your deployments are not affected, but their change requests may show <strong>Failed</strong> until it's fixed. Retrying may fail until then."
 })
 
 announcements.set('hasBreakGlass', (request, breakGlassScope) => {
@@ -70,7 +78,11 @@ announcements.set('hasBreakGlass', (request, breakGlassScope) => {
  * @param {boolean} isInternetExplorer - Flag indicating if the user is using Internet Explorer.
  * @returns {Promise<Array<{html: string}>>} - An array of announcement messages.
  */
-async function getAnnouncements({ request, userSession, isInternetExplorer }) {
+export async function getAnnouncements({
+  request,
+  userSession,
+  isInternetExplorer
+}) {
   const messages = []
 
   if (
@@ -94,10 +106,25 @@ async function getAnnouncements({ request, userSession, isInternetExplorer }) {
     messages.push(breakGlassMessage(request, activeBreakGlass))
   }
 
+  if (
+    isServiceNowDeploymentPage(request) &&
+    (await isFeatureToggleActive(serviceNowDownToggleId))
+  ) {
+    messages.push(announcements.get('serviceNowDown'))
+  }
+
   return messages
 }
 
-export { getAnnouncements }
+// Deployment lists and pages in the environments with ServiceNow change requests, where Change Record shows
+const serviceNowEnvironments = ['infra-dev', 'prod']
+
+function isServiceNowDeploymentPage(request) {
+  const [section, environment] = request?.path?.split('/').filter(Boolean) ?? []
+  return (
+    section === 'deployments' && serviceNowEnvironments.includes(environment)
+  )
+}
 
 /**
  * @import {UserSession} from '../../server/common/helpers/auth/get-user-session.js'
