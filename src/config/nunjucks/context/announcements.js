@@ -9,7 +9,6 @@ import { isFeatureToggleActive } from '#server/admin/features/helpers/fetch-feat
  */
 const supportChannel = config.get('supportChannel')
 
-// Admin → Features flag an admin switches on while ServiceNow is down
 const serviceNowDownToggleId = 'servicenow-down'
 
 /**
@@ -116,7 +115,6 @@ export async function getAnnouncements({
   return messages
 }
 
-// Deployment lists and pages in the environments with ServiceNow change requests, where Change Record shows
 const serviceNowEnvironments = ['infra-dev', 'prod']
 const serviceNowDeploymentRoutes = [
   '/deployments/{environment}',
