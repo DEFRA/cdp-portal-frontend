@@ -4,6 +4,7 @@ import { getAnnouncements } from './announcements.js'
 import { config } from '../../config.js'
 import { userSessionFixture } from '../../../__fixtures__/user-session.js'
 import { fetchActiveBreakGlass } from '#server/admin/permissions/helpers/fetchers.js'
+import { isFeatureToggleActive } from '#server/admin/features/helpers/fetch-feature-toggles.js'
 import {
   activeBreakGlassFixture,
   activeTeamBreakGlassFixture,
@@ -13,6 +14,7 @@ import {
 const supportChannel = config.get('supportChannel')
 
 vi.mock('../../../server/admin/permissions/helpers/fetchers.js')
+vi.mock('../../../server/admin/features/helpers/fetch-feature-toggles.js')
 
 const registrationAnnouncement = (userSession) =>
   `You are not registered on the CDP Portal with the email <em>${userSessionFixture.email}</em>. If you have previously registered on CDP are you logging in with the correct email? If you have not yet registered, contact the Platform team on Slack <a class="app-link app-link--underline" href="https://defra-digital-team.slack.com/archives/C05UJ3SE5C6" rel="noopener noreferrer">#cdp-support</a> to register`
@@ -198,5 +200,76 @@ describe('#getAnnouncements', () => {
     })
 
     expect(announcements).toEqual([])
+  })
+
+  describe('ServiceNow down notice', () => {
+    const notice = (announcements) =>
+      announcements
+        .map(({ html }) => stripHtml(html))
+        .find((text) => text.startsWith('ServiceNow'))
+    const listRoute = '/deployments/{environment}'
+    const deploymentRoute = '/deployments/{environment}/{deploymentId}'
+
+    test('Shows on infra-dev and prod deployment pages while the flag is on', async () => {
+      isFeatureToggleActive.mockResolvedValue(true)
+
+      for (const request of [
+        { route: { path: listRoute }, params: { environment: 'prod' } },
+        {
+          route: { path: deploymentRoute },
+          params: { environment: 'prod', deploymentId: '3c439dc3' }
+        },
+        { route: { path: listRoute }, params: { environment: 'infra-dev' } }
+      ]) {
+        const announcements = await getAnnouncements({
+          request,
+          userSession: null,
+          isInternetExplorer: false
+        })
+
+        expect(notice(announcements)).toBe(
+          "ServiceNow is having problems. Your deployments are not affected, but their change requests may show Failed until it's fixed. Retrying may fail until then."
+        )
+      }
+      expect(isFeatureToggleActive).toHaveBeenCalledWith('servicenow-down')
+    })
+
+    test('Hidden while the flag is off', async () => {
+      isFeatureToggleActive.mockResolvedValue(false)
+
+      const announcements = await getAnnouncements({
+        request: {
+          route: { path: listRoute },
+          params: { environment: 'prod' }
+        },
+        userSession: null,
+        isInternetExplorer: false
+      })
+
+      expect(announcements).toEqual([])
+    })
+
+    test('Not looked up on other pages', async () => {
+      isFeatureToggleActive.mockClear()
+
+      for (const request of [
+        { route: { path: listRoute }, params: { environment: 'dev' } },
+        {
+          route: {
+            path: '/deployments/database-updates/{environment}/{migrationId}'
+          },
+          params: { environment: 'prod', migrationId: '1' }
+        },
+        { route: { path: '/services' }, params: {} }
+      ]) {
+        await getAnnouncements({
+          request,
+          userSession: null,
+          isInternetExplorer: false
+        })
+      }
+
+      expect(isFeatureToggleActive).not.toHaveBeenCalled()
+    })
   })
 })
