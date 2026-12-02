@@ -113,7 +113,7 @@ export function transformDeploymentToSummary(
             'govuk-button',
             'app-button',
             'app-button--small',
-            'app-button--secondary',
+            'app-button--tertiary',
             'govuk-!-margin-bottom-0'
           ],
           formClasses: ['govuk-!-margin-left-2'],
