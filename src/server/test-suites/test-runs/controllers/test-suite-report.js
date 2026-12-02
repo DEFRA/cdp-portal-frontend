@@ -2,6 +2,7 @@ import Joi from 'joi'
 import Boom from '@hapi/boom'
 import { iframeS3FileHandler } from '../../helpers/iframe-s3-file-handler.js'
 import { orderedEnvironments } from '@defra/cdp-validation-kit'
+import { defaultOptions } from '#server/plugins/content-security-policy.js'
 
 const testSuiteReportController = {
   options: {
@@ -13,6 +14,16 @@ const testSuiteReportController = {
         assetPath: Joi.string().required()
       }),
       failAction: () => Boom.boomify(Boom.notFound())
+    },
+    plugins: {
+      blankie: {
+        ...defaultOptions,
+        scriptSrc: [...defaultOptions.scriptSrc, 'data:'],
+        styleSrc: [...defaultOptions.styleSrc, 'data:'],
+        fontSrc: [...defaultOptions.fontSrc, 'data:'],
+        imgSrc: [...defaultOptions.imgSrc, 'data:'],
+        connectSrc: [...defaultOptions.connectSrc, 'data:']
+      }
     }
   },
   handler: async (request, h) => {
