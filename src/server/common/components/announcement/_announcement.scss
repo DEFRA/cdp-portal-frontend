@@ -4,7 +4,7 @@
   display: flex;
   align-items: start;
   background-color: govuk-colour("yellow");
-  border-bottom: 1px solid govuk-shade(govuk-colour("blue"), 60%);
+  border-bottom: 1px solid govuk-colour("blue", $variant: "shade-50");
   padding: govuk-spacing(3) govuk-spacing(2);
 
   & .app-info-icon {

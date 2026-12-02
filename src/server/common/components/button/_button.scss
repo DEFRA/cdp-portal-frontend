@@ -25,7 +25,7 @@ $shadow-opacity-light: 0.4;
   box-shadow: 0 2px 0 rgba(12, 45, 74, $shadow-opacity);
 
   &:hover {
-    background-color: govuk-shade(govuk-colour('green'), 20%);
+    background-color: govuk-colour('green', $variant: 'shade-25');
   }
 
   &:link,
@@ -40,10 +40,7 @@ $shadow-opacity-light: 0.4;
   box-shadow: 0 2px 0 rgba(58, 17, 54, $shadow-opacity);
 
   &:hover {
-    background-color: govuk-shade(
-      govuk-colour('magenta', $variant: 'shade-25'),
-      20%
-    );
+    background-color: govuk-colour('magenta', $variant: 'shade-50');
   }
 
   &:link,
@@ -60,10 +57,7 @@ $shadow-opacity-light: 0.4;
 
   &:hover {
     color: govuk-colour('black');
-    background-color: govuk-shade(
-      govuk-colour('black', $variant: 'tint-95'),
-      5%
-    );
+    background-color: govuk-colour('black', $variant: 'tint-80');
   }
 
   &:link,
@@ -79,7 +73,7 @@ $shadow-opacity-light: 0.4;
   box-shadow: 0 2px 0 rgba(12, 45, 74, $shadow-opacity);
 
   &:hover {
-    background-color: govuk-shade(govuk-colour('blue'), 20%);
+    background-color: govuk-colour('blue', $variant: 'shade-25');
   }
 
   &:link,
@@ -95,7 +89,7 @@ $shadow-opacity-light: 0.4;
   box-shadow: 0 2px 0 rgba(85, 21, 11, $shadow-opacity);
 
   &:hover {
-    background-color: govuk-shade(govuk-colour('red'), 20%);
+    background-color: govuk-colour('red', $variant: 'shade-25');
   }
 
   &:link,
