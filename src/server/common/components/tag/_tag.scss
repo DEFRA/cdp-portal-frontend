@@ -21,7 +21,7 @@
 }
 
 .app-tag--purple {
-  color: govuk-shade(govuk-colour('magenta', $variant: 'shade-25'), 40%);
+  color: govuk-colour('magenta', $variant: 'shade-50');
   background-color: tint(govuk-colour('magenta', $variant: 'shade-25'), 75%);
 }
 

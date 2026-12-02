@@ -1,4 +1,5 @@
 @use 'govuk-frontend' as *;
+@use 'variables/colours' as *;
 
 .app-github-icon {
   fill: tint(#24292f, 40%);
