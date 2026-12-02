@@ -18,6 +18,7 @@
           {% call govukFieldset() %}
 
             {{ appAutocomplete({
+              nonce: nonce,
               id: "repository-name",
               name: "repositoryName",
               label: {

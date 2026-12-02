@@ -2,6 +2,7 @@
 
 {% macro autocompleteField(params, helpers) %}
   {{ appAutocomplete({
+    nonce: nonce,
     id: params.name,
     name: params.name,
     label: {

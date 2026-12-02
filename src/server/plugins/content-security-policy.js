@@ -41,4 +41,15 @@ export const defaultOptions = {
 export const contentSecurityPolicy = {
   plugin: Blankie,
   options: defaultOptions
+  options: {
+    defaultSrc: ['self'],
+    fontSrc: ['self'],
+    connectSrc: ['self', 'ws:'],
+    scriptSrc: ['self'],
+    styleSrc: ['self', 'unsafe-inline'],
+    imgSrc: ['self'],
+    frameSrc: ['self', ...terminalProxyDomains, ...grafanaDomains],
+    ...(isProduction ? {} : { workerSrc: ['self', 'blob:'] }), // Vite worker
+    generateNonces: 'script'
+  }
 }
