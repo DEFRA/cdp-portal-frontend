@@ -24,11 +24,19 @@
 
   <div class="app-iframe-container">
     <iframe
+      id="resultsFrame"
       class="app-iframe app-iframe--full-page"
       title="Test results"
-      onload="window.cdp?.resizeIframe(this)"
       scrolling="no"
-      src="/test-suites/report/{{ environment + "/" + serviceId + "/" + runId + "/" + assetPath | urlencode }}">
+      src="/test-suites/report/{{ environment + "/" + serviceId + "/" + runId + "/" + assetPath | urlencode }}"
+      nonce="{{ nonce }}"
+    >
     </iframe>
+
+    <script nonce={{ nonce }}>
+      document.getElementById('resultsFrame').addEventListener('load', (event) => {
+        window.cdp?.resizeIframe(event.target)
+      })
+    </script>
   </div>
 {% endblock %}
