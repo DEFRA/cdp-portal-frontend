@@ -29,6 +29,7 @@
             {% call govukFieldset() %}
 
               {{ appAutocomplete({
+                nonce: nonce,
                 id: "github",
                 name: "github",
                 label: {

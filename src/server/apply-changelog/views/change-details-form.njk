@@ -57,6 +57,7 @@
           {% call govukFieldset() %}
 
             {{ appAutocomplete({
+              nonce: nonce,
               id: "service-name",
               name: "serviceName",
               label: {
@@ -78,6 +79,7 @@
             }) }}
 
             {% call appAutocomplete({
+              nonce: nonce,
               id: "version",
               name: "version",
               label: {

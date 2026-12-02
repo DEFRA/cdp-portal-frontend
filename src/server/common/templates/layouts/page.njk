@@ -57,6 +57,8 @@
 {% from "icons/search-icon/macro.njk" import appSearchIcon %}
 {% from "icons/tick-icon/macro.njk" import appTickIcon %}
 
+{% set cspNonce = nonce %}
+
 {% if isXhr %}
   {% extends "layouts/xhr.njk" %}
 {% else %}

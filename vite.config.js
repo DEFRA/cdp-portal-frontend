@@ -44,6 +44,9 @@ export default defineConfig({
     },
     sourcemap: true
   },
+  html: {
+    cspNonce: 'NONCE'
+  },
   css: {
     preprocessorOptions: {
       scss: {
