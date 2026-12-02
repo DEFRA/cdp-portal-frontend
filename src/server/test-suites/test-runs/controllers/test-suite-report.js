@@ -18,11 +18,12 @@ const testSuiteReportController = {
     plugins: {
       blankie: {
         ...defaultOptions,
-        scriptSrc: [...defaultOptions.scriptSrc, 'data:'],
+        scriptSrc: [...defaultOptions.scriptSrc, 'data:', 'unsafe-inline'],
         styleSrc: [...defaultOptions.styleSrc, 'data:'],
         fontSrc: [...defaultOptions.fontSrc, 'data:'],
         imgSrc: [...defaultOptions.imgSrc, 'data:'],
-        connectSrc: [...defaultOptions.connectSrc, 'data:']
+        connectSrc: [...defaultOptions.connectSrc, 'data:'],
+        generateNonces: false
       }
     }
   },
