@@ -21,7 +21,8 @@ const testSuiteReportController = {
         scriptSrc: [...defaultOptions.scriptSrc, 'data:'],
         styleSrc: [...defaultOptions.styleSrc, 'data:'],
         fontSrc: [...defaultOptions.fontSrc, 'data:'],
-        imgSrc: [...defaultOptions.imgSrc, 'data:']
+        imgSrc: [...defaultOptions.imgSrc, 'data:'],
+        connectSrc: [...defaultOptions.connectSrc, 'data:']
       }
     }
   },
