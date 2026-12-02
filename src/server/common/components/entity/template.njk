@@ -5,8 +5,10 @@
 {% from "loader/macro.njk" import appLoader %}
 
 {% set element = 'li' if params.isChild else 'div' %}
+{#- Tags and buttons put classes on their own element; on the wrapper too, colours would fill the whole cell -#}
+{%- set wrapperClasses = params.classes if params.kind not in ['tag', 'button'] %}
 
-<{{ element }} {% if params.isChild %}class="app-entity__list-item" {% else %}class="app-entity{% if params.classes %} {{ params.classes }}{% endif %}" {% endif %}
+<{{ element }} {% if params.isChild %}class="app-entity__list-item" {% else %}class="app-entity{% if wrapperClasses %} {{ wrapperClasses }}{% endif %}" {% endif %}
 data-testid="app-entity{% if params.index %}-{{ params.index }}{% endif %}"{% if params.dataXhr %} data-xhr="{{ params.dataXhr }}" {% endif %}
 {% if params.dataJs %} data-js="{{ params.dataJs }}" {% endif %}>
 

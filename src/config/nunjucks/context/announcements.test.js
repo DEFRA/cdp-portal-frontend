@@ -228,7 +228,7 @@ describe('#getAnnouncements', () => {
         })
 
         expect(notice(announcements)).toBe(
-          "ServiceNow is having problems. Your deployments are not affected, but their change requests may show Failed until it's fixed. Retrying may fail until then."
+          "ServiceNow is having problems. Your CDP deployments are not affected, but their change requests may show Failed until it's fixed. Retrying may fail until then."
         )
       }
       expect(isFeatureToggleActive).toHaveBeenCalledWith('servicenow-down')
