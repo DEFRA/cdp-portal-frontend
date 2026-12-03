@@ -7,7 +7,7 @@
 
 {% set suggestions = params.suggestions if params.suggestions else [] %}
 
-<script data-testid="app-autocomplete-suggestions">
+<script data-testid="app-autocomplete-suggestions" nonce="{{ params.nonce }}">
   window.cdp = window.cdp || {};
   window.cdp.suggestions = window.cdp.suggestions || {};
   window.cdp.suggestions["{{ params.name }}"] = {{ suggestions | dump | safe }}

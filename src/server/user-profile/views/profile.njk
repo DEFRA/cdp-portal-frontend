@@ -101,6 +101,7 @@
                 {% call govukFieldset() %}
 
                   {{ appAutocomplete({
+                    nonce: nonce,
                     id: "environment",
                     name: "environment",
                     label: {

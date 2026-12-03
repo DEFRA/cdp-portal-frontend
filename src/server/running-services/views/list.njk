@@ -26,6 +26,7 @@
   }) %}
     <div class="app-filters__item">
       {{ appAutocomplete({
+        nonce: nonce,
         id: "filters-service",
         name: "service",
         classes: "app-autocomplete--medium app-autocomplete--inline",
@@ -47,6 +48,7 @@
 
     <div class="app-filters__item">
       {{ appAutocomplete({
+        nonce: nonce,
         id: "filters-team",
         name: "team",
         classes: "app-autocomplete--small app-autocomplete--inline",
@@ -65,6 +67,7 @@
 
     <div class="app-filters__item">
       {{ appAutocomplete({
+        nonce: nonce,
         id: "filters-user",
         name: "user",
         classes: "app-autocomplete--inline",
@@ -83,6 +86,7 @@
 
     <div class="app-filters__item">
       {{ appAutocomplete({
+        nonce: nonce,
         id: "filters-status",
         name: "status",
         classes: "app-autocomplete--tiny app-autocomplete--inline",

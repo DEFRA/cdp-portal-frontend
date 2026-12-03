@@ -22,17 +22,18 @@ const grafanaDomains = [
 ]
 
 const isProduction = config.get('isProduction')
+const isTest = process.env.ENVIRONMENT === 'test'
 
 export const defaultOptions = {
   defaultSrc: ['self'],
   fontSrc: ['self'],
   connectSrc: ['self', 'ws:'],
-  scriptSrc: ['self', 'unsafe-inline'],
-  styleSrc: ['self', 'unsafe-inline'],
+  scriptSrc: ['self'],
+  styleSrc: ['self', 'unsafe-inline'], // unsafe-inline needed for mermaid.js
   imgSrc: ['self'],
   frameSrc: ['self', ...terminalProxyDomains, ...grafanaDomains],
   ...(isProduction ? {} : { workerSrc: ['self', 'blob:'] }), // Vite worker
-  generateNonces: false
+  generateNonces: isTest ? false : 'script' // Skip nonces for test snapshots
 }
 
 /**

@@ -50,6 +50,7 @@
           {% call govukFieldset() %}
 
             {{ appAutocomplete({
+              nonce: nonce,
               id: "image-name",
               name: "imageName",
               label: {
@@ -71,6 +72,7 @@
             }) }}
 
             {% call appAutocomplete({
+              nonce: nonce,
               id: "version",
               name: "version",
               label: {
@@ -105,6 +107,7 @@
             {% endcall %}
 
             {{ appAutocomplete({
+              nonce: nonce,
               id: "environment",
               name: "environment",
               label: {

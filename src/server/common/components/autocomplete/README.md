@@ -6,6 +6,7 @@ Use `dataFetcher` for server-side suggestions:
 
 ```nunjucks
 {{ appAutocomplete({
+  nonce: nonce,
   id: "version",
   name: "version",
   label: { text: "Select version" },
