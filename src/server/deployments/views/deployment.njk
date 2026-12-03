@@ -12,6 +12,7 @@
     {% block xhrContent %}
 
       {% call appPolling({
+        nonce: nonce,
         id: 'deployment',
         enabled: shouldPoll,
         url: "/deployments/" + deployment.environment + "/" + deployment.cdpDeploymentId,

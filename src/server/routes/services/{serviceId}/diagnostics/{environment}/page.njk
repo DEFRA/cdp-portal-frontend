@@ -34,6 +34,7 @@
               {% block xhrContent %}
 
                 {% call appPolling({
+                  nonce: nonce,
                   id: "playground-load",
                   enabled: playground.status == 'LOADING' or playground.status == 'PROMOTING',
                   url: "",

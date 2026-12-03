@@ -67,7 +67,8 @@
           'data-hx-target': '#results',
           'data-hx-select': '#results',
           'data-hx-indicator': "[data-js='rows-loader']",
-          'data-hx-push-url': 'true'
+          'data-hx-push-url': 'true',
+          'data-hx-nonce': nonce
         },
         info: {
           html: appEntityDataList({
@@ -174,7 +175,7 @@
       {% endcall %}
 
       {# TODO: Remove once autocomplete is replaced #}
-      <hx-partial data-hx-target="#app-data-list" style="display: none;">
+      <hx-partial data-hx-target="#app-data-list" data-hx-nonce="{{ nonce }}" style="display: none;">
         {{ appEntityDataList({
           items:  [
             {

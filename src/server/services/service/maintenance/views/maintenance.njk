@@ -176,6 +176,7 @@
         {% block xhrContent %}
 
           {% call appPolling({
+            nonce: nonce,
             id: "maintenance-" + entity.name,
             enabled: shouldPoll,
             url: "/services/" + entity.name + "/maintenance",
