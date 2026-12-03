@@ -100,4 +100,33 @@ describe('context and cache', () => {
       })
     })
   })
+
+  describe('#context announcements', () => {
+    const ieUserAgent = 'Mozilla/5.0 (Windows NT 10.0; Trident/7.0)'
+
+    test('Should include announcements on a full page load', async () => {
+      const { context } = await import('./context.js')
+
+      const result = await context({
+        ...mockRequest,
+        headers: { 'user-agent': ieUserAgent }
+      })
+
+      expect(result.announcements).toHaveLength(1)
+    })
+
+    test('Should skip announcements on a background (XHR) refresh', async () => {
+      const { context } = await import('./context.js')
+
+      const result = await context({
+        ...mockRequest,
+        headers: {
+          'user-agent': ieUserAgent,
+          'x-requested-with': 'XMLHttpRequest'
+        }
+      })
+
+      expect(result.announcements).toEqual([])
+    })
+  })
 })
