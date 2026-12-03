@@ -4,7 +4,6 @@ import 'htmx.org/dist/ext/hx-csp.js'
 
 htmx.config.history = 'reload'
 htmx.config.safeEval = true
-htmx.config.logAll = true
 
 // Reload page on auth error
 htmx.on('htmx:response:error', (event) => {
