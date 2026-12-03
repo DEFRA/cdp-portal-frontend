@@ -4,7 +4,7 @@ import { getAnnouncements } from './announcements.js'
 import { config } from '../../config.js'
 import { userSessionFixture } from '../../../__fixtures__/user-session.js'
 import { fetchActiveBreakGlass } from '#server/admin/permissions/helpers/fetchers.js'
-import { isFeatureToggleActive } from '#server/admin/features/helpers/fetch-feature-toggles.js'
+import { isServiceNowNoticeOn } from '#server/deployments/helpers/fetch/fetch-servicenow-notice.js'
 import {
   activeBreakGlassFixture,
   activeTeamBreakGlassFixture,
@@ -14,7 +14,7 @@ import {
 const supportChannel = config.get('supportChannel')
 
 vi.mock('../../../server/admin/permissions/helpers/fetchers.js')
-vi.mock('../../../server/admin/features/helpers/fetch-feature-toggles.js')
+vi.mock('../../../server/deployments/helpers/fetch/fetch-servicenow-notice.js')
 
 const registrationAnnouncement = (userSession) =>
   `You are not registered on the CDP Portal with the email <em>${userSessionFixture.email}</em>. If you have previously registered on CDP are you logging in with the correct email? If you have not yet registered, contact the Platform team on Slack <a class="app-link app-link--underline" href="https://defra-digital-team.slack.com/archives/C05UJ3SE5C6" rel="noopener noreferrer">#cdp-support</a> to register`
@@ -210,8 +210,8 @@ describe('#getAnnouncements', () => {
     const listRoute = '/deployments/{environment}'
     const deploymentRoute = '/deployments/{environment}/{deploymentId}'
 
-    test('Shows on infra-dev and prod deployment pages while the flag is on', async () => {
-      isFeatureToggleActive.mockResolvedValue(true)
+    test('Shows on infra-dev and prod deployment pages when the backend says so', async () => {
+      isServiceNowNoticeOn.mockResolvedValue(true)
 
       for (const request of [
         { route: { path: listRoute }, params: { environment: 'prod' } },
@@ -231,11 +231,12 @@ describe('#getAnnouncements', () => {
           "ServiceNow is having problems. Your CDP deployments are not affected, but their change requests may show Failed until it's fixed. Retrying may fail until then."
         )
       }
-      expect(isFeatureToggleActive).toHaveBeenCalledWith('servicenow-down')
+      expect(isServiceNowNoticeOn).toHaveBeenCalledWith('prod')
+      expect(isServiceNowNoticeOn).toHaveBeenCalledWith('infra-dev')
     })
 
-    test('Hidden while the flag is off', async () => {
-      isFeatureToggleActive.mockResolvedValue(false)
+    test('Hidden when the backend says no', async () => {
+      isServiceNowNoticeOn.mockResolvedValue(false)
 
       const announcements = await getAnnouncements({
         request: {
@@ -250,8 +251,6 @@ describe('#getAnnouncements', () => {
     })
 
     test('Not looked up on other pages', async () => {
-      isFeatureToggleActive.mockClear()
-
       for (const request of [
         { route: { path: listRoute }, params: { environment: 'dev' } },
         {
@@ -269,7 +268,7 @@ describe('#getAnnouncements', () => {
         })
       }
 
-      expect(isFeatureToggleActive).not.toHaveBeenCalled()
+      expect(isServiceNowNoticeOn).not.toHaveBeenCalled()
     })
   })
 })

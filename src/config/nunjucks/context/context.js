@@ -45,11 +45,9 @@ export function getAssetPath(asset) {
 export async function context(request) {
   const userSession = request?.auth?.credentials
   const isInternetExplorer = isIe(request.headers['user-agent'])
-  const announcements = await getAnnouncements({
-    request,
-    userSession,
-    isInternetExplorer
-  })
+  const announcements = isXhr.call(request)
+    ? []
+    : await getAnnouncements({ request, userSession, isInternetExplorer })
   const serviceConfig = config.get('service')
 
   return {

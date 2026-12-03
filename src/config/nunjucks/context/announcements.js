@@ -1,15 +1,13 @@
 import { config } from '../../config.js'
 import { renderComponent } from '#server/common/helpers/nunjucks/render-component.js'
 import { fetchActiveBreakGlass } from '#server/admin/permissions/helpers/fetchers.js'
-import { isFeatureToggleActive } from '#server/admin/features/helpers/fetch-feature-toggles.js'
+import { isServiceNowNoticeOn } from '#server/deployments/helpers/fetch/fetch-servicenow-notice.js'
 
 /**
  * Retrieves the support channel URL from the configuration.
  * @type {string}
  */
 const supportChannel = config.get('supportChannel')
-
-const serviceNowDownToggleId = 'servicenow-down'
 
 /**
  * @typedef {object} BreakGlassScope
@@ -107,7 +105,7 @@ export async function getAnnouncements({
 
   if (
     isServiceNowDeploymentPage(request) &&
-    (await isFeatureToggleActive(serviceNowDownToggleId))
+    (await isServiceNowNoticeOn(request.params.environment))
   ) {
     messages.push(announcements.get('serviceNowDown'))
   }
