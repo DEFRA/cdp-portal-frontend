@@ -56,7 +56,7 @@
               {% if hasTemplate %}
                 {{ renderTemplate(example.template, example.context) | safe }}
               {% else %}
-                {{ renderComponent(component.name, example.params) | safe }}
+                {{ renderComponent(component.name, example.params | assign({ nonce: nonce })) | safe }}
               {% endif %}
             {% endcall %}
 
