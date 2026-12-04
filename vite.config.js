@@ -27,6 +27,9 @@ export default defineConfig({
       path: 'path-browserify'
     }
   },
+  optimizeDeps: {
+    exclude: ['htmx.org/dist/ext/hx-head.js', 'htmx.org/dist/ext/hx-csp.js'] // Needed until https://github.com/davidmyersdev/vite-plugin-node-polyfills/pull/162 released
+  },
   build: {
     outDir: '.public',
     manifest: true,
