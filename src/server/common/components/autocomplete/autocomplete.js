@@ -149,6 +149,7 @@ class Autocomplete {
       $autocomplete.dataset.hxPost = this.$select.dataset.hxPost
       $autocomplete.dataset.hxTarget = this.$select.dataset.hxTarget
       $autocomplete.dataset.hxSelect = this.$select.dataset.hxTarget
+      $autocomplete.dataset.hxNonce = this.$select.dataset.hxNonce
       $autocomplete.dataset.hxTrigger = 'change'
 
       if (this.$select.dataset.hxIndicator) {
