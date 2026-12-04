@@ -29,8 +29,9 @@
             <div class="govuk-grid-row">
               <div class="govuk-grid-column-one-quarter">
                 <hx-partial id="folder-tree">
-                  <div data-hx-boost:inherited="target:#folder-tree swap:show:no-scroll">
+                  <div data-hx-boost:inherited="target:#folder-tree swap:show:no-scroll" data-hx-nonce="{{ nonce }}">
                     {{ appFolderTree({
+                      nonce: nonce,
                       tree: folderTree,
                       basePath: "/services/" + entity.name + "/imports/" + environment + "/"
                     }) }}
@@ -47,8 +48,9 @@
               <div class="govuk-grid-column-three-quarters">
 
                 <hx-partial id="folder-contents">
-                  <div data-hx-boost:inherited="target:#folder-contents swap:show:no-scroll">
+                  <div data-hx-boost:inherited="target:#folder-contents swap:show:no-scroll" data-hx-nonce="{{ nonce }}">
                     {{ appFileList({
+                      nonce: nonce,
                       files: folderList,
                       path: path,
                       basePath: "/services/" + entity.name + "/imports/" + environment + "/",

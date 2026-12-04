@@ -10,7 +10,7 @@
 {% set basePath = params.basePath %}
 {% set parentPath = params.parentPath %}
 {% set actions = params.actions %}
-
+{% set nonce = params.nonce %}
 
 {% macro renderRows(rows, content) %}
   {% for obj in content %}
@@ -89,13 +89,13 @@
 
 {% macro renderSelfActions(actions) %}
     {% for action in actions %}
-      <a href="{{ action.href | encodePathSegments }}" data-hx-boost="false" class="app-link--underline">{{ action.text }}</a>
+      <a href="{{ action.href | encodePathSegments }}" data-hx-boost="false" data-hx-nonce="{{ nonce }}" class="app-link--underline">{{ action.text }}</a>
     {% endfor %}
 {% endmacro %}
 
 {% macro renderActions(obj) %}
   {% for action in obj.actions %}
-    <a href="{{ action.href | encodePathSegments }}" data-hx-boost="false" class="app-link--underline">{{ action.text }}</a>
+    <a href="{{ action.href | encodePathSegments }}" data-hx-boost="false" data-hx-nonce="{{ nonce }}" class="app-link--underline">{{ action.text }}</a>
   {% endfor %}
 {% endmacro %}
 

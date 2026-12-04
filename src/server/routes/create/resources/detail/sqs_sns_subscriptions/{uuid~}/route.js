@@ -84,8 +84,7 @@ export function register(routePath) {
               .messages({ 'any.only': 'Select a service' })
               .meta({
                 component: 'selectField',
-                suggestions: queueOptions,
-                dataXhr: 'queue'
+                suggestions: queueOptions
               }),
 
             topicService: repositoryNameValidation
@@ -97,7 +96,7 @@ export function register(routePath) {
                 component: 'autocompleteField',
                 suggestions: entityOptions,
                 dataHxPost: '/create/resources/detail/sqs_sns_subscriptions',
-                dataHxTarget: 'topic',
+                dataHxTarget: '#topic',
                 dataHxIndicator: '[data-js="topic-loader"]'
               }),
 

@@ -69,6 +69,7 @@
           {% block xhrContent %}
 
               {% call appPolling({
+                nonce: nonce,
                 id: "resources-request",
                 enabled: hasGeneratingRequests,
                 url: "",

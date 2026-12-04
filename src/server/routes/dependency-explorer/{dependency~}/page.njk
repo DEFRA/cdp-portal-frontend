@@ -15,6 +15,7 @@
     data-hx-target="#filtersAndResults"
     data-hx-indicator="[data-js='results-loader']"
     data-hx-push-url="true"
+    data-hx-nonce="{{ nonce }}"
   >
     <input type="hidden" name="csrfToken" value="{{ csrfToken }}" />
 
@@ -76,7 +77,8 @@
           'data-hx-target': '#filtersAndResults',
           'data-hx-select': '#filtersAndResults',
           'data-hx-indicator': "[data-js='rows-loader']",
-          'data-hx-push-url': 'true'
+          'data-hx-push-url': 'true',
+          'data-hx-nonce': nonce
         },
         info: {
           html: appEntityDataList({

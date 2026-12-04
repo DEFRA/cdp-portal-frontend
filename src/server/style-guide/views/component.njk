@@ -49,14 +49,14 @@
 
           {% if isFormComponent %}
           {# Add form for form components so clientSide JavaScript can hook into addEventListner hooks #}
-          <form onsubmit="return false;">
+          <form data-hx-on:submit="return false;" data-hx-nonce="{{ nonce }}">
             {% endif %}
 
             {% call appPanel({ classes: "app-style-guide-code-example__content", isInverse: example.isInverse }) %}
               {% if hasTemplate %}
                 {{ renderTemplate(example.template, example.context) | safe }}
               {% else %}
-                {{ renderComponent(component.name, example.params) | safe }}
+                {{ renderComponent(component.name, example.params | assign({ nonce: nonce })) | safe }}
               {% endif %}
             {% endcall %}
 

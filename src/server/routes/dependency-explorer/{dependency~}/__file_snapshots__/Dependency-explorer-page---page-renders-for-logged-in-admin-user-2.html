@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#1d70b8">
 
   <link href="/public/src/client/stylesheets/application.scss" rel="stylesheet">
-    <script type="module" src="/public/@vite/client"></script>
+    <script type="module" src="/public/@vite/client" nonce=></script>
 
 
     <link rel="icon" sizes="48x48" href="/public/node_modules/govuk-frontend/dist/govuk/assets/images/favicon.ico">
@@ -262,6 +262,7 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
     data-hx-target="#filtersAndResults"
     data-hx-indicator="[data-js='results-loader']"
     data-hx-push-url="true"
+    data-hx-nonce=""
   >
     <input type="hidden" name="csrfToken" value="test-token" />
 
@@ -386,7 +387,7 @@ data-js="results-loader">
 
 
 <form action="/dependency-explorer/undefined%3Aundefined" method="get" class="app-filter-group-form"
-data-hx-action="/dependency-explorer/undefined%3Aundefined" data-hx-method="get" data-hx-trigger="change, submit halt" data-hx-target="#filtersAndResults" data-hx-select="#filtersAndResults" data-hx-indicator="[data-js=&#39;rows-loader&#39;]" data-hx-push-url="true"   data-testid="app-filters-form"
+data-hx-action="/dependency-explorer/undefined%3Aundefined" data-hx-method="get" data-hx-trigger="change, submit halt" data-hx-target="#filtersAndResults" data-hx-select="#filtersAndResults" data-hx-indicator="[data-js=&#39;rows-loader&#39;]" data-hx-push-url="true" data-hx-nonce=""   data-testid="app-filters-form"
 >
   <fieldset class="govuk-fieldset">
     <div id="app-filter-group-filters" class="app-filter-group">

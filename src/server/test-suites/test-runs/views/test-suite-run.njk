@@ -14,6 +14,7 @@
     {% block xhrContent %}
 
       {% call appPolling({
+        nonce: nonce,
         id: "test-suite-failure-" + testRun.runId,
         enabled: shouldPoll,
         url: "",

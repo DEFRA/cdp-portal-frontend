@@ -10,6 +10,7 @@
     data-hx-trigger="every {{ every }} [document.visibilityState === 'visible']"
     data-hx-target="this"
     data-hx-indicator="false"
+    data-hx-nonce="{{ params.nonce }}"
   {% endif %}
   >{{ caller() }}</div>
 </hx-partial>

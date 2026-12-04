@@ -184,6 +184,7 @@
         </div>
 
         {% call appPolling({
+          nonce: nonce,
           id: "test-suite-runs",
           enabled: shouldPoll,
           url: "/test-suites/" + entity.name,

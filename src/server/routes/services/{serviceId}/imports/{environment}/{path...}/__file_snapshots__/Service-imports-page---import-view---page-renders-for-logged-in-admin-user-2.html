@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#1d70b8">
 
   <link href="/public/src/client/stylesheets/application.scss" rel="stylesheet">
-    <script type="module" src="/public/@vite/client"></script>
+    <script type="module" src="/public/@vite/client" nonce=></script>
 
 
     <link rel="icon" sizes="48x48" href="/public/node_modules/govuk-frontend/dist/govuk/assets/images/favicon.ico">
@@ -511,7 +511,7 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
             <div class="govuk-grid-row">
               <div class="govuk-grid-column-one-quarter">
                 <hx-partial id="folder-tree">
-                  <div data-hx-boost:inherited="target:#folder-tree swap:show:no-scroll">
+                  <div data-hx-boost:inherited="target:#folder-tree swap:show:no-scroll" data-hx-nonce="">
                     
 
 
@@ -618,9 +618,8 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
               <div class="govuk-grid-column-three-quarters">
 
                 <hx-partial id="folder-contents">
-                  <div data-hx-boost:inherited="target:#folder-contents swap:show:no-scroll">
+                  <div data-hx-boost:inherited="target:#folder-contents swap:show:no-scroll" data-hx-nonce="">
                     
-
 
 
 
@@ -659,7 +658,7 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
       <td class="govuk-table__cell">- - -</td>
       <td class="govuk-table__cell">- - -</td>
       <td class="govuk-table__cell">- - -</td>
-      <td class="govuk-table__cell">      <a href="/services/mock-service-with-resources/imports-action/test/?action=create" data-hx-boost="false" class="app-link--underline">Add sub folder</a>
+      <td class="govuk-table__cell">      <a href="/services/mock-service-with-resources/imports-action/test/?action=create" data-hx-boost="false" data-hx-nonce="" class="app-link--underline">Add sub folder</a>
 </td>
     </tr>
     <tr class="govuk-table__row">
@@ -697,7 +696,7 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
 
 </td>
       <td class="govuk-table__cell">- - -</td>
-      <td class="govuk-table__cell">    <a href="/services/mock-service-with-resources/imports-action/test/batch-0001/temp?action=delete" data-hx-boost="false" class="app-link--underline">Delete</a>
+      <td class="govuk-table__cell">    <a href="/services/mock-service-with-resources/imports-action/test/batch-0001/temp?action=delete" data-hx-boost="false" data-hx-nonce="" class="app-link--underline">Delete</a>
 </td>
     </tr>
     <tr class="govuk-table__row">
@@ -734,8 +733,8 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
 
 </td>
       <td class="govuk-table__cell">- - -</td>
-      <td class="govuk-table__cell">    <a href="/services/mock-service-with-resources/imports-resource/test/batch-0001/data-01.dat" data-hx-boost="false" class="app-link--underline">Download</a>
-    <a href="/services/mock-service-with-resources/imports-action/test/batch-0001/data-01.dat?action=delete" data-hx-boost="false" class="app-link--underline">Delete</a>
+      <td class="govuk-table__cell">    <a href="/services/mock-service-with-resources/imports-resource/test/batch-0001/data-01.dat" data-hx-boost="false" data-hx-nonce="" class="app-link--underline">Download</a>
+    <a href="/services/mock-service-with-resources/imports-action/test/batch-0001/data-01.dat?action=delete" data-hx-boost="false" data-hx-nonce="" class="app-link--underline">Delete</a>
 </td>
     </tr>
     <tr class="govuk-table__row">
@@ -772,8 +771,8 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
 
 </td>
       <td class="govuk-table__cell">- - -</td>
-      <td class="govuk-table__cell">    <a href="/services/mock-service-with-resources/imports-resource/test/batch-0001/data-01.dat" data-hx-boost="false" class="app-link--underline">Download</a>
-    <a href="/services/mock-service-with-resources/imports-action/test/batch-0001/data-01.dat?action=delete" data-hx-boost="false" class="app-link--underline">Delete</a>
+      <td class="govuk-table__cell">    <a href="/services/mock-service-with-resources/imports-resource/test/batch-0001/data-01.dat" data-hx-boost="false" data-hx-nonce="" class="app-link--underline">Download</a>
+    <a href="/services/mock-service-with-resources/imports-action/test/batch-0001/data-01.dat?action=delete" data-hx-boost="false" data-hx-nonce="" class="app-link--underline">Delete</a>
 </td>
     </tr>
   </tbody>

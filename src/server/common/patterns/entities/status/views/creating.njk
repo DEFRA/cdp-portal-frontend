@@ -31,6 +31,7 @@
   {% block xhrContent %}
 
     {% call appPolling({
+      nonce: nonce,
       id: "dervice-creating-" + entity.name,
       enabled: true,
       url: "/" + pluralEntityKind + "/" + entity.name + "/status",

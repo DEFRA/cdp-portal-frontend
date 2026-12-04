@@ -117,7 +117,7 @@
     <meta name="service-environment" content="{{ serviceEnvironment }}">
   {% endif %}
   {% if not isProduction and not isTest %}
-    <script type="module" src="/public/@vite/client"></script>
+    <script type="module" src="/public/@vite/client" nonce={{ nonce }}></script>
   {% endif %}
 {% endblock %}
 

@@ -49,6 +49,7 @@
     {% block xhrContent %}
 
       {% call appPolling({
+        nonce: nonce,
         id: "decommission",
         enabled: shouldPoll,
         url: routeLookup("admin/decommissions/{repositoryName}", { params: { repositoryName: entity.name } }),
