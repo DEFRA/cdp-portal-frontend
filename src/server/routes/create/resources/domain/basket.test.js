@@ -9,7 +9,9 @@ import {
 } from './basket.js'
 
 vi.mock('node:crypto', () => {
-  return { default: { randomUUID: vi.fn(() => '123456789') } }
+  return {
+    randomUUID: vi.fn(() => '123456789')
+  }
 })
 
 test('Creates initial basket', () => {
