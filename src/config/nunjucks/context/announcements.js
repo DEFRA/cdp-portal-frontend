@@ -34,7 +34,7 @@ announcements.set('isIe', {
 })
 
 announcements.set('serviceNowDown', {
-  html: "ServiceNow is having problems. Your CDP deployments are not affected, but their change requests may show <strong>Failed</strong> until it's fixed. Retrying may fail until then."
+  html: 'ServiceNow is currently experiencing issues that may cause change requests to fail. Retrying may also fail until the issues are resolved. CDP deployments are unaffected.'
 })
 
 announcements.set('hasBreakGlass', (request, breakGlassScope) => {

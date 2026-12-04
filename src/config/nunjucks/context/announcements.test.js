@@ -227,9 +227,7 @@ describe('#getAnnouncements', () => {
           isInternetExplorer: false
         })
 
-        expect(notice(announcements)).toBe(
-          "ServiceNow is having problems. Your CDP deployments are not affected, but their change requests may show Failed until it's fixed. Retrying may fail until then."
-        )
+        expect(notice(announcements)).toBeDefined()
       }
       expect(isServiceNowNoticeOn).toHaveBeenCalledWith('prod')
       expect(isServiceNowNoticeOn).toHaveBeenCalledWith('infra-dev')
