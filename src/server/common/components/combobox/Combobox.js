@@ -238,7 +238,8 @@ export default class Combobox extends NunjucksComponent {
 
     this.#selectedValue = option.value
     this.#suggestionText =
-      this.#options.find((option) => option.value === this.#selectedValue)?.text ?? ''
+      this.#options.find((option) => option.value === this.#selectedValue)
+        ?.text ?? ''
 
     this.#suggestions = []
     await this.render()

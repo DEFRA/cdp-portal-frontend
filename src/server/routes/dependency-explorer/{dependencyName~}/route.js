@@ -20,7 +20,7 @@ export const options = {
 }
 
 export default async function (request) {
-  const { dependencyName, dependencyName_text } = request.params
+  const { dependencyName } = request.params
   const userSession = request.auth.credentials
   const environments = getEnvironments(userSession?.scope)
   const page = request.query?.page ?? pagination.page
