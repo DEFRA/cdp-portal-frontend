@@ -125,6 +125,7 @@
             },
             value: dependencyName,
             url: '/dependency-explorer/api/deps-search',
+            suggestionClasses: "app-typeahead--leading-hint",
             placeholder: "Search by dependency"
           }) }}
         </div>
@@ -167,39 +168,19 @@
         </div>
 
       {% endcall %}
-    </div>
 
-<<<<<<< HEAD
-      {# TODO: Remove once autocomplete is replaced #}
-      <hx-partial data-hx-target="#app-data-list" data-hx-nonce="{{ nonce }}" style="display: none;">
-        {{ appEntityDataList({
-          items:  [
-            {
-              heading: {
-                text: 'Count'
-              },
-              entity: {
-                kind: 'text',
-                value: totalItems | formatNumber,
-                title: totalItems,
-                dataJs: 'rows-loader',
-                classes: 'app-loader app-loader--visiable'
-              }
-            }
-          ]
-=======
-    <div id="results">
-      {% call(params) appEntityTable(tableData) %}
-        {{  dependencyRow({
-          rowClasses: params.rowClasses,
-          loopIndex: params.loopIndex,
-          entityStage: params.row.entityStage,
-          dependencyName: params.row.dependencyName,
-          dependencyVersion: params.row.dependencyVersion,
-          dependencyType: params.row.dependencyType
->>>>>>> 4d78ae371 (Use Typeahead for depName)
-        }) }}
-      {% endcall %}
+      <div id="results">
+        {% call(params) appEntityTable(tableData) %}
+          {{  dependencyRow({
+            rowClasses: params.rowClasses,
+            loopIndex: params.loopIndex,
+            entityStage: params.row.entityStage,
+            dependencyName: params.row.dependencyName,
+            dependencyVersion: params.row.dependencyVersion,
+            dependencyType: params.row.dependencyType
+          }) }}
+        {% endcall %}
+      </div>
     </div>
   {% endblock %}
 
