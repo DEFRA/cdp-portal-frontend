@@ -61,7 +61,7 @@ export default class Typeahead extends NunjucksComponent {
     this.#chevronButton.classList.remove('app-typeahead__chevron-button--open')
   }
 
-  #updateValue(value, dispatchChangeEvent = true) {
+  #updateValue(value) {
     if (value) {
       this.#valueInputElement.setAttribute('name', this.dataset.name)
     } else {
@@ -69,12 +69,6 @@ export default class Typeahead extends NunjucksComponent {
     }
 
     this.#valueInputElement.value = value
-
-    if (dispatchChangeEvent) {
-      this.#valueInputElement.dispatchEvent(
-        new Event('change', { bubbles: true })
-      )
-    }
   }
 
   async #onKeyDown(event) {
@@ -110,7 +104,6 @@ export default class Typeahead extends NunjucksComponent {
 
   #onInput() {
     this.#suggestionText = this.#inputElement.value
-    this.#updateValue(this.#suggestionText, false)
 
     if (this.#suggestionText) {
       this.#clearButton.classList.add('app-typeahead__clear-button--show')
