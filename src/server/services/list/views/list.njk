@@ -14,11 +14,12 @@
 
   {% if isAdmin %}
     {% call appFilterGroup({
-      action: '',
+      action: action,
       clear: {
-        url: ''
+        url: clear
       },
       attributes: {
+        'data-hx-action': action,
         'data-hx-target': '#results',
         'data-hx-select': '#results',
         'data-hx-push-url': 'true',
@@ -45,7 +46,7 @@
         formGroup: {
           classes: "app-form-group--inline"
         },
-        value: formValues.service,
+        value: query.service,
         options: serviceFilters,
         placeholder: "Search by service"
       }) }}
@@ -64,7 +65,7 @@
         formGroup: {
           classes: "app-form-group--inline"
         },
-        value: formValues.teamId,
+        value: query.teamId,
         options: teamFilters
       }) }}
     </div>
