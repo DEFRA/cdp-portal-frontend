@@ -191,6 +191,7 @@ const component = `
                       data-hx-swap="outerSync"
                       data-hx-include="#user"
                       data-htmx-powered="true"
+                      data-hx-nonce="NONCE"
                   />
 
                   <button
