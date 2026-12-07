@@ -258,7 +258,7 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
 
   <form id="dependencyForm" action="" method="POST"
     data-hx-post=""
-    data-hx-trigger="change"
+    data-hx-trigger="change, submit halt"
     data-hx-target="#filtersAndResults"
     data-hx-indicator="[data-js='results-loader']"
     data-hx-push-url="true"
@@ -277,11 +277,6 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
 
 
 
-<script data-testid="app-autocomplete-suggestions" nonce="">
-  window.cdp = window.cdp || {};
-  window.cdp.suggestions = window.cdp.suggestions || {};
-  window.cdp.suggestions["dependency"] = []
-</script>
 
 
 <div
@@ -346,10 +341,11 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
         data-1p-ignore
         data-lpignore="true"
         autocomplete="off"
-data-hx-get="/dependency-explorer/api/deps-search"        data-hx-trigger="input changed delay:200ms, focus"
+data-hx-get="/dependency-explorer/api/deps-search"        data-hx-trigger="input[this.value.length > 1] changed delay:200ms, focus[this.value.length > 1]"
         data-hx-target="#app-typeahead-dependencyName-suggestions"
         data-hx-swap="outerSync scroll:top"
         data-hx-include="#dependencyName"
+        data-hx-nonce=""
         data-hx-status:5xx="swap:none"
       />
 
@@ -402,12 +398,12 @@ data-js="search-dependency-loader">
   class="app-typeahead__suggestions"
   id="app-typeahead-dependencyName-suggestions"
   aria-labelledby="dependencyName-label"
-  aria-expanded="false"
+  aria-expanded="true"
   role="listbox"
   data-testid="app-autocomplete-suggestions"
 >
     <li
-      class="app-typeahead__suggestion"
+      class="app-typeahead__suggestion app-typeahead__suggestion--disabled"
       role="option"
       tabindex="-1"
       id="app-typeahead--suggestion-1"
@@ -421,7 +417,7 @@ data-js="search-dependency-loader">
           name="app-typeahead--option"
           value=""
           class="app-typeahead__option"
-        />
+disabled        />
            - - no results - -
       </label>
 
@@ -457,8 +453,9 @@ data-js="results-loader">
     <div id="filtersAndResults">
 
 
-<form action="/dependency-explorer/undefined%3Aundefined" method="get" class="app-filter-group-form"
-data-hx-action="/dependency-explorer/undefined%3Aundefined" data-hx-method="get" data-hx-trigger="change, submit halt" data-hx-target="#filtersAndResults" data-hx-select="#filtersAndResults" data-hx-indicator="[data-js=&#39;rows-loader&#39;]" data-hx-push-url="true" data-hx-nonce=""   data-testid="app-filters-form"
+
+<form action="/dependency-explorer/undefined" method="get" class="app-filter-group-form"
+data-hx-action="/dependency-explorer/undefined" data-hx-method="get" data-hx-trigger="change, submit halt" data-hx-push-url="true" data-hx-target="#filtersAndResults" data-hx-select="#filtersAndResults" data-hx-indicator="[data-js=&#39;rows-loader&#39;]" data-hx-nonce=""   data-testid="app-filters-form"
 >
   <fieldset class="govuk-fieldset">
     <div id="app-filter-group-filters" class="app-filter-group">
