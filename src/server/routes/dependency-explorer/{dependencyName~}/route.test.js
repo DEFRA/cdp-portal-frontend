@@ -70,19 +70,30 @@ describe('Dependency explorer page', () => {
   test('shows the known vulnerability it was opened from', async () => {
     const { result, statusCode } = await mockAuthAndRenderUrl(server, {
       targetUrl:
-        '/dependency-explorer/npm:debug?versionStart=4.4.2&versionEnd=4.4.2&vulnerability=debug-4-4-2',
+        '/dependency-explorer/npm:govuk-prototype-kit?versionBelow=13.20.7&tag=latest&vulnerability=govuk-prototype-kit-13',
       isAdmin: false,
       isTenant: true
     })
 
     expect(statusCode).toBe(statusCodes.ok)
-    expect(result).toContain('Pin to 4.4.1 and rebuild.')
+    expect(result).toContain('Upgrade to 13.20.7 or later before deploying.')
     expect(result).toContain('data-testid="app-back-to-vulnerabilities"')
   })
 
   test('ignores an unknown vulnerability', async () => {
     const { result, statusCode } = await mockAuthAndRenderUrl(server, {
       targetUrl: '/dependency-explorer/npm:debug?vulnerability=unknown',
+      isAdmin: false,
+      isTenant: true
+    })
+
+    expect(statusCode).toBe(statusCodes.ok)
+    expect(result).not.toContain('data-testid="app-back-to-vulnerabilities"')
+  })
+
+  test('ignores a known vulnerability for a different dependency', async () => {
+    const { result, statusCode } = await mockAuthAndRenderUrl(server, {
+      targetUrl: '/dependency-explorer/npm:lodash?vulnerability=debug-4-4-2',
       isAdmin: false,
       isTenant: true
     })

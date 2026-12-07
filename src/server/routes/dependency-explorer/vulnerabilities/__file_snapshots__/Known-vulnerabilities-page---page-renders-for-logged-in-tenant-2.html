@@ -273,13 +273,13 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
 
     <strong>govuk-prototype-kit</strong>
 </td>
-      <td class="govuk-table__cell">      <code class="app-code-inline">versionEnd: 13.18.0</code><br>
+      <td class="govuk-table__cell">      <code class="app-code-inline">versionBelow: 13.20.7</code><br>
       <code class="app-code-inline">tag: latest</code><br>
 </td>
-      <td class="govuk-table__cell">    Upgrade to 13.18.1 or later.
-    <a class="app-link" href="https://github.com/alphagov/govuk-prototype-kit/security/advisories" target="_blank" rel="noopener noreferrer">Advisories</a>
+      <td class="govuk-table__cell">    Critical: allows unauthorised file access. Upgrade to 13.20.7 or later before deploying.
+    <a class="app-link" href="https://github.com/alphagov/govuk-prototype-kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
 </td>
-      <td class="govuk-table__cell">    <a class="app-link" href="/dependency-explorer/npm:govuk-prototype-kit?versionEnd=13.18.0&amp;tag=latest&amp;vulnerability=govuk-prototype-kit-13-18-0" data-testid="app-find-services-link">Find services</a>
+      <td class="govuk-table__cell">    <a class="app-link" href="/dependency-explorer/npm:govuk-prototype-kit?versionBelow=13.20.7&amp;tag=latest&amp;vulnerability=govuk-prototype-kit-13" data-testid="app-find-services-link">Find services</a>
 </td>
     </tr>
     <tr class="govuk-table__row">
@@ -287,15 +287,16 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
   npm
 </strong>
 
-    <strong>debug</strong>
+    <strong>govuk-prototype-kit</strong>
 </td>
-      <td class="govuk-table__cell">      <code class="app-code-inline">versionStart: 4.4.2</code><br>
-      <code class="app-code-inline">versionEnd: 4.4.2</code><br>
+      <td class="govuk-table__cell">      <code class="app-code-inline">versionStart: 14.0.0</code><br>
+      <code class="app-code-inline">versionBelow: 14.0.5</code><br>
+      <code class="app-code-inline">tag: latest</code><br>
 </td>
-      <td class="govuk-table__cell">    Compromised release (supply chain attack). Any build that installed it may have leaked secrets. Pin to 4.4.1 and rebuild.
-    <a class="app-link" href="https://www.npmjs.com/package/debug?activeTab=versions" target="_blank" rel="noopener noreferrer">Versions</a>
+      <td class="govuk-table__cell">    Critical: allows unauthorised file access. Upgrade to 14.0.5 or later before deploying.
+    <a class="app-link" href="https://github.com/alphagov/govuk-prototype-kit/releases" target="_blank" rel="noopener noreferrer">Releases</a>
 </td>
-      <td class="govuk-table__cell">    <a class="app-link" href="/dependency-explorer/npm:debug?versionStart=4.4.2&amp;versionEnd=4.4.2&amp;vulnerability=debug-4-4-2" data-testid="app-find-services-link">Find services</a>
+      <td class="govuk-table__cell">    <a class="app-link" href="/dependency-explorer/npm:govuk-prototype-kit?versionStart=14.0.0&amp;versionBelow=14.0.5&amp;tag=latest&amp;vulnerability=govuk-prototype-kit-14" data-testid="app-find-services-link">Find services</a>
 </td>
     </tr>
     <tr class="govuk-table__row">
@@ -308,10 +309,44 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
       <td class="govuk-table__cell">      <code class="app-code-inline">versionBelow: 22.0.0</code><br>
       <code class="app-code-inline">environment: prod</code><br>
 </td>
-      <td class="govuk-table__cell">    Out of LTS. Move to Node 24 (active LTS).
+      <td class="govuk-table__cell">    Node 21 and earlier is end-of-life and no longer gets security fixes. Upgrade to Node 24 or 26 (LTS).
     <a class="app-link" href="https://nodejs.org/en/about/previous-releases" target="_blank" rel="noopener noreferrer">Node.js releases</a>
 </td>
-      <td class="govuk-table__cell">    <a class="app-link" href="/dependency-explorer/binary:node?versionBelow=22.0.0&amp;environment=prod&amp;vulnerability=node-out-of-lts" data-testid="app-find-services-link">Find services</a>
+      <td class="govuk-table__cell">    <a class="app-link" href="/dependency-explorer/binary:node?versionBelow=22.0.0&amp;environment=prod&amp;vulnerability=node-below-22" data-testid="app-find-services-link">Find services</a>
+</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">    <strong class="govuk-tag app-tag">
+  binary
+</strong>
+
+    <strong>node</strong>
+</td>
+      <td class="govuk-table__cell">      <code class="app-code-inline">versionStart: 23.0.0</code><br>
+      <code class="app-code-inline">versionBelow: 24.0.0</code><br>
+      <code class="app-code-inline">environment: prod</code><br>
+</td>
+      <td class="govuk-table__cell">    Node 23 is end-of-life and no longer gets security fixes. Upgrade to Node 24 or 26 (LTS).
+    <a class="app-link" href="https://nodejs.org/en/about/previous-releases" target="_blank" rel="noopener noreferrer">Node.js releases</a>
+</td>
+      <td class="govuk-table__cell">    <a class="app-link" href="/dependency-explorer/binary:node?versionStart=23.0.0&amp;versionBelow=24.0.0&amp;environment=prod&amp;vulnerability=node-23" data-testid="app-find-services-link">Find services</a>
+</td>
+    </tr>
+    <tr class="govuk-table__row">
+      <td class="govuk-table__cell">    <strong class="govuk-tag app-tag">
+  binary
+</strong>
+
+    <strong>node</strong>
+</td>
+      <td class="govuk-table__cell">      <code class="app-code-inline">versionStart: 25.0.0</code><br>
+      <code class="app-code-inline">versionBelow: 26.0.0</code><br>
+      <code class="app-code-inline">environment: prod</code><br>
+</td>
+      <td class="govuk-table__cell">    Node 25 is end-of-life and no longer gets security fixes. Upgrade to Node 24 or 26 (LTS).
+    <a class="app-link" href="https://nodejs.org/en/about/previous-releases" target="_blank" rel="noopener noreferrer">Node.js releases</a>
+</td>
+      <td class="govuk-table__cell">    <a class="app-link" href="/dependency-explorer/binary:node?versionStart=25.0.0&amp;versionBelow=26.0.0&amp;environment=prod&amp;vulnerability=node-25" data-testid="app-find-services-link">Find services</a>
 </td>
     </tr>
   </tbody>

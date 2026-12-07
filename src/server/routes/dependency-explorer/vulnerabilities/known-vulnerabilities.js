@@ -1,37 +1,74 @@
 export const knownVulnerabilities = [
   {
-    id: 'govuk-prototype-kit-13-18-0',
+    id: 'govuk-prototype-kit-13',
     dependency: { type: 'npm', name: 'govuk-prototype-kit' },
-    action: 'Upgrade to 13.18.1 or later.',
-    source: {
-      text: 'Advisories',
-      href: 'https://github.com/alphagov/govuk-prototype-kit/security/advisories'
-    },
-    query: { versionEnd: '13.18.0', tag: 'latest' }
-  },
-  {
-    id: 'debug-4-4-2',
-    dependency: { type: 'npm', name: 'debug' },
     action:
-      'Compromised release (supply chain attack). Any build that installed it may have leaked secrets. Pin to 4.4.1 and rebuild.',
+      'Critical: allows unauthorised file access. Upgrade to 13.20.7 or later before deploying.',
     source: {
-      text: 'Versions',
-      href: 'https://www.npmjs.com/package/debug?activeTab=versions'
+      text: 'Releases',
+      href: 'https://github.com/alphagov/govuk-prototype-kit/releases'
     },
-    query: { versionStart: '4.4.2', versionEnd: '4.4.2' }
+    query: { versionBelow: '13.20.7', tag: 'latest' }
   },
   {
-    id: 'node-out-of-lts',
+    id: 'govuk-prototype-kit-14',
+    dependency: { type: 'npm', name: 'govuk-prototype-kit' },
+    action:
+      'Critical: allows unauthorised file access. Upgrade to 14.0.5 or later before deploying.',
+    source: {
+      text: 'Releases',
+      href: 'https://github.com/alphagov/govuk-prototype-kit/releases'
+    },
+    query: { versionStart: '14.0.0', versionBelow: '14.0.5', tag: 'latest' }
+  },
+  {
+    id: 'node-below-22',
     dependency: { type: 'binary', name: 'node' },
-    action: 'Out of LTS. Move to Node 24 (active LTS).',
+    action:
+      'Node 21 and earlier is end-of-life and no longer gets security fixes. Upgrade to Node 24 or 26 (LTS).',
     source: {
       text: 'Node.js releases',
       href: 'https://nodejs.org/en/about/previous-releases'
     },
     query: { versionBelow: '22.0.0', environment: 'prod' }
+  },
+  {
+    id: 'node-23',
+    dependency: { type: 'binary', name: 'node' },
+    action:
+      'Node 23 is end-of-life and no longer gets security fixes. Upgrade to Node 24 or 26 (LTS).',
+    source: {
+      text: 'Node.js releases',
+      href: 'https://nodejs.org/en/about/previous-releases'
+    },
+    query: {
+      versionStart: '23.0.0',
+      versionBelow: '24.0.0',
+      environment: 'prod'
+    }
+  },
+  {
+    id: 'node-25',
+    dependency: { type: 'binary', name: 'node' },
+    action:
+      'Node 25 is end-of-life and no longer gets security fixes. Upgrade to Node 24 or 26 (LTS).',
+    source: {
+      text: 'Node.js releases',
+      href: 'https://nodejs.org/en/about/previous-releases'
+    },
+    query: {
+      versionStart: '25.0.0',
+      versionBelow: '26.0.0',
+      environment: 'prod'
+    }
   }
 ]
 
-export function findKnownVulnerability(id) {
-  return knownVulnerabilities.find((vulnerability) => vulnerability.id === id)
+export function findKnownVulnerability(id, dependency) {
+  return knownVulnerabilities.find(
+    (vulnerability) =>
+      vulnerability.id === id &&
+      vulnerability.dependency.type === dependency.type &&
+      vulnerability.dependency.name === dependency.name
+  )
 }

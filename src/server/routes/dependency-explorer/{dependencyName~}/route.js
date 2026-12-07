@@ -93,7 +93,10 @@ export default async function (request) {
     vulnerabilitiesUrl: request.routeLookup(
       'dependency-explorer/vulnerabilities'
     ),
-    vulnerability: findKnownVulnerability(request.query.vulnerability),
+    vulnerability: findKnownVulnerability(request.query.vulnerability, {
+      type: depType,
+      name: depName
+    }),
     pageUrl: request.routeLookup('dependency-explorer', {
       params: {
         dependencyName
