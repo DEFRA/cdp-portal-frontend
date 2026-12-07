@@ -20,10 +20,14 @@ describe('About Test Suite page', () => {
     mockCommonTestSuiteCalls(testSuite)
     mockTestRuns(testSuite)
     server = await initialiseServer()
+
+    vi.useFakeTimers({ advanceTimers: true })
+    vi.setSystemTime(new Date('2025-05-10T14:16:00.000Z'))
   })
 
   afterAll(async () => {
     await server.stop({ timeout: 0 })
+    vi.useRealTimers()
   })
 
   test('page renders for logged in admin user', async () => {
