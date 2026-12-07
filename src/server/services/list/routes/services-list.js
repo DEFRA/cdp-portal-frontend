@@ -34,6 +34,7 @@ const servicesListRoute = {
       caption: 'All',
       action: path,
       clear: path,
+      query: request.query,
       xhrElement: 'all-services',
       tableData: {
         headers: [
