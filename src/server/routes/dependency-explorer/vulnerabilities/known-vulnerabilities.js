@@ -61,6 +61,28 @@ export const knownVulnerabilities = [
       versionBelow: '26.0.0',
       environment: 'prod'
     }
+  },
+  {
+    id: 'axios-1-14-1',
+    dependency: { type: 'npm', name: 'axios' },
+    action:
+      'Compromised release (supply chain attack) that installs a remote access trojan. Treat any build that installed it as compromised: rotate secrets it could reach, remove it and rebuild.',
+    source: {
+      text: 'StepSecurity',
+      href: 'https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan'
+    },
+    query: { versionStart: '1.14.1', versionEnd: '1.14.1' }
+  },
+  {
+    id: 'axios-0-30-4',
+    dependency: { type: 'npm', name: 'axios' },
+    action:
+      'Compromised release (supply chain attack) that installs a remote access trojan. Treat any build that installed it as compromised: rotate secrets it could reach, remove it and rebuild.',
+    source: {
+      text: 'StepSecurity',
+      href: 'https://www.stepsecurity.io/blog/axios-compromised-on-npm-malicious-versions-drop-remote-access-trojan'
+    },
+    query: { versionStart: '0.30.4', versionEnd: '0.30.4' }
   }
 ]
 

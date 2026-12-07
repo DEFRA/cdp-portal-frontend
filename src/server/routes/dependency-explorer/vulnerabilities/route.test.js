@@ -44,5 +44,8 @@ describe('Known vulnerabilities page', () => {
     expect(result).toContain(
       'href="/dependency-explorer/binary:node?versionStart=23.0.0&amp;versionBelow=24.0.0&amp;environment=prod&amp;vulnerability=node-23"'
     )
+    expect(result).toContain(
+      'href="/dependency-explorer/npm:axios?versionStart=1.14.1&amp;versionEnd=1.14.1&amp;vulnerability=axios-1-14-1"'
+    )
   })
 })
