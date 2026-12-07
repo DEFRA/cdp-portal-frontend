@@ -69,6 +69,10 @@ export default class Typeahead extends NunjucksComponent {
     }
 
     this.#valueInputElement.value = value
+
+    this.#valueInputElement.dispatchEvent(
+      new Event('change', { bubbles: true })
+    )
   }
 
   async #onKeyDown(event) {
@@ -94,6 +98,10 @@ export default class Typeahead extends NunjucksComponent {
         ...this.querySelectorAll('input:not([type="text"])')
       ].at(-1)
       lastOption?.focus()
+    } else if (code === 'enter') {
+      if (!this.#suggestionText) {
+        this.#updateValue('')
+      }
     }
   }
 
@@ -108,7 +116,7 @@ export default class Typeahead extends NunjucksComponent {
     if (this.#suggestionText) {
       this.#clearButton.classList.add('app-typeahead__clear-button--show')
     } else {
-      this.#clearButton.classList.remove('app-typeahead__clear-button--show')
+      this.#clearSuggestions()
     }
   }
 
