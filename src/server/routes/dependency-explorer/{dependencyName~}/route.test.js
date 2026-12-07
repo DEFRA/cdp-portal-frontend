@@ -67,6 +67,30 @@ describe('Dependency explorer page', () => {
     expect(result).toMatchFile()
   })
 
+  test('shows the known vulnerability it was opened from', async () => {
+    const { result, statusCode } = await mockAuthAndRenderUrl(server, {
+      targetUrl:
+        '/dependency-explorer/npm:debug?versionStart=4.4.2&versionEnd=4.4.2&vulnerability=debug-4-4-2',
+      isAdmin: false,
+      isTenant: true
+    })
+
+    expect(statusCode).toBe(statusCodes.ok)
+    expect(result).toContain('Pin to 4.4.1 and rebuild.')
+    expect(result).toContain('data-testid="app-back-to-vulnerabilities"')
+  })
+
+  test('ignores an unknown vulnerability', async () => {
+    const { result, statusCode } = await mockAuthAndRenderUrl(server, {
+      targetUrl: '/dependency-explorer/npm:debug?vulnerability=unknown',
+      isAdmin: false,
+      isTenant: true
+    })
+
+    expect(statusCode).toBe(statusCodes.ok)
+    expect(result).not.toContain('data-testid="app-back-to-vulnerabilities"')
+  })
+
   test('page renders for logged out user', async () => {
     const { result, statusCode } = await mockAuthAndRenderUrl(server, {
       targetUrl: '/dependency-explorer',
