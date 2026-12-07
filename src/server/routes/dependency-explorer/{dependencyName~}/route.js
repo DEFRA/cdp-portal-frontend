@@ -58,7 +58,7 @@ export default async function (request) {
   let totalPages = 1
 
   const [depType = '', depName = ''] = dependencyName?.split(':') ?? []
-  if (dependencyName) {
+  if (depType && depName) {
     const { results: dependents, meta } = await getDependencyDependents(
       depType,
       depName,
