@@ -99,9 +99,10 @@
         {% if params.url %}data-hx-get="{{ params.url }}"{% endif %}
         data-hx-trigger="input[this.value.length > 1] changed delay:200ms, focus[this.value.length > 1]"
         data-hx-target="#app-typeahead-{{ params.name }}-suggestions"
-        data-hx-swap="outerSync"
+        data-hx-swap="outerSync scroll:top"
         data-hx-include="#{{ params.id }}"
         data-hx-nonce="{{ params.nonce }}"
+        data-hx-status:5xx="swap:none"
       />
 
 
@@ -134,8 +135,8 @@
 
     {{ appTypeaheadSuggestions({
       inputName: params.name,
-      suggestions: suggestions,
-      suggestionText: suggestionText,
+      suggestions: [],
+      suggestionText: '',
       suggestionsContainer: params.suggestionsContainer
     }) }}
 

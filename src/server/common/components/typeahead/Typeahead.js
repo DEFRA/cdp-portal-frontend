@@ -30,7 +30,7 @@ export default class Typeahead extends NunjucksComponent {
     )
     this.#valueInputElement = this.querySelector(`#${this.dataset.id}`)
     this.#suggestionsContainer = this.querySelector(
-      `#app-typeahead-${this.dataset.id}-suggestions`
+      `#app-typeahead-${this.dataset.name}-suggestions`
     )
     this.#clearButton = this.querySelector(
       `#app-typeahead-${this.dataset.id}-clear-button`
@@ -61,7 +61,7 @@ export default class Typeahead extends NunjucksComponent {
     this.#chevronButton.classList.remove('app-typeahead__chevron-button--open')
   }
 
-  #updateValue(value, dispatchChangeEvent = true) {
+  #updateValue(value) {
     if (value) {
       this.#valueInputElement.setAttribute('name', this.dataset.name)
     } else {
@@ -70,11 +70,9 @@ export default class Typeahead extends NunjucksComponent {
 
     this.#valueInputElement.value = value
 
-    if (dispatchChangeEvent) {
-      this.#valueInputElement.dispatchEvent(
-        new Event('change', { bubbles: true })
-      )
-    }
+    this.#valueInputElement.dispatchEvent(
+      new Event('change', { bubbles: true })
+    )
   }
 
   async #onKeyDown(event) {
@@ -100,6 +98,10 @@ export default class Typeahead extends NunjucksComponent {
         ...this.querySelectorAll('input:not([type="text"])')
       ].at(-1)
       lastOption?.focus()
+    } else if (code === 'enter') {
+      if (!this.#suggestionText) {
+        this.#updateValue('')
+      }
     }
   }
 
@@ -110,12 +112,11 @@ export default class Typeahead extends NunjucksComponent {
 
   #onInput() {
     this.#suggestionText = this.#inputElement.value
-    this.#updateValue(this.#suggestionText, false)
 
     if (this.#suggestionText) {
       this.#clearButton.classList.add('app-typeahead__clear-button--show')
     } else {
-      this.#clearButton.classList.remove('app-typeahead__clear-button--show')
+      this.#clearSuggestions()
     }
   }
 
@@ -151,6 +152,8 @@ export default class Typeahead extends NunjucksComponent {
       ].at(-1)
       lastOption?.focus()
     } else if (code === 'enter') {
+      if (option.disabled) return
+
       this.#suggestionText = option.labels[0]?.textContent?.trim() ?? ''
       this.#inputElement.value = this.#suggestionText
       this.#updateValue(option.value)
@@ -163,10 +166,12 @@ export default class Typeahead extends NunjucksComponent {
     if (event.target instanceof HTMLInputElement) return // Keyboard selection
 
     const item = event.target.closest('li')
-    const label = item.querySelector('label')
+    const label = item?.querySelector('label')
     if (!label) return
 
     const option = label.control
+    if (option.disabled) return
+
     this.#suggestionText = option.labels[0]?.textContent?.trim() ?? ''
     this.#inputElement.value = this.#suggestionText
     this.#updateValue(option.value)
