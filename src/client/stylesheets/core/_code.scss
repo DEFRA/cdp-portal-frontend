@@ -28,3 +28,7 @@
   border-radius: $app-border-radius;
   background-color: $app-brand-background-colour-light;
 }
+
+.app-code-inline--no-wrap {
+  white-space: nowrap;
+}

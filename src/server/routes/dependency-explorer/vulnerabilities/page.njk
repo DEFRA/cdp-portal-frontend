@@ -11,7 +11,7 @@
 
   {% set searchHtml %}
     {% for filter in vulnerability.search %}
-      <code class="app-code-inline">{{ filter }}</code><br>
+      <code class="app-code-inline app-code-inline--no-wrap">{{ filter }}</code><br>
     {% endfor %}
   {% endset %}
 
@@ -28,7 +28,7 @@
     { html: dependencyHtml },
     { html: searchHtml },
     { html: actionHtml },
-    { html: findHtml }
+    { html: findHtml, classes: "app-!-no-wrap" }
   ]) }}
 {% endfor %}
 
