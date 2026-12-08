@@ -1,0 +1,51 @@
+{% extends "layouts/page.njk" %}
+{% from "govuk/components/table/macro.njk" import govukTable %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% set rows = [] %}
+{% for vulnerability in vulnerabilities %}
+  {% set dependencyHtml %}
+    {{ govukTag({ text: vulnerability.dependency.type, classes: "app-tag" }) }}
+    <strong>{{ vulnerability.dependency.name }}</strong>
+  {% endset %}
+
+  {% set searchHtml %}
+    {% for filter in vulnerability.search %}
+      <code class="app-code-inline app-code-inline--no-wrap">{{ filter }}</code><br>
+    {% endfor %}
+  {% endset %}
+
+  {% set actionHtml %}
+    {{ vulnerability.action }}
+    <a class="app-link" href="{{ vulnerability.source.href }}" target="_blank" rel="noopener noreferrer">{{ vulnerability.source.text }}</a>
+  {% endset %}
+
+  {% set findHtml %}
+    <a class="app-link" href="{{ vulnerability.explorerUrl }}" data-testid="app-find-services-link">Find services</a>
+  {% endset %}
+
+  {{ rows.push([
+    { html: dependencyHtml },
+    { html: searchHtml },
+    { html: actionHtml },
+    { html: findHtml, classes: "app-!-no-wrap" }
+  ]) }}
+{% endfor %}
+
+{% block content %}
+  {{ appPageHeading({
+    text: "Known vulnerabilities",
+    intro: "Vulnerabilities we've asked teams to act on. Each link opens Dependency Explorer with the filters set."
+  }) }}
+
+  {{ govukTable({
+    classes: "app-table app-table--inverse",
+    head: [
+      { text: "Dependency" },
+      { text: "Search" },
+      { text: "What to do" },
+      { html: '<span class="govuk-visually-hidden">Link</span>' }
+    ],
+    rows: rows
+  }) }}
+{% endblock %}

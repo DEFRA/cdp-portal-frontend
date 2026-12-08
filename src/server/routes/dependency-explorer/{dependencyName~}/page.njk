@@ -7,7 +7,11 @@
 {% block content %}
   {{ appPageHeading({
     text: "Dependency Explorer",
-    intro: "View the services which are using a dependency"
+    intro: "View the services which are using a dependency",
+    cta: {
+      text: "See known vulnerabilities",
+      href: vulnerabilitiesUrl
+    }
   }) }}
 
   <form id="dependencyForm" action="" method="POST"
@@ -59,6 +63,15 @@
 
   {% block xhrContent %}
     <div id="filtersAndResults">
+      {% if vulnerability %}
+        {% call appInfo({ classes: "govuk-!-margin-bottom-4" }) %}
+          Services affected by a known vulnerability in <strong>{{ vulnerability.dependency.name }}</strong>.
+          {{ vulnerability.action }}
+          <a class="app-link" href="{{ vulnerability.source.href }}" target="_blank" rel="noopener noreferrer">{{ vulnerability.source.text }}</a>
+          · <a class="app-link" href="{{ vulnerabilitiesUrl }}" data-testid="app-back-to-vulnerabilities">Back to known vulnerabilities</a>
+        {% endcall %}
+      {% endif %}
+
       {% call appFilterGroup({
         action: pageUrl,
         clear: {

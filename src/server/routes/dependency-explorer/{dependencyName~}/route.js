@@ -8,6 +8,7 @@ import { fetchEntities } from '#server/common/helpers/fetch/fetch-entities.js'
 import { buildPagination } from '#server/common/helpers/build-pagination.js'
 import { pagination } from '#server/common/constants/pagination.js'
 import Joi from 'joi'
+import { findKnownVulnerability } from '../vulnerabilities/known-vulnerabilities.js'
 
 export const options = {
   id: 'dependency-explorer',
@@ -89,6 +90,13 @@ export default async function (request) {
 
   return {
     pageTitle: 'Dependencies Explorer',
+    vulnerabilitiesUrl: request.routeLookup(
+      'dependency-explorer/vulnerabilities'
+    ),
+    vulnerability: findKnownVulnerability(request.query.vulnerability, {
+      type: depType,
+      name: depName
+    }),
     pageUrl: request.routeLookup('dependency-explorer', {
       params: {
         dependencyName
