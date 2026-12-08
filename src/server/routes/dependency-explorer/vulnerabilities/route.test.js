@@ -36,13 +36,13 @@ describe('Known vulnerabilities page', () => {
     })
 
     expect(result).toContain(
-      'href="/dependency-explorer/npm:govuk-prototype-kit?versionBelow=13.20.7&amp;tag=latest&amp;vulnerability=govuk-prototype-kit-13"'
+      'href="/dependency-explorer/npm:govuk-prototype-kit?versionEnd=13.20.6&amp;tag=latest&amp;vulnerability=govuk-prototype-kit-13"'
     )
     expect(result).toContain(
-      'href="/dependency-explorer/npm:govuk-prototype-kit?versionStart=14.0.0&amp;versionBelow=14.0.5&amp;tag=latest&amp;vulnerability=govuk-prototype-kit-14"'
+      'href="/dependency-explorer/npm:govuk-prototype-kit?versionStart=14.0.0&amp;versionEnd=14.0.4&amp;tag=latest&amp;vulnerability=govuk-prototype-kit-14"'
     )
     expect(result).toContain(
-      'href="/dependency-explorer/binary:node?versionStart=23.0.0&amp;versionBelow=24.0.0&amp;environment=prod&amp;vulnerability=node-23"'
+      'href="/dependency-explorer/binary:node?versionStart=23.0.0&amp;versionEnd=23.11.1&amp;environment=prod&amp;vulnerability=node-23"'
     )
     expect(result).toContain(
       'href="/dependency-explorer/npm:axios?versionStart=1.14.1&amp;versionEnd=1.14.1&amp;vulnerability=axios-1-14-1"'

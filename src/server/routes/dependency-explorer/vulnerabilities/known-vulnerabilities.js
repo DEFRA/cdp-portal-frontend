@@ -8,7 +8,7 @@ export const knownVulnerabilities = [
       text: 'Releases',
       href: 'https://github.com/alphagov/govuk-prototype-kit/releases'
     },
-    query: { versionBelow: '13.20.7', tag: 'latest' }
+    query: { versionEnd: '13.20.6', tag: 'latest' }
   },
   {
     id: 'govuk-prototype-kit-14',
@@ -19,10 +19,10 @@ export const knownVulnerabilities = [
       text: 'Releases',
       href: 'https://github.com/alphagov/govuk-prototype-kit/releases'
     },
-    query: { versionStart: '14.0.0', versionBelow: '14.0.5', tag: 'latest' }
+    query: { versionStart: '14.0.0', versionEnd: '14.0.4', tag: 'latest' }
   },
   {
-    id: 'node-below-22',
+    id: 'node-21-and-earlier',
     dependency: { type: 'binary', name: 'node' },
     action:
       'Node 21 and earlier is end-of-life and no longer gets security fixes. Upgrade to Node 24 or 26 (LTS).',
@@ -30,7 +30,7 @@ export const knownVulnerabilities = [
       text: 'Node.js releases',
       href: 'https://nodejs.org/en/about/previous-releases'
     },
-    query: { versionBelow: '22.0.0', environment: 'prod' }
+    query: { versionEnd: '21.7.3', environment: 'prod' }
   },
   {
     id: 'node-23',
@@ -43,7 +43,7 @@ export const knownVulnerabilities = [
     },
     query: {
       versionStart: '23.0.0',
-      versionBelow: '24.0.0',
+      versionEnd: '23.11.1',
       environment: 'prod'
     }
   },
@@ -58,7 +58,7 @@ export const knownVulnerabilities = [
     },
     query: {
       versionStart: '25.0.0',
-      versionBelow: '26.0.0',
+      versionEnd: '25.9.0',
       environment: 'prod'
     }
   },

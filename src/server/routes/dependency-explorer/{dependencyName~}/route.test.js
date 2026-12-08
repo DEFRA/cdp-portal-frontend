@@ -70,7 +70,7 @@ describe('Dependency explorer page', () => {
   test('shows the known vulnerability it was opened from', async () => {
     const { result, statusCode } = await mockAuthAndRenderUrl(server, {
       targetUrl:
-        '/dependency-explorer/npm:govuk-prototype-kit?versionBelow=13.20.7&tag=latest&vulnerability=govuk-prototype-kit-13',
+        '/dependency-explorer/npm:govuk-prototype-kit?versionEnd=13.20.6&tag=latest&vulnerability=govuk-prototype-kit-13',
       isAdmin: false,
       isTenant: true
     })

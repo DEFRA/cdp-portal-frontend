@@ -27,10 +27,6 @@ export async function getDependencyDependents(type, name, query = {}) {
     searchUrl.searchParams.set('lteVersion', query.versionEnd)
   }
 
-  if (query.versionBelow) {
-    searchUrl.searchParams.set('ltVersion', query.versionBelow)
-  }
-
   if (query.entity) {
     searchUrl.searchParams.set('entity', query.entity)
   }

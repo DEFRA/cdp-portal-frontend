@@ -161,25 +161,6 @@
       </div>
 
       <div class="app-filters__item">
-        {{ govukInput({
-          id: "versionBelow",
-          name: "versionBelow",
-          classes: "app-input app-input--medium app-input--block",
-          label: {
-            text: "Dependency version below",
-            classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
-          },
-          formGroup: {
-            classes: "app-form-group--inline"
-          },
-          value: query.versionBelow,
-          attributes: {
-            placeholder: "Below version"
-          }
-        }) }}
-      </div>
-
-      <div class="app-filters__item">
         {{ appCombobox({
           id: "team",
           name: "team",
