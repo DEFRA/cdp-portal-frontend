@@ -1,8 +1,11 @@
 import Joi from 'joi'
 import Boom from '@hapi/boom'
 
+// TODO: Rename file to services-list
+
 import { buildServicesFavouritesTableData } from '../helpers/build-services-favourites-table-data.js'
 import { servicesInfoToDataList } from '../transformers/services-info-to-data-list.js'
+import { buildAllServicesTableData } from '../helpers/build-all-services-table-data.js'
 
 const servicesFavouritesListRoute = {
   options: {
@@ -20,20 +23,22 @@ const servicesFavouritesListRoute = {
   handler: async (request, h) => {
     const userScopes = request.auth.credentials?.scope ?? []
     const isAuthenticated = request.auth.isAuthenticated
+    const isAdmin = request.auth?.credentials?.isAdmin
     const service = request.query.service
     const teamId = request.query.teamId
 
-    const { rows, servicesCount, filters } =
-      await buildServicesFavouritesTableData({
-        service,
-        teamId,
-        userScopes
-      })
+    const { rows, servicesCount, filters } = isAdmin
+      ? await buildAllServicesTableData({ service, teamId, userScopes })
+      : await buildServicesFavouritesTableData({
+          service,
+          teamId,
+          userScopes
+        })
     const path = '/services'
 
     return h.view('services/list/views/list', {
-      pageTitle: isAuthenticated ? 'My Services' : 'Services',
-      caption: isAuthenticated ? 'My' : null,
+      pageTitle: isAuthenticated && !isAdmin ? 'My Services' : 'Services',
+      caption: isAuthenticated && !isAdmin ? 'My' : null,
       action: path,
       clear: path,
       query: request.query,
