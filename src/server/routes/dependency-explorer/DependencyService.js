@@ -1,5 +1,7 @@
 import { config } from '#config/config.js'
 
+const runtimeStage = 'run'
+
 export async function getDependencyDependents(type, name, query = {}) {
   const baseUrl = config.get('sbomExplorerBackendUrl')
   const searchUrl = new URL(
@@ -29,6 +31,14 @@ export async function getDependencyDependents(type, name, query = {}) {
 
   if (query.entity) {
     searchUrl.searchParams.set('entity', query.entity)
+  }
+
+  if (query.stage === 'runtime') {
+    searchUrl.searchParams.set('stage', runtimeStage)
+  }
+
+  if (query.stage === 'buildtime') {
+    searchUrl.searchParams.set('excludeStage', runtimeStage)
   }
 
   if (query.page) {
