@@ -154,11 +154,11 @@ export default class Typeahead extends NunjucksComponent {
     } else if (code === 'enter') {
       if (option.disabled) return
 
+      this.#clearSuggestions()
+
       this.#suggestionText = option.labels[0]?.textContent?.trim() ?? ''
       this.#inputElement.value = this.#suggestionText
       this.#updateValue(option.value)
-
-      this.#clearSuggestions()
     }
   }
 
@@ -172,11 +172,11 @@ export default class Typeahead extends NunjucksComponent {
     const option = label.control
     if (option.disabled) return
 
+    this.#clearSuggestions()
+
     this.#suggestionText = option.labels[0]?.textContent?.trim() ?? ''
     this.#inputElement.value = this.#suggestionText
     this.#updateValue(option.value)
-
-    this.#clearSuggestions()
   }
 
   #onSuggestionsChange(event) {
