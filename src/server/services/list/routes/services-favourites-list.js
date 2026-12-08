@@ -36,6 +36,7 @@ const servicesFavouritesListRoute = {
       caption: isAuthenticated ? 'My' : null,
       action: path,
       clear: path,
+      query: request.query,
       xhrElement: 'my-services',
       tableData: {
         headers: [
