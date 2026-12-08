@@ -10,6 +10,7 @@ export const servicesTypeaheadRoute = {
     id: 'services/typeahead',
     validate: {
       query: Joi.object({
+        service: Joi.string().allow(''),
         service_text: Joi.string().allow('')
       }),
       failAction: () => Boom.boomify(Boom.notFound())

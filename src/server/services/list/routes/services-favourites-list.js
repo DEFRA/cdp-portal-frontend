@@ -26,7 +26,7 @@ const servicesFavouritesListRoute = {
     const userScopes = request.auth.credentials?.scope ?? []
     const isAuthenticated = request.auth.isAuthenticated
     const isAdmin = request.auth?.credentials?.isAdmin
-    const service = request.query.service
+    const service = request.query.service_text ?? request.query.service
     const teamId = request.query.teamId
 
     const { rows, servicesCount, filters } = isAdmin

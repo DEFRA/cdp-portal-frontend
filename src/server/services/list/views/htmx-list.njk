@@ -20,6 +20,7 @@
       },
       attributes: {
         'data-hx-action': action,
+        'data-hx-trigger': 'change, submit halt, input changed delay:200ms from:#app-typeahead-filters-service-input',
         'data-hx-target': '#results',
         'data-hx-select': '#results',
         'data-hx-push-url': 'true',
@@ -46,7 +47,7 @@
         formGroup: {
           classes: "app-form-group--inline"
         },
-        value: query.service,
+        value: query.service or query.service_text,
         url: "/services/typeahead",
         placeholder: "Search by service"
       }) }}
