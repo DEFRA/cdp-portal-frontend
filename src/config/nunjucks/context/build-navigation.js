@@ -14,9 +14,7 @@ export async function buildNavigation(request, userSession) {
   const teamIds = getUserTeamsUnexpanded(request)
 
   const documentationPath = request.routeLookup('documentation')
-  const servicesPath = userSession?.isAdmin
-    ? request.routeLookup('services/all')
-    : request.routeLookup('services')
+  const servicesPath = request.routeLookup('services')
   const apisPath = request.routeLookup('apis')
   const testSuitesPath = request.routeLookup('test-suites')
   const runningServicesPath =

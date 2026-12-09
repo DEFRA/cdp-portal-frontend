@@ -153,7 +153,7 @@ describe('#buildNavigation', () => {
           }
         ],
         primary: buildPrimaryNav({
-          servicesHref: '/services/all',
+          servicesHref: '/services',
           includeRequests: true
         }),
         admin: [
