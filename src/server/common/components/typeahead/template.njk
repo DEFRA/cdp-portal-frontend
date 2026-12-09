@@ -98,7 +98,7 @@
         autocomplete="off"
         data-testid="app-autocomplete-input"
         {% if params.url %}data-hx-get="{{ params.url }}"{% endif %}
-        data-hx-trigger="input[this.value.length > 1] changed delay:200ms, focus[this.value.length > 1]"
+        data-hx-trigger="input[this.value.length > 1] delay:200ms, focus[this.value.length > 1]"
         data-hx-target="#app-typeahead-{{ params.name }}-suggestions"
         data-hx-swap="outerSync scroll:top"
         data-hx-include="#{{ params.id }}"
