@@ -5,8 +5,8 @@ export const knownVulnerabilities = [
     action:
       'Critical: allows unauthorised file access. Upgrade to 13.20.7 or later before deploying.',
     source: {
-      text: 'Releases',
-      href: 'https://github.com/alphagov/govuk-prototype-kit/releases'
+      text: 'Advisory',
+      href: 'https://github.com/alphagov/govuk-prototype-kit/security/advisories/GHSA-9vx8-m7qr-2fjm'
     },
     query: { versionEnd: '13.20.6', tag: 'latest' }
   },
@@ -16,8 +16,8 @@ export const knownVulnerabilities = [
     action:
       'Critical: allows unauthorised file access. Upgrade to 14.0.5 or later before deploying.',
     source: {
-      text: 'Releases',
-      href: 'https://github.com/alphagov/govuk-prototype-kit/releases'
+      text: 'Advisory',
+      href: 'https://github.com/alphagov/govuk-prototype-kit/security/advisories/GHSA-9vx8-m7qr-2fjm'
     },
     query: { versionStart: '14.0.0', versionEnd: '14.0.4', tag: 'latest' }
   },
