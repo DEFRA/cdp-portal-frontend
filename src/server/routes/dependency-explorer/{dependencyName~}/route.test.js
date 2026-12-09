@@ -112,6 +112,11 @@ describe('Dependency explorer page', () => {
     })
 
     expect(statusCode).toBe(statusCodes.ok)
+    expect(getDependencyDependents).toHaveBeenCalledWith(
+      'npm',
+      '@hapi/hapi',
+      expect.anything()
+    )
     expect(result).toContain(
       'action="/dependency-explorer/npm%3A%40hapi%2Fhapi"'
     )

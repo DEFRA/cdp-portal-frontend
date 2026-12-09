@@ -9,6 +9,7 @@ import { buildPagination } from '#server/common/helpers/build-pagination.js'
 import { pagination } from '#server/common/constants/pagination.js'
 import Joi from 'joi'
 import { findKnownVulnerability } from '../vulnerabilities/known-vulnerabilities.js'
+import { dependencyExplorerUrl } from '../dependency-explorer-url.js'
 
 export const options = {
   id: 'dependency-explorer',
@@ -101,11 +102,7 @@ export default async function (request) {
       type: depType,
       name: depName
     }),
-    pageUrl: request.routeLookup('dependency-explorer', {
-      params: {
-        dependencyName: dependencyName && encodeURIComponent(dependencyName)
-      }
-    }),
+    pageUrl: dependencyExplorerUrl(request, dependencyName),
     query: request.query,
     dependencyType: depType,
     dependencyName: depName,
@@ -145,11 +142,6 @@ export async function POST(request, h) {
   const { dependencyName = '' } = request.payload
 
   return h.redirect(
-    request.routeLookup('dependency-explorer', {
-      params: {
-        dependencyName: encodeURIComponent(dependencyName)
-      },
-      query: request.query
-    })
+    dependencyExplorerUrl(request, dependencyName, request.query)
   )
 }
