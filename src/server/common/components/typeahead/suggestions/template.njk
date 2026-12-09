@@ -16,7 +16,7 @@
       class="app-typeahead__suggestion{% if suggestion.disabled %} app-typeahead__suggestion--disabled{% endif %}"
       role="option"
       tabindex="-1"
-      id="app-typeahead-{{ params.id }}-suggestion-{{ loop.index }}"
+      id="app-typeahead-{{ params.inputName }}-suggestion-{{ loop.index }}"
       aria-posinset="{{ loop.index }}"
       aria-setsize="{{ suggestions.length }}"
       aria-selected="{{'true' if suggestion.value == params.value else 'false'}}"
@@ -24,7 +24,7 @@
       <label class="app-suggestion__value">
         <input
           type="radio"
-          name="app-typeahead-{{ params.id }}-option"
+          name="app-typeahead-{{ params.inputName }}-option"
           value="{{ suggestion.value }}"
           class="app-typeahead__option"
           {% if suggestion.disabled %}disabled{% endif %}

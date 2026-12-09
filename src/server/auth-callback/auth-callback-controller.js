@@ -36,13 +36,6 @@ export const authCallbackController = {
     let redirect = yar.flash(sessionNames.referrer)?.at(0) ?? '/'
     logger.info(`Login complete, redirecting user to ${redirect}`)
 
-    if (session && redirect === '/services') {
-      const { scopeFlags } = await fetchScopes(session.token)
-      if (scopeFlags?.isAdmin) {
-        redirect = request.routeLookup('services/all')
-      }
-    }
-
     if (session && redirect === '/running-services') {
       const { scopes } = await fetchScopes(session.token)
       const teamIds = getUserTeamsUnexpanded({

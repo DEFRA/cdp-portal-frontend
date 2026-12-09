@@ -113,7 +113,7 @@ Documentation
 
               
               <li class="govuk-service-navigation__item govuk-service-navigation__item--active">
-                  <a class="govuk-service-navigation__link" href="/services/all" aria-current="page" data-testid="nav-services">
+                  <a class="govuk-service-navigation__link" href="/services" aria-current="page" data-testid="nav-services">
                                     
                   <strong class="govuk-service-navigation__active-fallback">Services</strong>
 
@@ -671,7 +671,8 @@ data-hx-action="/dependency-explorer/services/test-service/1.0.0" data-hx-method
         data-1p-ignore
         data-lpignore="true"
         autocomplete="off"
-data-hx-get="/dependency-explorer/api/deps-search"        data-hx-trigger="input[this.value.length > 1] changed delay:200ms, focus[this.value.length > 1]"
+        data-testid="app-autocomplete-input"
+data-hx-get="/dependency-explorer/api/deps-search"        data-hx-trigger="input[this.value.length > 1] delay:200ms, focus[this.value.length > 1]"
         data-hx-target="#app-typeahead-dependencyName-suggestions"
         data-hx-swap="outerSync scroll:top"
         data-hx-include="#dependencyName"
@@ -731,7 +732,7 @@ data-hx-get="/dependency-explorer/api/deps-search"        data-hx-trigger="input
       class="app-typeahead__suggestion app-typeahead__suggestion--disabled"
       role="option"
       tabindex="-1"
-      id="app-typeahead--suggestion-1"
+      id="app-typeahead-dependencyName-suggestion-1"
       aria-posinset="1"
       aria-setsize="1"
       aria-selected="false"
@@ -739,7 +740,7 @@ data-hx-get="/dependency-explorer/api/deps-search"        data-hx-trigger="input
       <label class="app-suggestion__value">
         <input
           type="radio"
-          name="app-typeahead--option"
+          name="app-typeahead-dependencyName-option"
           value=""
           class="app-typeahead__option"
 disabled        />

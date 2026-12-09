@@ -156,9 +156,9 @@ export default class Typeahead extends NunjucksComponent {
 
       this.#suggestionText = option.labels[0]?.textContent?.trim() ?? ''
       this.#inputElement.value = this.#suggestionText
-      this.#updateValue(option.value)
 
       this.#clearSuggestions()
+      this.#updateValue(option.value)
     }
   }
 
@@ -174,9 +174,8 @@ export default class Typeahead extends NunjucksComponent {
 
     this.#suggestionText = option.labels[0]?.textContent?.trim() ?? ''
     this.#inputElement.value = this.#suggestionText
-    this.#updateValue(option.value)
-
     this.#clearSuggestions()
+    this.#updateValue(option.value)
   }
 
   #onSuggestionsChange(event) {

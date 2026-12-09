@@ -113,7 +113,7 @@ Documentation
 
               
               <li class="govuk-service-navigation__item">
-                  <a class="govuk-service-navigation__link" href="/services/all" data-testid="nav-services">
+                  <a class="govuk-service-navigation__link" href="/services" data-testid="nav-services">
                                     
 Services
                   </a>
@@ -347,7 +347,8 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
         data-1p-ignore
         data-lpignore="true"
         autocomplete="off"
-data-hx-get="/dependency-explorer/api/deps-search"        data-hx-trigger="input[this.value.length > 1] changed delay:200ms, focus[this.value.length > 1]"
+        data-testid="app-autocomplete-input"
+data-hx-get="/dependency-explorer/api/deps-search"        data-hx-trigger="input[this.value.length > 1] delay:200ms, focus[this.value.length > 1]"
         data-hx-target="#app-typeahead-dependencyName-suggestions"
         data-hx-swap="outerSync scroll:top"
         data-hx-include="#dependencyName"
@@ -412,7 +413,7 @@ data-js="search-dependency-loader">
       class="app-typeahead__suggestion app-typeahead__suggestion--disabled"
       role="option"
       tabindex="-1"
-      id="app-typeahead--suggestion-1"
+      id="app-typeahead-dependencyName-suggestion-1"
       aria-posinset="1"
       aria-setsize="1"
       aria-selected="false"
@@ -420,7 +421,7 @@ data-js="search-dependency-loader">
       <label class="app-suggestion__value">
         <input
           type="radio"
-          name="app-typeahead--option"
+          name="app-typeahead-dependencyName-option"
           value=""
           class="app-typeahead__option"
 disabled        />
