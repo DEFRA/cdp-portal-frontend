@@ -103,7 +103,7 @@ export default async function (request) {
     }),
     pageUrl: request.routeLookup('dependency-explorer', {
       params: {
-        dependencyName
+        dependencyName: dependencyName && encodeURIComponent(dependencyName)
       }
     }),
     query: request.query,

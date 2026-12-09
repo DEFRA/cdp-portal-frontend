@@ -104,6 +104,19 @@ describe('Dependency explorer page', () => {
     expect(result).not.toContain('data-testid="app-back-to-vulnerabilities"')
   })
 
+  test('keeps a scoped dependency name in one path segment for filters', async () => {
+    const { result, statusCode } = await mockAuthAndRenderUrl(server, {
+      targetUrl: '/dependency-explorer/npm%3A%40hapi%2Fhapi',
+      isAdmin: false,
+      isTenant: true
+    })
+
+    expect(statusCode).toBe(statusCodes.ok)
+    expect(result).toContain(
+      'action="/dependency-explorer/npm%3A%40hapi%2Fhapi"'
+    )
+  })
+
   test('page renders for logged out user', async () => {
     const { result, statusCode } = await mockAuthAndRenderUrl(server, {
       targetUrl: '/dependency-explorer',

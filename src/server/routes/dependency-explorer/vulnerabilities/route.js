@@ -12,7 +12,11 @@ export default function (request) {
       source,
       search: Object.entries(query).map(([key, value]) => `${key}: ${value}`),
       explorerUrl: request.routeLookup('dependency-explorer', {
-        params: { dependencyName: `${dependency.type}:${dependency.name}` },
+        params: {
+          dependencyName: encodeURIComponent(
+            `${dependency.type}:${dependency.name}`
+          )
+        },
         query: { ...query, vulnerability: id }
       })
     })
