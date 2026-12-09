@@ -1,3 +1,4 @@
+import { dependencyExplorerUrl } from '../dependency-explorer-url.js'
 import { knownVulnerabilities } from './known-vulnerabilities.js'
 
 export const options = {
@@ -11,10 +12,11 @@ export default function (request) {
       action,
       source,
       search: Object.entries(query).map(([key, value]) => `${key}: ${value}`),
-      explorerUrl: request.routeLookup('dependency-explorer', {
-        params: { dependencyName: `${dependency.type}:${dependency.name}` },
-        query: { ...query, vulnerability: id }
-      })
+      explorerUrl: dependencyExplorerUrl(
+        request,
+        `${dependency.type}:${dependency.name}`,
+        { ...query, vulnerability: id }
+      )
     })
   )
 
