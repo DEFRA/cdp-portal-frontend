@@ -46,7 +46,7 @@
             Updated
           </a>
           {{ appTime({
-            text: databaseDetail.created | formatDistanceToNow,
+            withoutSeconds: true,
             datetime: databaseDetail.created
           }) }} ago by {{ databaseDetail.user.displayName }}
         </div>
