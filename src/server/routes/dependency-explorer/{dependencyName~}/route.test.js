@@ -76,7 +76,9 @@ describe('Dependency explorer page', () => {
     })
 
     expect(statusCode).toBe(statusCodes.ok)
-    expect(result).toContain('Upgrade to 13.20.7 or later before deploying.')
+    expect(result).toContain(
+      'Upgrade to 13.20.7 (or a later 13.x), or to 14.0.5 or later, before deploying.'
+    )
     expect(result).toContain('data-testid="app-back-to-vulnerabilities"')
   })
 
