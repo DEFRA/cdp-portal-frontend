@@ -47,6 +47,10 @@ export default async function (request) {
     }))
   )
   const tagOptions = buildOptions(entityTags)
+  const stageOptions = buildOptions([
+    { value: 'runtime', text: 'Runtime' },
+    { value: 'buildtime', text: 'Build time' }
+  ])
   const entityOptions = buildOptions(
     entities.map((entity) => ({
       value: entity.name,
@@ -107,6 +111,7 @@ export default async function (request) {
     dependencyName: depName,
     environmentOptions,
     tagOptions,
+    stageOptions,
     teamOptions,
     entityOptions,
     totalItems,
