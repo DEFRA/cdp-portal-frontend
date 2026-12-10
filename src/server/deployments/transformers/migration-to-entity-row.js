@@ -13,7 +13,12 @@ function migrationToEntityRow(migration) {
       ? {
           html: `
             <div style="display: flex; align-items: center; justify-content: flex-start;">
-              ${renderIcon('database-icon', { classes: 'app-icon--small govuk-!-margin-right-1' })} ${noValue}
+              ${renderIcon('database-icon', { classes: 'app-icon--small govuk-!-margin-right-1' })} ${buildLink(
+                {
+                  href: `/deployments/database-updates/${environment}/${cdpMigrationId}`,
+                  text: noValue
+                }
+              )}
             </div>
           `
         }
