@@ -78,6 +78,34 @@ export const comboboxStyleguide = {
           }
         ]
       }
-    }
+    },
+    {
+      title: 'Multiple',
+      params: {
+        label: {
+          text: 'By'
+        },
+        hint: {
+          text: 'Choose a user'
+        },
+        id: 'user-multiple',
+        name: 'user-multiple',
+        multiple: true,
+        options: [
+          {
+            text: 'RoboCop',
+            value: 'robo_cop'
+          },
+          {
+            text: 'Roger Rabbit',
+            value: 'roger_rabbit'
+          },
+          {
+            text: 'Barbie',
+            value: 'barbie'
+          }
+        ]
+      }
+    },
   ]
 }
