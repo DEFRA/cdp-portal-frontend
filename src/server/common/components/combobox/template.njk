@@ -73,9 +73,15 @@
         id="{{ params.id }}"
         class="govuk-select app-select js-hidden{{ ' govuk-select--error' if params.errorMessage.text }}"
         data-testid="app-progressive-input"
-        {% if multiple %}multiple{%endif%}
+        {% if multiple %}
+          multiple
+          size="1"
+        {% endif %}
       >
-        <option value="" {% if params.value == '' or params.value == undefined %}selected="selected"{% endif %}>- - select - -</option>
+        {% if not multiple %}
+          <option value="" {% if params.value == '' or params.value == undefined %}selected="selected"{% endif %}>- - select - -</option>
+        {% endif %}
+
         {% for option in options %}
           <option
             value="{{ option.value }}"
