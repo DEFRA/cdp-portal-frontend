@@ -17,7 +17,10 @@
     },
     javascript: true,
     multiple: true,
-    errorMessage: errorMessage
+    errorMessage: errorMessage,
+    attributes: {
+      accept: params.accept if params.accept else ''
+    }
   }) }}
 
   {{ govukButton({

@@ -1,3 +1,4 @@
+import { extname } from 'node:path'
 import { commonServiceExtensions } from '#server/common/helpers/ext/extensions.js'
 import {
   completeMultipartUpload,
@@ -9,6 +10,8 @@ import Boom from '@hapi/boom'
 import { parse } from '@hapi/subtext'
 import { importsAuth } from '../../../imports/helpers/imports-auth.js'
 import userHasBreakGlass from '#server/services/helpers/user-has-break-glass.js'
+
+export const ACCEPTED_FILE_EXTS = ['.dump']
 
 export const ext = [...commonServiceExtensions]
 
@@ -58,6 +61,10 @@ export async function POST(request) {
 
   if (isFolder) {
     return Boom.notFound('File only')
+  }
+
+  if (!ACCEPTED_FILE_EXTS.includes(extname(path))) {
+    return Boom.notFound('Invalid file type')
   }
 
   const { size } = request.payload

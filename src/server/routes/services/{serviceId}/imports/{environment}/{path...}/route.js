@@ -14,6 +14,7 @@ import Boom from '@hapi/boom'
 import userHasBreakGlass from '#server/services/helpers/user-has-break-glass.js'
 import { config } from '#config/config.js'
 import { importsAuth } from '../../helpers/imports-auth.js'
+import { ACCEPTED_FILE_EXTS } from '../../../imports-resource/{environment}/{path...}/route.js'
 
 const IMPORT_FILE_EXTS = ['.dump']
 
@@ -113,6 +114,7 @@ export default async function (request) {
     folderList,
     filenames: folderList.map(({ name }) => name),
     folderTree,
+    accept: ACCEPTED_FILE_EXTS.join(','),
     pageTitle: 'Imports',
     breadcrumbs: [
       {
