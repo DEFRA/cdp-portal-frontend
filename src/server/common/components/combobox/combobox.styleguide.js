@@ -106,6 +106,6 @@ export const comboboxStyleguide = {
           }
         ]
       }
-    },
+    }
   ]
 }

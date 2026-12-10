@@ -94,7 +94,8 @@ export default class Combobox extends NunjucksComponent {
         value: this.#selectedValue
       },
       suggestions: this.#suggestions,
-      suggestionText: this.#suggestionText
+      suggestionText: this.#suggestionText,
+      multiple: this.dataset.multiple
     })
 
     this.#suggestionsContainer.innerHTML = html

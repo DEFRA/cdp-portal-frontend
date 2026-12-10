@@ -12,7 +12,7 @@
   >
     <label class="app-suggestion__value">
       <input
-        type="radio"
+        type="{{"checkbox" if multiple else "radio"}}"
         name="app-combobox-{{ params.id }}-option"
         value="{{ suggestion.value }}"
         class="app-combobox__option"
