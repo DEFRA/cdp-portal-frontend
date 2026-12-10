@@ -11,6 +11,10 @@ $large-width: 40em;
   position: relative;
   width: $small-width;
   margin-bottom: govuk-spacing(4);
+
+  .app-select[multiple] {
+    height: auto;
+  }
 }
 
 .app-combobox--tiny {
