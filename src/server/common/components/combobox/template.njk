@@ -9,6 +9,7 @@
 {% set options = params.options if params.options else [] %}
 {% set suggestions = params.suggestions if params.suggestions else [] %}
 {% set multiple = true if params.multiple else false %}
+{% set selectedValues = params.value | union([]) if params.value else [] %}
 
 {% set currentOption = options | find({ value: params.value }) %}
 {% set currentOptionText = currentOption.text if currentOption and currentOption.value != '' else '' %}
@@ -79,13 +80,13 @@
         {% endif %}
       >
         {% if not multiple %}
-          <option value="" {% if params.value == '' or params.value == undefined %}selected="selected"{% endif %}>- - select - -</option>
+          <option value="" {% if selectedValues.length == 0 %}selected="selected"{% endif %}>- - select - -</option>
         {% endif %}
 
         {% for option in options %}
           <option
             value="{{ option.value }}"
-            {% if params.value == option.value %}selected="selected"{% endif %}
+            {% if selectedValues | find(option.value) %}selected="selected"{% endif %}
             {% if option.hint %}data-hint="{{ option.hint }}"{% endif %}
           >
             {{ option.text }}
