@@ -11,7 +11,7 @@
 {% set multiple = true if params.multiple else false %}
 {% set selectedValues = params.value | union([]) if params.value else [] %}
 
-{% set currentOption = options | find({ value: params.value }) %}
+{% set currentOption = options | find({ value: selectedValues[0] }) %}
 {% set currentOptionText = currentOption.text if currentOption and currentOption.value != '' else '' %}
 {% set suggestionText = params.suggestionText if params.suggestionText else currentOptionText %}
 

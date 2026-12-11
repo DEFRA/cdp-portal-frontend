@@ -1,3 +1,4 @@
+{% from "icons/complete-icon/macro.njk" import appCompleteIcon %}
 {% from "icons/tick-icon/macro.njk" import appTickIcon %}
 
 {% for suggestion in suggestions %}
@@ -10,6 +11,16 @@
     aria-setsize="{{ suggestions.length }}"
     aria-selected="{{'true' if selectedValues | includes(suggestion.value) else 'false'}}"
   >
+    {% if multiple %}
+      <span class="app-suggestion__checkbox">
+        {% if selectedValues | includes(suggestion.value) %}
+          {{ appCompleteIcon({
+            classes: 'app-icon--tiny'
+          }) }}
+        {% endif %}
+      </span>
+    {% endif %}
+
     <label class="app-suggestion__value">
       <input
         type="{{"checkbox" if multiple else "radio"}}"
@@ -29,12 +40,14 @@
       <span class="app-suggestion__hint">{{ suggestion.hint }}</span>
     {% endif %}
 
-    <span class="app-suggestion__action">
-      {% if selectedValues | includes(suggestion.value) %}
-        {{ appTickIcon({
-          classes: 'app-icon--tiny'
-        }) }}
-      {% endif %}
-    </span>
+    {% if not multiple %}
+      <span class="app-suggestion__action">
+        {% if selectedValues | includes(suggestion.value) %}
+          {{ appTickIcon({
+            classes: 'app-icon--tiny'
+          }) }}
+        {% endif %}
+      </span>
+    {% endif %}
   </li>
 {% endfor %}
