@@ -41,7 +41,7 @@ jobs:
         run: npm run security-audit
 
       - name: Publish Hot Fix
-        uses: DEFRA/cdp-build-action/build-hotfix@main
+        uses: DEFRA/cdp-build-action/build-hotfix@CORE-3812-switch-to-tag-version
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           push-build-stages: true

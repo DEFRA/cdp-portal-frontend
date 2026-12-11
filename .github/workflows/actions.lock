@@ -13,11 +13,11 @@ workflows:
     '.github/workflows/publish-hotfix.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
-        - 'defra/cdp-build-action@main'
+        - 'defra/cdp-build-action@CORE-3812-switch-to-tag-version'
     '.github/workflows/publish.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
-        - 'defra/cdp-build-action@main'
+        - 'defra/cdp-build-action@CORE-3812-switch-to-tag-version'
         - 'sonarsource/sonarqube-scan-action@v8.5.0'
 dependencies:
     'actions/checkout@v6':
@@ -45,11 +45,6 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'anothrnick/github-tag-action@4ed44965e0db8dab2b466a16da04aec3cc312fd8':
-        ref: '1.75.0'
-        commit: 'sha1-4ed44965e0db8dab2b466a16da04aec3cc312fd8'
-        owner_id: 5082160
-        repo_id: 205024298
     'aws-actions/amazon-ecr-login@v2':
         ref: 'v2'
         commit: 'sha1-7290e214a610b32bc0eef81748948b6d466a8783'
@@ -65,18 +60,23 @@ dependencies:
         commit: 'sha1-e1253824e5c10ff9df46874f81ed3ec929e19cfd'
         owner_id: 57468012
         repo_id: 220391287
-    'defra/cdp-build-action@main':
-        ref: 'main'
-        commit: 'sha1-e48f64a5c90fe53773bce0bd5d8195fbd19aae95'
+    'defra/cdp-build-action@CORE-3812-switch-to-tag-version':
+        ref: 'CORE-3812-switch-to-tag-version'
+        commit: 'sha1-e7d3a6c47f9c5e35fe3b0f4ac81d180d51fbe4f0'
         owner_id: 5528822
         repo_id: 672954546
         uses:
-            - 'anothrnick/github-tag-action@4ed44965e0db8dab2b466a16da04aec3cc312fd8'
             - 'aws-actions/amazon-ecr-login@v2'
             - 'aws-actions/aws-secretsmanager-get-secrets@v3'
             - 'aws-actions/configure-aws-credentials@v6'
+            - 'defra/cdp-build-action@main'
             - 'docker/build-push-action@v7'
             - 'docker/login-action@v4'
+    'defra/cdp-build-action@main':
+        ref: 'main'
+        commit: 'sha1-65443408a51a7690a571c3a99e5615fe8717cac7'
+        owner_id: 5528822
+        repo_id: 672954546
     'defra/cdp-portal-journey-tests@main':
         ref: 'main'
         commit: 'sha1-d7d9f538f0853eb221989cd2f44ada0070c4e609'

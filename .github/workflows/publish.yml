@@ -27,7 +27,7 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v7.0.1
       - name: Build and Publish
-        uses: DEFRA/cdp-build-action/build@main
+        uses: DEFRA/cdp-build-action/build@CORE-3812-switch-to-tag-version
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
