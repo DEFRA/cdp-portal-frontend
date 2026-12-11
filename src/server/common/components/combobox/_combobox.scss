@@ -197,6 +197,16 @@ $large-width: 40em;
     padding: govuk-spacing(1) govuk-spacing(2);
   }
 
+  .app-suggestion__checkbox {
+    order: 1;
+    flex: 0 0 20px;
+    justify-content: flex-start;
+    margin: govuk-spacing(0) govuk-spacing(2);
+    border: 2px solid black;
+    height: 20px;
+    width: 10px;
+  }
+
   .app-suggestion__hint {
     order: 2;
     flex: 3;
