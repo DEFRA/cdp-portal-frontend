@@ -7,7 +7,7 @@ export default class Combobox extends NunjucksComponent {
   #options = []
   #suggestions = []
 
-  #selectedValue
+  #selectedValues = []
   #suggestionText
 
   #selectElement
@@ -48,6 +48,7 @@ export default class Combobox extends NunjucksComponent {
       `#app-combobox-${this.dataset.id}-chevron-button`
     )
 
+    this.#selectedValues = []
     const $options = this.querySelectorAll('select > option') ?? []
     $options.forEach(($option) => {
       if ($option.value) {
@@ -58,7 +59,7 @@ export default class Combobox extends NunjucksComponent {
         })
 
         if ($option.selected) {
-          this.#selectedValue = $option.value
+          this.#selectedValues.push($option.value)
         }
       }
     })
@@ -81,7 +82,7 @@ export default class Combobox extends NunjucksComponent {
         classes: this.dataset.formgroupClasses
       },
       suggestionText: this.#suggestionText,
-      value: this.#selectedValue,
+      value: this.#selectedValues,
       options: this.#options,
       suggestions: this.#suggestions
     })
@@ -90,12 +91,10 @@ export default class Combobox extends NunjucksComponent {
   // Render optimized for speed
   renderSuggestions() {
     const html = nunjucksEnvironment.render(suggestionsTemplate, {
-      params: {
-        value: this.#selectedValue
-      },
       suggestions: this.#suggestions,
       suggestionText: this.#suggestionText,
-      multiple: this.dataset.multiple
+      multiple: this.dataset.multiple,
+      selectedValues: this.#selectedValues
     })
 
     this.#suggestionsContainer.innerHTML = html
@@ -215,10 +214,8 @@ export default class Combobox extends NunjucksComponent {
     } else if (code === 'enter') {
       if (option.disabled) return
 
-      this.#selectedValue = option.value
-      this.#suggestionText =
-        this.#options.find((option) => option.value === this.#selectedValue)
-          ?.text ?? ''
+      this.#updateSelectedValues(option.value)
+      this.#suggestionText = option.text ?? ''
 
       this.#suggestions = []
       await this.render()
@@ -237,10 +234,8 @@ export default class Combobox extends NunjucksComponent {
     const option = label.control
     if (option.disabled) return
 
-    this.#selectedValue = option.value
-    this.#suggestionText =
-      this.#options.find((option) => option.value === this.#selectedValue)
-        ?.text ?? ''
+    this.#updateSelectedValues(option.value)
+    this.#suggestionText = option.text ?? ''
 
     this.#suggestions = []
     await this.render()
@@ -253,7 +248,7 @@ export default class Combobox extends NunjucksComponent {
   }
 
   async #onClearButtonClick() {
-    this.#selectedValue = undefined
+    this.#selectedValues = []
     this.#suggestionText = ''
 
     this.#suggestions = []
@@ -293,6 +288,19 @@ export default class Combobox extends NunjucksComponent {
     if (suggestions.length) return suggestions
 
     return testValue ? [{ text: '- - no results - - ', disabled: true }] : []
+  }
+
+  #updateSelectedValues(value) {
+    if (this.dataset.multiple) {
+      const index = this.#selectedValues.indexOf(value)
+      if (index > -1) {
+        this.#selectedValues.splice(index, 1)
+      } else {
+        this.#selectedValues.push(value)
+      }
+    } else {
+      this.#selectedValues = [value]
+    }
   }
 }
 
