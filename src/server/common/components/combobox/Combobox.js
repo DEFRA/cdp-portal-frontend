@@ -217,7 +217,7 @@ export default class Combobox extends NunjucksComponent {
       this.#updateSelectedValues(option.value)
       this.#suggestionText = option.text ?? ''
 
-      this.#suggestions = []
+      if (!this.dataset.multiple) this.#suggestions = []
       await this.render()
 
       this.#selectElement.dispatchEvent(new Event('change', { bubbles: true }))
@@ -237,7 +237,7 @@ export default class Combobox extends NunjucksComponent {
     this.#updateSelectedValues(option.value)
     this.#suggestionText = option.text ?? ''
 
-    this.#suggestions = []
+    if (!this.dataset.multiple) this.#suggestions = []
     await this.render()
 
     this.#selectElement.dispatchEvent(new Event('change', { bubbles: true }))
@@ -268,13 +268,14 @@ export default class Combobox extends NunjucksComponent {
   }
 
   #onDocumentClick(event) {
+    console.log(this.#suggestionsContainer.contains(event.target))
     if (
       this.#suggestions.length &&
       this.#inputElement !== event.target &&
       !this.#suggestionsContainer.contains(event.target)
     ) {
-      this.#suggestions = []
-      this.renderSuggestions()
+      //this.#suggestions = []
+      //this.renderSuggestions()
     }
   }
 
