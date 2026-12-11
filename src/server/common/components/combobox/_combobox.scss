@@ -201,10 +201,13 @@ $large-width: 40em;
     order: 1;
     flex: 0 0 20px;
     justify-content: flex-start;
-    margin: govuk-spacing(0) govuk-spacing(2);
-    border: 2px solid black;
+    margin-left: govuk-spacing(2);
+    padding: 0;
+    border: 2px solid $app-brand-border-colour-light;
+    background-color: white;
+;
     height: 20px;
-    width: 10px;
+    width: 20px;
   }
 
   .app-suggestion__hint {
