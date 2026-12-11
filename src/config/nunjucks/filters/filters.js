@@ -46,6 +46,10 @@ function replaceIgnoreCase(value, original, replacement) {
   return value?.replace(new RegExp(escapeRegExp(original), 'gi'), replacement)
 }
 
+function includes(value, match) {
+  return value?.includes(match)
+}
+
 export {
   assign,
   compact,
@@ -68,5 +72,6 @@ export {
   formatFileSize,
   encodePathSegments,
   uid,
-  replaceIgnoreCase
+  replaceIgnoreCase,
+  includes
 }
