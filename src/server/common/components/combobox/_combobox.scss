@@ -117,6 +117,12 @@ $large-width: 40em;
   cursor: pointer;
 }
 
+.app-combobox__lozenge {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+}
+
 .app-combobox__clear-button--show {
   display: block;
 }

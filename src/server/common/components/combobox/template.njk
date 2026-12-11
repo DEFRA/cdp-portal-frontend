@@ -5,15 +5,27 @@
 {% from "icons/chevron-icon/macro.njk" import appChevronIcon %}
 {% from "icons/cancel-icon/macro.njk" import appCancelIcon %}
 {% from "loader/macro.njk" import appLoader %}
+{% from "tag/macro.njk" import appTag %}
 
 {% set options = params.options if params.options else [] %}
 {% set suggestions = params.suggestions if params.suggestions else [] %}
 {% set multiple = true if params.multiple else false %}
 {% set selectedValues = params.value | union([]) if params.value else [] %}
 
-{% set currentOption = options | find({ value: selectedValues[0] }) %}
-{% set currentOptionText = currentOption.text if currentOption and currentOption.value != '' else '' %}
-{% set suggestionText = params.suggestionText if params.suggestionText else currentOptionText %}
+{% set lozengeText = '' %}
+{% if multiple %}
+  {% set suggestionText = params.suggestionText if params.suggestionText else '' %}
+  {% if selectedValues.length == 1 %}
+    {% set currentOption = options | find({ value: selectedValues[0] }) %}
+    {% set lozengeText = currentOption.text if currentOption and currentOption.value != '' else '' %}
+  {% elseif selectedValues.length > 1 %}
+    {% set lozengeText = selectedValues.length + ' selected' %}
+  {% endif %}
+{% else %}
+  {% set currentOption = options | find({ value: selectedValues[0] }) %}
+  {% set currentOptionText = currentOption.text if currentOption and currentOption.value != '' else '' %}
+  {% set suggestionText = params.suggestionText if params.suggestionText else currentOptionText %}
+{% endif %}
 
 {% set attributes = params.attributes if params.attributes else {} %}
 
@@ -113,6 +125,9 @@
         autocomplete="off"
       />
 
+      {% if lozengeText %}
+        {{ appTag({ text: lozengeText, classes: 'app-combobox__lozenge' }) }}
+      {% endif %}
 
       <button
         id="app-combobox-{{ params.id }}-chevron-button"
