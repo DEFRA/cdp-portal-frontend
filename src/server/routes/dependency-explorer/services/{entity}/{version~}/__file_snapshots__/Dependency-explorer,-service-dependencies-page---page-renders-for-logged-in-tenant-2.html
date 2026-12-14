@@ -277,7 +277,7 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
         <app-combobox
     data-id="versionInput"
     data-name="version"
-    data-value="1.0.0"
+    data-multiple=""
     data-classes="app-combobox--medium app-combobox--inline"
     data-label-text="Version"
     data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -295,6 +295,7 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
 </svg>
 "
   >
+
 
 
 
@@ -339,19 +340,14 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
         class="govuk-select app-select js-hidden"
         data-testid="app-progressive-input"
       >
-        <option value="" >- - select - -</option>
-          <option
-            value=""
-          >
-             - - select - - 
-          </option>
-          <option
-            value="1.0.0"
-selected="selected"          >
-            1.0.0
-          </option>
-      </select>
+          <option value="" >- - select - -</option>
 
+            <option
+              value="1.0.0"
+selected="selected"            >
+              1.0.0
+            </option>
+      </select>
 
       <input
         id="app-combobox-versionInput-input"
@@ -369,6 +365,7 @@ selected="selected"          >
         data-lpignore="true"
         autocomplete="off"
       />
+
 
 
       <button
@@ -453,7 +450,7 @@ data-hx-action="/dependency-explorer/services/test-service/1.0.0" data-hx-method
             <app-combobox
     data-id="dependencyType"
     data-name="dependencyType"
-    data-value=""
+    data-multiple=""
     data-classes="app-combobox--tiny app-combobox--inline"
     data-label-text="Dependency type"
     data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -462,6 +459,7 @@ data-hx-action="/dependency-explorer/services/test-service/1.0.0" data-hx-method
     data-formgroup-classes="app-form-group--inline"
     data-icon=""
   >
+
 
 
 
@@ -495,24 +493,19 @@ data-hx-action="/dependency-explorer/services/test-service/1.0.0" data-hx-method
         class="govuk-select app-select js-hidden"
         data-testid="app-progressive-input"
       >
-        <option value="" selected="selected">- - select - -</option>
-          <option
-            value=""
-          >
-             - - select - - 
-          </option>
-          <option
-            value="npm"
-          >
-            npm
-          </option>
-          <option
-            value="binary"
-          >
-            binary
-          </option>
-      </select>
+          <option value="" selected="selected">- - select - -</option>
 
+            <option
+              value="npm"
+            >
+              npm
+            </option>
+            <option
+              value="binary"
+            >
+              binary
+            </option>
+      </select>
 
       <input
         id="app-combobox-dependencyType-input"
@@ -530,6 +523,7 @@ data-hx-action="/dependency-explorer/services/test-service/1.0.0" data-hx-method
         data-lpignore="true"
         autocomplete="off"
       />
+
 
 
       <button
@@ -761,7 +755,7 @@ disabled        />
             <app-combobox
     data-id="entityStage"
     data-name="entityStage"
-    data-value=""
+    data-multiple=""
     data-classes="app-combobox--tiny app-combobox--inline"
     data-label-text="Stage"
     data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -770,6 +764,7 @@ disabled        />
     data-formgroup-classes="app-form-group--inline"
     data-icon=""
   >
+
 
 
 
@@ -803,24 +798,19 @@ disabled        />
         class="govuk-select app-select js-hidden"
         data-testid="app-progressive-input"
       >
-        <option value="" selected="selected">- - select - -</option>
-          <option
-            value=""
-          >
-             - - select - - 
-          </option>
-          <option
-            value="dev"
-          >
-            dev
-          </option>
-          <option
-            value="run"
-          >
-            run
-          </option>
-      </select>
+          <option value="" selected="selected">- - select - -</option>
 
+            <option
+              value="dev"
+            >
+              dev
+            </option>
+            <option
+              value="run"
+            >
+              run
+            </option>
+      </select>
 
       <input
         id="app-combobox-entityStage-input"
@@ -838,6 +828,7 @@ disabled        />
         data-lpignore="true"
         autocomplete="off"
       />
+
 
 
       <button

@@ -10,7 +10,12 @@
 {% set options = params.options if params.options else [] %}
 {% set suggestions = params.suggestions if params.suggestions else [] %}
 {% set multiple = true if params.multiple else false %}
-{% set selectedValues = params.value | union([]) if params.value else [] %}
+
+{% if params.value | isArray %}
+  {% set selectedValues = params.value %}
+{% else %}
+  {% set selectedValues = [params.value] if params.value else [] %}
+{% endif %}
 
 {% set lozengeText = '' %}
 {% if multiple %}
@@ -96,13 +101,15 @@
         {% endif %}
 
         {% for option in options %}
-          <option
-            value="{{ option.value }}"
-            {% if selectedValues | includes(option.value) %}selected="selected"{% endif %}
-            {% if option.hint %}data-hint="{{ option.hint }}"{% endif %}
-          >
-            {{ option.text }}
-          </option>
+          {% if option.value %}
+            <option
+              value="{{ option.value }}"
+              {% if selectedValues | includes(option.value) %}selected="selected"{% endif %}
+              {% if option.hint %}data-hint="{{ option.hint }}"{% endif %}
+            >
+              {{ option.text }}
+            </option>
+          {% endif %}
         {% endfor %}
       </select>
 

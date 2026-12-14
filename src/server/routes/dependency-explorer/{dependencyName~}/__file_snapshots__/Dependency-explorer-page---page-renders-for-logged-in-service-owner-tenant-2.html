@@ -458,7 +458,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
           <app-combobox
     data-id="entity"
     data-name="entity"
-    data-value=""
+    data-multiple=""
     data-classes="app-combobox--small app-combobox--inline"
     data-label-text="Service name"
     data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -467,6 +467,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
     data-formgroup-classes="app-form-group--inline"
     data-icon=""
   >
+
 
 
 
@@ -500,14 +501,9 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
         class="govuk-select app-select js-hidden"
         data-testid="app-progressive-input"
       >
-        <option value="" selected="selected">- - select - -</option>
-          <option
-            value=""
-          >
-             - - select - - 
-          </option>
-      </select>
+          <option value="" selected="selected">- - select - -</option>
 
+      </select>
 
       <input
         id="app-combobox-entity-input"
@@ -525,6 +521,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
         data-lpignore="true"
         autocomplete="off"
       />
+
 
 
       <button
@@ -603,7 +600,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
           <app-combobox
     data-id="team"
     data-name="team"
-    data-value=""
+    data-multiple=""
     data-classes="app-combobox--small app-combobox--inline"
     data-label-text="Team"
     data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -612,6 +609,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
     data-formgroup-classes="app-form-group--inline"
     data-icon=""
   >
+
 
 
 
@@ -645,34 +643,29 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
         class="govuk-select app-select js-hidden"
         data-testid="app-progressive-input"
       >
-        <option value="" selected="selected">- - select - -</option>
-          <option
-            value=""
-          >
-             - - select - - 
-          </option>
-          <option
-            value="fish-and-octopus"
-          >
-            Fish-and-octopus
-          </option>
-          <option
-            value="trees-and-forests"
-          >
-            Trees-and-forests
-          </option>
-          <option
-            value="bees"
-          >
-            Bees
-          </option>
-          <option
-            value="platform"
-          >
-            Platform
-          </option>
-      </select>
+          <option value="" selected="selected">- - select - -</option>
 
+            <option
+              value="fish-and-octopus"
+            >
+              Fish-and-octopus
+            </option>
+            <option
+              value="trees-and-forests"
+            >
+              Trees-and-forests
+            </option>
+            <option
+              value="bees"
+            >
+              Bees
+            </option>
+            <option
+              value="platform"
+            >
+              Platform
+            </option>
+      </select>
 
       <input
         id="app-combobox-team-input"
@@ -690,6 +683,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
         data-lpignore="true"
         autocomplete="off"
       />
+
 
 
       <button
@@ -748,7 +742,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
           <app-combobox
     data-id="environment"
     data-name="environment"
-    data-value=""
+    data-multiple=""
     data-classes="app-combobox--tiny app-combobox--inline"
     data-label-text="Environment"
     data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -757,6 +751,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
     data-formgroup-classes="app-form-group--inline"
     data-icon=""
   >
+
 
 
 
@@ -790,34 +785,29 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
         class="govuk-select app-select js-hidden"
         data-testid="app-progressive-input"
       >
-        <option value="" selected="selected">- - select - -</option>
-          <option
-            value=""
-          >
-             - - select - - 
-          </option>
-          <option
-            value="dev"
-          >
-            Dev
-          </option>
-          <option
-            value="test"
-          >
-            Test
-          </option>
-          <option
-            value="perf-test"
-          >
-            Perf-test
-          </option>
-          <option
-            value="prod"
-          >
-            Prod
-          </option>
-      </select>
+          <option value="" selected="selected">- - select - -</option>
 
+            <option
+              value="dev"
+            >
+              Dev
+            </option>
+            <option
+              value="test"
+            >
+              Test
+            </option>
+            <option
+              value="perf-test"
+            >
+              Perf-test
+            </option>
+            <option
+              value="prod"
+            >
+              Prod
+            </option>
+      </select>
 
       <input
         id="app-combobox-environment-input"
@@ -835,6 +825,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
         data-lpignore="true"
         autocomplete="off"
       />
+
 
 
       <button
@@ -893,7 +884,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
           <app-combobox
     data-id="tag"
     data-name="tag"
-    data-value=""
+    data-multiple=""
     data-classes="app-combobox--tiny app-combobox--inline"
     data-label-text="Service tag"
     data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -902,6 +893,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
     data-formgroup-classes="app-form-group--inline"
     data-icon=""
   >
+
 
 
 
@@ -935,14 +927,9 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
         class="govuk-select app-select js-hidden"
         data-testid="app-progressive-input"
       >
-        <option value="" selected="selected">- - select - -</option>
-          <option
-            value=""
-          >
-             - - select - - 
-          </option>
-      </select>
+          <option value="" selected="selected">- - select - -</option>
 
+      </select>
 
       <input
         id="app-combobox-tag-input"
@@ -960,6 +947,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
         data-lpignore="true"
         autocomplete="off"
       />
+
 
 
       <button
@@ -1018,7 +1006,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
           <app-combobox
     data-id="stage"
     data-name="stage"
-    data-value=""
+    data-multiple=""
     data-classes="app-combobox--tiny app-combobox--inline"
     data-label-text="Stage"
     data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -1027,6 +1015,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
     data-formgroup-classes="app-form-group--inline"
     data-icon=""
   >
+
 
 
 
@@ -1060,24 +1049,19 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
         class="govuk-select app-select js-hidden"
         data-testid="app-progressive-input"
       >
-        <option value="" selected="selected">- - select - -</option>
-          <option
-            value=""
-          >
-             - - select - - 
-          </option>
-          <option
-            value="runtime"
-          >
-            Runtime
-          </option>
-          <option
-            value="buildtime"
-          >
-            Build time
-          </option>
-      </select>
+          <option value="" selected="selected">- - select - -</option>
 
+            <option
+              value="runtime"
+            >
+              Runtime
+            </option>
+            <option
+              value="buildtime"
+            >
+              Build time
+            </option>
+      </select>
 
       <input
         id="app-combobox-stage-input"
@@ -1095,6 +1079,7 @@ data-hx-action="/dependency-explorer" data-hx-method="get" data-hx-trigger="chan
         data-lpignore="true"
         autocomplete="off"
       />
+
 
 
       <button
