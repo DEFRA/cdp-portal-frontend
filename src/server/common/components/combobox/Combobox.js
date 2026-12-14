@@ -221,6 +221,35 @@ export default class Combobox extends NunjucksComponent {
       await this.render()
 
       this.#selectElement.dispatchEvent(new Event('change', { bubbles: true }))
+    } else if (this.dataset.multiple) {
+      // Need to handle checkbox focus
+      if (code === 'arrowdown') {
+        event.preventDefault()
+
+        const next = option.labels[0].parentNode.nextElementSibling
+        if (next) {
+          const nextOption = next.querySelector('input')
+          nextOption.focus()
+        } else {
+          const firstOption = [
+            ...this.querySelectorAll('input:not([type="text"])')
+          ].at(0)
+          firstOption?.focus()
+        }
+      } else if (code === 'arrowup') {
+        event.preventDefault()
+
+        const previous = option.labels[0].parentNode.previousElementSibling
+        if (previous) {
+          const previousOption = previous.querySelector('input')
+          previousOption.focus()
+        } else {
+          const lastOption = [
+            ...this.querySelectorAll('input:not([type="text"])')
+          ].at(-1)
+          lastOption?.focus()
+        }
+      }
     }
   }
 
@@ -274,8 +303,8 @@ export default class Combobox extends NunjucksComponent {
       this.#inputElement !== event.target &&
       !this.#suggestionsContainer.contains(event.target)
     ) {
-      //this.#suggestions = []
-      //this.renderSuggestions()
+      this.#suggestions = []
+      this.renderSuggestions()
     }
   }
 
