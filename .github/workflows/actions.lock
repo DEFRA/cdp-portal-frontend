@@ -47,7 +47,7 @@ dependencies:
         repo_id: 192625955
     'aws-actions/amazon-ecr-login@v2':
         ref: 'v2'
-        commit: 'sha1-7290e214a610b32bc0eef81748948b6d466a8783'
+        commit: 'sha1-4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47'
         owner_id: 57468012
         repo_id: 220389860
     'aws-actions/aws-secretsmanager-get-secrets@v3':
@@ -57,12 +57,12 @@ dependencies:
         repo_id: 541792993
     'aws-actions/configure-aws-credentials@v6':
         ref: 'v6'
-        commit: 'sha1-e1253824e5c10ff9df46874f81ed3ec929e19cfd'
+        commit: 'sha1-dc15517bef6b1d2dbba9c6871a971c61ecfbc08e'
         owner_id: 57468012
         repo_id: 220391287
     'defra/cdp-build-action@CORE-3812-switch-to-tag-version':
         ref: 'CORE-3812-switch-to-tag-version'
-        commit: 'sha1-e7d3a6c47f9c5e35fe3b0f4ac81d180d51fbe4f0'
+        commit: 'sha1-627e931788a4ce3cf63bbb6628db0a8ef79760dd'
         owner_id: 5528822
         repo_id: 672954546
         uses:
@@ -74,12 +74,12 @@ dependencies:
             - 'docker/login-action@v4'
     'defra/cdp-build-action@main':
         ref: 'main'
-        commit: 'sha1-65443408a51a7690a571c3a99e5615fe8717cac7'
+        commit: 'sha1-e9b50c4c20597c457e20126d5097c044ccf93661'
         owner_id: 5528822
         repo_id: 672954546
     'defra/cdp-portal-journey-tests@main':
         ref: 'main'
-        commit: 'sha1-d7d9f538f0853eb221989cd2f44ada0070c4e609'
+        commit: 'sha1-934b672fe901a5648654070448b14bf2320af309'
         owner_id: 5528822
         repo_id: 895193073
         uses:
