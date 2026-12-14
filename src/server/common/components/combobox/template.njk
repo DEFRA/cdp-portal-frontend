@@ -106,7 +106,6 @@
         {% endfor %}
       </select>
 
-
       <input
         {% for key, value in attributes %}{{ key }}="{{ value }}" {% endfor %}
         id="app-combobox-{{ params.id }}-input"
@@ -126,8 +125,11 @@
       />
 
       {% if lozengeText %}
-        {{ appTag({ text: lozengeText, classes: 'app-combobox__lozenge' }) }}
+        <span class="app-combobox__lozenge">
+          {{ appTag({ text: lozengeText}) }}
+        </span>
       {% endif %}
+
 
       <button
         id="app-combobox-{{ params.id }}-chevron-button"
