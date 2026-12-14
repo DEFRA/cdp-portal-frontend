@@ -98,7 +98,7 @@
         {% for option in options %}
           <option
             value="{{ option.value }}"
-            {% if selectedValues | find(option.value) %}selected="selected"{% endif %}
+            {% if selectedValues | includes(option.value) %}selected="selected"{% endif %}
             {% if option.hint %}data-hint="{{ option.hint }}"{% endif %}
           >
             {{ option.text }}
