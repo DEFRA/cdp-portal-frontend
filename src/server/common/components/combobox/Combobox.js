@@ -119,7 +119,7 @@ export default class Combobox extends NunjucksComponent {
       this.#suggestions.length === 0 ? 'false' : 'true'
     )
 
-    if (this.#suggestionText) {
+    if (this.#suggestionText || this.selectedValues.length !== 0) {
       this.#clearButton.classList.add('app-combobox__clear-button--show')
     } else {
       this.#clearButton.classList.remove('app-combobox__clear-button--show')
