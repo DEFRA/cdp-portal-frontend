@@ -27,6 +27,7 @@ export const servicesTypeaheadRoute = {
     const suggestions = buildSuggestions(
       entities
         .filter((serviceName) => serviceName.includes(value.toLowerCase()))
+        .slice(0, 50) // TODO: Use pagination once implemented for the page
         .sort(sortByName)
         .map((serviceName) => ({
           text: serviceName,
