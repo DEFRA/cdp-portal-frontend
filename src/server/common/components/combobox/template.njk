@@ -6,6 +6,7 @@
 {% from "icons/cancel-icon/macro.njk" import appCancelIcon %}
 {% from "loader/macro.njk" import appLoader %}
 {% from "tag/macro.njk" import appTag %}
+{% from "tool-tip/macro.njk" import appToolTip %}
 
 {% set options = params.options if params.options else [] %}
 {% set suggestions = params.suggestions if params.suggestions else [] %}
@@ -25,6 +26,12 @@
     {% set lozengeText = currentOption.text if currentOption and currentOption.value != '' else '' %}
   {% elseif selectedValues.length > 1 %}
     {% set lozengeText = selectedValues.length + ' selected' %}
+    {% set selectedTexts = [] %}
+    {% for option in options %}
+      {% if selectedValues | includes(option.value) %}
+        {% set t = selectedTexts.push(option.text) %}
+      {% endif %}
+    {% endfor %}
   {% endif %}
 {% else %}
   {% set currentOption = options | find({ value: selectedValues[0] }) %}
@@ -134,7 +141,13 @@
 
       {% if lozengeText %}
         <span class="app-combobox__lozenge">
-          {{ appTag({ text: lozengeText}) }}
+          {% if selectedValues.length > 1 %}
+            {% call appToolTip({ text: selectedTexts | join(', ') }) %}
+              {{ appTag({ text: lozengeText}) }}
+            {% endcall %}
+          {% else %}
+            {{ appTag({ text: lozengeText}) }}
+          {% endif %}
         </span>
       {% endif %}
 
