@@ -68,7 +68,7 @@ export default class Combobox extends NunjucksComponent {
   }
 
   async render() {
-    return this.morph(template, {
+    await this.morph(template, {
       ...this.dataset,
       label: {
         text: this.dataset.labelText,
@@ -86,6 +86,12 @@ export default class Combobox extends NunjucksComponent {
       options: this.#options,
       suggestions: this.#suggestions
     })
+
+    const lozenge = this.querySelector('.app-combobox__lozenge')
+    if (lozenge) {
+      const { width } = lozenge.getBoundingClientRect()
+      this.#inputElement.style.paddingLeft = `${width + 15}px`
+    }
   }
 
   // Render optimized for speed
