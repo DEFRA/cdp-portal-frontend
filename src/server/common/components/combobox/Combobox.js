@@ -65,6 +65,7 @@ export default class Combobox extends NunjucksComponent {
     })
 
     this.#suggestionText = this.#inputElement.value
+    this.#positionCaretWithLozenge()
   }
 
   async render() {
@@ -87,11 +88,7 @@ export default class Combobox extends NunjucksComponent {
       suggestions: this.#suggestions
     })
 
-    const lozenge = this.querySelector('.app-combobox__lozenge')
-    if (lozenge) {
-      const { width } = lozenge.getBoundingClientRect()
-      this.#inputElement.style.paddingLeft = `${width + 15}px`
-    }
+    this.#positionCaretWithLozenge()
   }
 
   // Render optimized for speed
@@ -346,6 +343,14 @@ export default class Combobox extends NunjucksComponent {
       }
     } else {
       this.#selectedValues = [value]
+    }
+  }
+
+  #positionCaretWithLozenge() {
+    const lozenge = this.querySelector('.app-combobox__lozenge')
+    if (lozenge) {
+      const { width } = lozenge.getBoundingClientRect()
+      this.#inputElement.style.paddingLeft = `${width + 15}px`
     }
   }
 }
