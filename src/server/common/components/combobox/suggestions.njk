@@ -11,7 +11,7 @@
     aria-setsize="{{ suggestions.length }}"
     aria-selected="{{'true' if selectedValues | includes(suggestion.value) else 'false'}}"
   >
-    {% if multiple %}
+    {% if multiple and not suggestion.disabled %}
       <span class="app-suggestion__checkbox">
         {% if selectedValues | includes(suggestion.value) %}
           {{ appCompleteIcon({
