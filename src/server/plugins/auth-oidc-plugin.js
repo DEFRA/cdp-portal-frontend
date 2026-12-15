@@ -29,7 +29,8 @@ export const authOidcPlugin = {
     oidc: {
       ...oidc,
       scope,
-      authProvider
+      authProvider,
+      prompt: 'select_account'
     },
     cookieOptions
   }
