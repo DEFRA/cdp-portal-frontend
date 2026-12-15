@@ -123,6 +123,13 @@ $large-width: 40em;
   left: 8px;
 }
 
+.app-combobox__lozenge--single {
+  overflow-x: hidden;
+  white-space: nowrap;
+  max-width: 60%;
+}
+
+
 .app-combobox__clear-button--show {
   display: block;
 }
