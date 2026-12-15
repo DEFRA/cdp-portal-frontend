@@ -126,7 +126,9 @@
         type="text"
         value="{{ suggestionText }}"
         class="govuk-input app-combobox__input js-visible{% if suggestions.length != 0 %} app-combobox__focused{% endif %}"
-        placeholder="{{ params.placeholder if params.placeholder else ' - - select - - ' }}"
+        {% if not lozengeText %}
+          placeholder="{{ params.placeholder if params.placeholder else ' - - select - - ' }}"
+        {% endif %}
         autocapitalize="none"
         combobox="off"
         role="combobox"
@@ -136,7 +138,6 @@
         data-1p-ignore
         data-lpignore="true"
         autocomplete="off"
-        {% if lozengeText %}style="padding-left: {{ lozengeText.length }}ch"{% endif %}
       />
 
       {% if lozengeText %}

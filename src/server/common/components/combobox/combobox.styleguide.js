@@ -91,6 +91,7 @@ export const comboboxStyleguide = {
         id: 'user-multiple',
         name: 'user-multiple',
         multiple: true,
+        value: ['hiccup_horrendous_haddock_III'],
         options: [
           {
             text: 'RoboCop',
@@ -103,6 +104,14 @@ export const comboboxStyleguide = {
           {
             text: 'Barbie',
             value: 'barbie'
+          },
+          {
+            text: 'Gandalf the Grey',
+            value: 'gandalf_the_grey'
+          },
+          {
+            text: 'Hiccup Horrendous Haddock III',
+            value: 'hiccup_horrendous_haddock_III'
           }
         ]
       }
