@@ -59,7 +59,7 @@
     "@defra/cdp-auditing": "0.7.0",
     "@defra/cdp-metrics": "0.2.0",
     "@defra/cdp-validation-kit": "0.65.0",
-    "@defra/hapi-auth-oidc": "0.7.0",
+    "@defra/hapi-auth-oidc": "0.7.1",
     "@defra/hapi-tracing": "1.30.0",
     "@elastic/ecs-pino-format": "1.5.0",
     "@hapi/boom": "10.0.1",
