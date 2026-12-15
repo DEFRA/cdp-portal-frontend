@@ -123,13 +123,6 @@ $large-width: 40em;
   left: 8px;
 }
 
-.app-combobox__lozenge--single {
-  overflow-x: hidden;
-  white-space: nowrap;
-  max-width: 60%;
-}
-
-
 .app-combobox__clear-button--show {
   display: block;
 }
@@ -218,7 +211,6 @@ $large-width: 40em;
     padding: 0;
     border: 2px solid $app-brand-border-colour-light;
     background-color: govuk-colour('white');
-;
     height: 20px;
     width: 20px;
   }
