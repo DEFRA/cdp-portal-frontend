@@ -141,15 +141,17 @@
       />
 
       {% if lozengeText %}
-        <span class="app-combobox__lozenge">
-          {% if selectedValues.length > 1 %}
+        {% if selectedValues.length > 1 %}
+          <span class="app-combobox__lozenge">
             {% call appToolTip({ text: selectedTexts | join(', ') }) %}
               {{ appTag({ text: lozengeText}) }}
             {% endcall %}
-          {% else %}
+          </span>
+        {% else %}
+          <span class="app-combobox__lozenge app-combobox__lozenge--single">
             {{ appTag({ text: lozengeText}) }}
-          {% endif %}
-        </span>
+          </span>
+        {% endif %}
       {% endif %}
 
 
