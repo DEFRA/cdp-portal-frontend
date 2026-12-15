@@ -74,7 +74,7 @@ dependencies:
             - 'docker/login-action@v4'
     'defra/cdp-build-action@main':
         ref: 'main'
-        commit: 'sha1-e9b50c4c20597c457e20126d5097c044ccf93661'
+        commit: 'sha1-b436c7cbbfba56e7337b0eddaf250bfbff8a7245'
         owner_id: 5528822
         repo_id: 672954546
     'defra/cdp-portal-journey-tests@main':
