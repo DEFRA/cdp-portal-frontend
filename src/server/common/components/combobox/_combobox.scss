@@ -11,6 +11,10 @@ $large-width: 40em;
   position: relative;
   width: $small-width;
   margin-bottom: govuk-spacing(4);
+
+  .app-select[multiple] {
+    height: auto;
+  }
 }
 
 .app-combobox--tiny {
@@ -113,6 +117,12 @@ $large-width: 40em;
   cursor: pointer;
 }
 
+.app-combobox__lozenge {
+  position: absolute;
+  top: 7px;
+  left: 8px;
+}
+
 .app-combobox__clear-button--show {
   display: block;
 }
@@ -191,6 +201,18 @@ $large-width: 40em;
     flex: 1.4;
     justify-content: flex-start;
     padding: govuk-spacing(1) govuk-spacing(2);
+  }
+
+  .app-suggestion__checkbox {
+    order: 1;
+    flex: 0 0 20px;
+    justify-content: flex-start;
+    margin-left: govuk-spacing(2);
+    padding: 0;
+    border: 2px solid $app-brand-border-colour-light;
+    background-color: govuk-colour('white');
+    height: 20px;
+    width: 20px;
   }
 
   .app-suggestion__hint {

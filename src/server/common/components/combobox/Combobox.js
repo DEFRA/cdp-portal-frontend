@@ -7,7 +7,7 @@ export default class Combobox extends NunjucksComponent {
   #options = []
   #suggestions = []
 
-  #selectedValue
+  #selectedValues = []
   #suggestionText
 
   #selectElement
@@ -48,6 +48,7 @@ export default class Combobox extends NunjucksComponent {
       `#app-combobox-${this.dataset.id}-chevron-button`
     )
 
+    this.#selectedValues = []
     const $options = this.querySelectorAll('select > option') ?? []
     $options.forEach(($option) => {
       if ($option.value) {
@@ -58,16 +59,17 @@ export default class Combobox extends NunjucksComponent {
         })
 
         if ($option.selected) {
-          this.#selectedValue = $option.value
+          this.#selectedValues.push($option.value)
         }
       }
     })
 
     this.#suggestionText = this.#inputElement.value
+    this.#positionCaretWithLozenge()
   }
 
   async render() {
-    return this.morph(template, {
+    await this.morph(template, {
       ...this.dataset,
       label: {
         text: this.dataset.labelText,
@@ -81,20 +83,21 @@ export default class Combobox extends NunjucksComponent {
         classes: this.dataset.formgroupClasses
       },
       suggestionText: this.#suggestionText,
-      value: this.#selectedValue,
+      value: this.#selectedValues,
       options: this.#options,
       suggestions: this.#suggestions
     })
+
+    this.#positionCaretWithLozenge()
   }
 
   // Render optimized for speed
   renderSuggestions() {
     const html = nunjucksEnvironment.render(suggestionsTemplate, {
-      params: {
-        value: this.#selectedValue
-      },
       suggestions: this.#suggestions,
-      suggestionText: this.#suggestionText
+      suggestionText: this.#suggestionText,
+      multiple: this.dataset.multiple,
+      selectedValues: this.#selectedValues
     })
 
     this.#suggestionsContainer.innerHTML = html
@@ -116,7 +119,7 @@ export default class Combobox extends NunjucksComponent {
       this.#suggestions.length === 0 ? 'false' : 'true'
     )
 
-    if (this.#suggestionText) {
+    if (this.#suggestionText || this.#selectedValues.length !== 0) {
       this.#clearButton.classList.add('app-combobox__clear-button--show')
     } else {
       this.#clearButton.classList.remove('app-combobox__clear-button--show')
@@ -214,15 +217,47 @@ export default class Combobox extends NunjucksComponent {
     } else if (code === 'enter') {
       if (option.disabled) return
 
-      this.#selectedValue = option.value
-      this.#suggestionText =
-        this.#options.find((option) => option.value === this.#selectedValue)
-          ?.text ?? ''
+      this.#updateSelectedValues(option.value)
+      this.#suggestionText = option.text ?? ''
 
-      this.#suggestions = []
-      await this.render()
+      if (this.dataset.multiple) {
+        await this.render()
+        this.#inputElement.focus()
+      } else {
+        this.#suggestions = []
+        await this.render()
+      }
 
       this.#selectElement.dispatchEvent(new Event('change', { bubbles: true }))
+    } else if (this.dataset.multiple) {
+      // Need to handle checkbox focus
+      if (code === 'arrowdown') {
+        event.preventDefault()
+
+        const next = option.labels[0].parentNode.nextElementSibling
+        if (next) {
+          const nextOption = next.querySelector('input')
+          nextOption.focus()
+        } else {
+          const firstOption = [
+            ...this.querySelectorAll('input:not([type="text"])')
+          ].at(0)
+          firstOption?.focus()
+        }
+      } else if (code === 'arrowup') {
+        event.preventDefault()
+
+        const previous = option.labels[0].parentNode.previousElementSibling
+        if (previous) {
+          const previousOption = previous.querySelector('input')
+          previousOption.focus()
+        } else {
+          const lastOption = [
+            ...this.querySelectorAll('input:not([type="text"])')
+          ].at(-1)
+          lastOption?.focus()
+        }
+      }
     }
   }
 
@@ -236,13 +271,17 @@ export default class Combobox extends NunjucksComponent {
     const option = label.control
     if (option.disabled) return
 
-    this.#selectedValue = option.value
-    this.#suggestionText =
-      this.#options.find((option) => option.value === this.#selectedValue)
-        ?.text ?? ''
+    this.#updateSelectedValues(option.value)
+    this.#suggestionText = option.text ?? ''
 
-    this.#suggestions = []
-    await this.render()
+    if (this.dataset.multiple) {
+      event.stopPropagation()
+      await this.render()
+      this.#inputElement.focus()
+    } else {
+      this.#suggestions = []
+      await this.render()
+    }
 
     this.#selectElement.dispatchEvent(new Event('change', { bubbles: true }))
   }
@@ -252,7 +291,7 @@ export default class Combobox extends NunjucksComponent {
   }
 
   async #onClearButtonClick() {
-    this.#selectedValue = undefined
+    this.#selectedValues = []
     this.#suggestionText = ''
 
     this.#suggestions = []
@@ -292,6 +331,27 @@ export default class Combobox extends NunjucksComponent {
     if (suggestions.length) return suggestions
 
     return testValue ? [{ text: '- - no results - - ', disabled: true }] : []
+  }
+
+  #updateSelectedValues(value) {
+    if (this.dataset.multiple) {
+      const index = this.#selectedValues.indexOf(value)
+      if (index > -1) {
+        this.#selectedValues.splice(index, 1)
+      } else {
+        this.#selectedValues.push(value)
+      }
+    } else {
+      this.#selectedValues = [value]
+    }
+  }
+
+  #positionCaretWithLozenge() {
+    const lozenge = this.querySelector('.app-combobox__lozenge')
+    if (lozenge) {
+      const { width } = lozenge.getBoundingClientRect()
+      this.#inputElement.style.paddingLeft = `${width + 15}px`
+    }
   }
 }
 

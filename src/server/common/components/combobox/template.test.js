@@ -14,47 +14,48 @@ const renderAutoComplete = (params = {}) => {
       options: [
         {
           text: 'RoboCop',
-          value: 'RoboCop'
+          value: 'roboCop'
         },
         {
           text: 'Roger Rabbit',
-          value: 'Roger Rabbit'
+          value: 'roger_rabbit'
         },
         {
           text: 'Barbie',
-          value: 'Barbie'
+          value: 'barbie'
         }
       ],
       ...params
     }
   })
 
-  const $comboboxFromGroup = $component(
+  const $comboboxFormGroup = $component(
     '[data-testid="app-autocomplete-group"]'
   ).first()
 
-  const $input = $comboboxFromGroup.find(
+  const $input = $comboboxFormGroup.find(
     '[data-testid="app-progressive-input"]'
   )
 
-  const $combobox = $comboboxFromGroup.find('[data-testid="app-autocomplete"]')
+  const $combobox = $comboboxFormGroup.find('[data-testid="app-autocomplete"]')
 
   return {
     $component,
-    $comboboxFromGroup,
+    $comboboxFormGroup,
     $input,
     $combobox
   }
 }
 
 describe('Combobox Component', () => {
+  let $component
   let $combobox
-  let $comboboxFromGroup
+  let $comboboxFormGroup
   let $input
 
   describe('When rendering with default props', () => {
     beforeEach(() => {
-      ;({ $comboboxFromGroup, $combobox, $input } = renderAutoComplete())
+      ;({ $comboboxFormGroup, $combobox, $input } = renderAutoComplete())
     })
 
     test('Should render with expected select input', () => {
@@ -79,7 +80,7 @@ describe('Combobox Component', () => {
     })
 
     test('Should render with expected label', () => {
-      const $label = $comboboxFromGroup.find(
+      const $label = $comboboxFormGroup.find(
         '[data-testid="app-autocomplete-label"]'
       )
 
@@ -88,7 +89,7 @@ describe('Combobox Component', () => {
     })
 
     test('Should render with expected hint input', () => {
-      const $hint = $comboboxFromGroup.find(
+      const $hint = $comboboxFormGroup.find(
         '[data-testid="app-autocomplete-hint"]'
       )
 
@@ -96,7 +97,7 @@ describe('Combobox Component', () => {
       expect($hint.text().trim()).toBe('Choose a user')
     })
 
-    test('Should render with expected suggestions', () => {
+    test('Should render with expected options', () => {
       const $options = $input.children('option')
 
       expect($options).toHaveLength(4)
@@ -111,9 +112,27 @@ describe('Combobox Component', () => {
     })
   })
 
+  describe('When rendering a value', () => {
+    beforeEach(() => {
+      ;({ $input } = renderAutoComplete({
+        value: 'roger_rabbit'
+      }))
+    })
+
+    test('Should render with expected options selected', () => {
+      const $options = $input.children('option')
+
+      expect($options).toHaveLength(4)
+      expect($options.eq(0).attr('selected')).toBe(undefined)
+      expect($options.eq(1).attr('selected')).toBe(undefined)
+      expect($options.eq(2).attr('selected')).toBe('selected')
+      expect($options.eq(3).attr('selected')).toBe(undefined)
+    })
+  })
+
   describe('When rendering with loader', () => {
     beforeEach(() => {
-      ;({ $comboboxFromGroup } = renderAutoComplete({
+      ;({ $comboboxFormGroup } = renderAutoComplete({
         loader: {
           name: 'mock-loader'
         }
@@ -121,7 +140,7 @@ describe('Combobox Component', () => {
     })
 
     test('Should render with expected loader', () => {
-      const $loader = $comboboxFromGroup.find('[data-testid="app-loader"]')
+      const $loader = $comboboxFormGroup.find('[data-testid="app-loader"]')
 
       expect($loader).toHaveLength(1)
       expect($loader.attr('class')).toBe('app-loader')
@@ -131,7 +150,7 @@ describe('Combobox Component', () => {
 
   describe('When rendering with icon', () => {
     beforeEach(() => {
-      ;({ $comboboxFromGroup, $combobox } = renderAutoComplete({
+      ;({ $comboboxFormGroup, $combobox } = renderAutoComplete({
         icon: '<svg data-testid="app-icon">Mock icon</svg>'
       }))
     })
@@ -141,9 +160,54 @@ describe('Combobox Component', () => {
     })
 
     test('Should render with expected icon', () => {
-      const $inputIcon = $comboboxFromGroup.find('[data-testid="app-icon"]')
+      const $inputIcon = $comboboxFormGroup.find('[data-testid="app-icon"]')
 
       expect($inputIcon).toHaveLength(1)
+    })
+  })
+
+  describe('When rendering with multiselect', () => {
+    beforeEach(() => {
+      ;({ $input } = renderAutoComplete({
+        multiple: true
+      }))
+    })
+
+    test('Should render with expected multiple select', () => {
+      expect($input.attr('multiple')).toBe('multiple')
+    })
+
+    test('Should render with expected options', () => {
+      const $options = $input.children('option')
+
+      expect($options).toHaveLength(3)
+      expect($options.eq(0).text().trim()).toBe('RoboCop')
+      expect($options.eq(1).text().trim()).toBe('Roger Rabbit')
+      expect($options.eq(2).text().trim()).toBe('Barbie')
+    })
+  })
+
+  describe('When rendering multiselect with a value', () => {
+    beforeEach(() => {
+      ;({ $input, $component } = renderAutoComplete({
+        multiple: true,
+        value: ['roger_rabbit', 'barbie']
+      }))
+    })
+
+    test('Should render with expected options selected', () => {
+      const $options = $input.children('option')
+
+      expect($options).toHaveLength(3)
+      expect($options.eq(0).attr('selected')).toBe(undefined)
+      expect($options.eq(1).attr('selected')).toBe('selected')
+      expect($options.eq(2).attr('selected')).toBe('selected')
+    })
+
+    test('Should render with lozenge', () => {
+      expect($component('.app-combobox__lozenge').text().trim()).toBe(
+        '2 selected'
+      )
     })
   })
 })

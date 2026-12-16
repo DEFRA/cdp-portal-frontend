@@ -78,6 +78,43 @@ export const comboboxStyleguide = {
           }
         ]
       }
+    },
+    {
+      title: 'Multiple',
+      params: {
+        label: {
+          text: 'By'
+        },
+        hint: {
+          text: 'Choose a user'
+        },
+        id: 'user-multiple',
+        name: 'user-multiple',
+        multiple: true,
+        value: ['hiccup_horrendous_haddock_III'],
+        options: [
+          {
+            text: 'RoboCop',
+            value: 'robo_cop'
+          },
+          {
+            text: 'Roger Rabbit',
+            value: 'roger_rabbit'
+          },
+          {
+            text: 'Barbie',
+            value: 'barbie'
+          },
+          {
+            text: 'Gandalf the Grey',
+            value: 'gandalf_the_grey'
+          },
+          {
+            text: 'Hiccup Horrendous Haddock III',
+            value: 'hiccup_horrendous_haddock_III'
+          }
+        ]
+      }
     }
   ]
 }
