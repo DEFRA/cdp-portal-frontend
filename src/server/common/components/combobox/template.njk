@@ -44,7 +44,8 @@
 <div
   id="app-combobox-{{ params.id }}"
   class="govuk-form-group app-form-group{% if params.formGroup.classes %} {{ params.formGroup.classes }}{% endif %}{% if params.errorMessage.text %}govuk-form-group--error{% endif %}"
-  data-js="app-form-group" data-testid="app-autocomplete-group"
+  data-js="app-form-group"
+  data-testid="app-autocomplete-group"
 >
   <label
     class="govuk-label{% if params.label.classes %} {{ params.label.classes }}{% endif %}"
@@ -92,9 +93,7 @@
 
       <select
         {% for key, value in attributes %}{{ key }}="{{ value }}" {% endfor %}
-        {% if params.value != '' and params.value != undefined %}
-          name="{{ params.name }}"
-        {% endif %}
+        name="{{ params.name }}"
         id="{{ params.id }}"
         class="govuk-select app-select js-hidden{{ ' govuk-select--error' if params.errorMessage.text }}"
         data-testid="app-progressive-input"

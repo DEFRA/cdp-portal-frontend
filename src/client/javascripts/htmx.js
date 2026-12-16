@@ -19,3 +19,17 @@ htmx.on('htmx:after:process', (event) => {
     window.cdp.initAll(event.target)
   }
 })
+
+htmx.registerExtension('history-push-no-empty-params', {
+  htmx_before_history_update: (_elt, detail) => {
+    const url = new URL(detail.history.path, window.location.origin)
+
+    for (const [key, value] of [...url.searchParams.entries()]) {
+      if (value === '') {
+        url.searchParams.delete(key)
+      }
+    }
+
+    detail.history.path = `${url.pathname}${url.search}`
+  }
+})

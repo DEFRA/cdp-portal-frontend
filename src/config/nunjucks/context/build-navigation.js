@@ -11,6 +11,7 @@ export async function buildNavigation(request, userSession) {
     return firstPathPart === value
   }
 
+  // TODO: Stop doing this in nav
   const teamIds = getUserTeamsUnexpanded(request)
 
   const documentationPath = request.routeLookup('documentation')
@@ -19,6 +20,7 @@ export async function buildNavigation(request, userSession) {
   const testSuitesPath = request.routeLookup('test-suites')
   const runningServicesPath =
     request.routeLookup('running-services') +
+    // TODO: Stop doing this in nav
     qs.stringify(
       { team: teamIds },
       { arrayFormat: 'repeat', addQueryPrefix: true }
@@ -27,6 +29,7 @@ export async function buildNavigation(request, userSession) {
 
   const deploymentsPath =
     request.routeLookup('deployments') +
+    // TODO: Stop doing this in nav
     qs.stringify(
       { team: teamIds },
       { arrayFormat: 'repeat', addQueryPrefix: true }

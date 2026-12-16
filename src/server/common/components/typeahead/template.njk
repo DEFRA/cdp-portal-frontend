@@ -64,9 +64,7 @@
 
       <input
         id="{{ params.id }}"
-        {% if params.value != '' and params.value != undefined %}
-          name="{{ params.name }}"
-        {% endif %}
+        name="{{ params.name }}"
         type="text"
         value="{{ params.value }}"
         class="govuk-input app-typeahead__input js-hidden"
