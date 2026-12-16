@@ -125,9 +125,7 @@ const config = convict({
   testReportsUrl: {
     doc: 'cdp-test-reports base url, serves test suite reports in the report page iframe. Must share the parent domain of the portal so the report auth cookie reaches it (locally: the portal host on another port)',
     format: String,
-    default: isProduction
-      ? 'https://cdp-test-reports.management.cdp-int.defra.cloud'
-      : 'http://cdp.127.0.0.1.sslip.io:3002',
+    default: 'http://cdp.127.0.0.1.sslip.io:3002',
     env: 'TEST_REPORTS_URL'
   },
   testReportsAuthCookie: {
