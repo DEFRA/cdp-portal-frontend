@@ -25,7 +25,6 @@ import { protectForm } from '../common/helpers/protect-form/index.js'
 import { search } from '#server/common/components/search/search.js'
 import { tabs } from '#server/common/components/tabs/tabs.js'
 import { xhrSubscriber } from '#server/common/components/xhr-subscriber/xhr-subscriber.js'
-import { resizeIframe } from '../common/helpers/resize-iframe.js'
 import { fetchMigrations } from '../common/helpers/fetch/autocomplete/fetch-migrations.js'
 import { initClass, initModules, initModule } from '../common/helpers/init.js'
 import { fetchEnvironments } from '../common/helpers/fetch/autocomplete/fetch-environments.js'
@@ -42,7 +41,6 @@ window.cdp.fetchDocsSearchSuggestions = fetchDocsSearchSuggestions
 window.cdp.fetchMemory = fetchMemory
 window.cdp.fetchIsNameAvailable = fetchIsNameAvailable
 window.cdp.clearFilters = clearFilters
-window.cdp.resizeIframe = resizeIframe
 window.cdp.searchDependencyName = searchDependencyName
 
 window.cdp.initAll = function initAll(element) {

@@ -24,18 +24,11 @@
 
   <div class="app-iframe-container">
     <iframe
-      id="resultsFrame"
       class="app-iframe app-iframe--full-page"
       title="Test results"
-      scrolling="no"
-      src="/test-suites/report/{{ environment + "/" + serviceId + "/" + runId + "/" + assetPath | urlencode }}"
+      sandbox="allow-scripts allow-same-origin allow-downloads"
+      src="{{ reportUrl }}"
     >
     </iframe>
-
-    <script nonce={{ nonce }}>
-      document.getElementById('resultsFrame').addEventListener('load', (event) => {
-        window.cdp?.resizeIframe(event.target)
-      })
-    </script>
   </div>
 {% endblock %}
