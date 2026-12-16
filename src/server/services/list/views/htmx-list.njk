@@ -38,7 +38,7 @@
         nonce: nonce,
         id: "filters-service",
         name: "service",
-        classes: "app-typeahead--medium app-typeahead--inline",
+        classes: "app-typeahead--inline",
         label: {
           text: "Service name",
           classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -67,7 +67,8 @@
           classes: "app-form-group--inline"
         },
         value: query.teamId,
-        options: teamFilters
+        options: teamFilters,
+        multiple: true
       }) }}
     </div>
 
