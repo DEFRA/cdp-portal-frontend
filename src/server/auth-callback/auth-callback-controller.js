@@ -36,6 +36,7 @@ export const authCallbackController = {
     let redirect = yar.flash(sessionNames.referrer)?.at(0) ?? '/'
     logger.info(`Login complete, redirecting user to ${redirect}`)
 
+    // TODO: Stop doing this on auth
     if (session && redirect === '/running-services') {
       const { scopes } = await fetchScopes(session.token)
       const teamIds = getUserTeamsUnexpanded({
@@ -49,6 +50,7 @@ export const authCallbackController = {
         )
     }
 
+    // TODO: Stop doing this on auth
     if (session && /^\/deployments\/[^/]+$/.test(redirect)) {
       const { scopes } = await fetchScopes(session.token)
       const teamIds = getUserTeamsUnexpanded({

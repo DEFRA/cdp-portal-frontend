@@ -25,7 +25,11 @@ export async function getUsersTeams(request) {
 export function getUserTeamsUnexpanded(request) {
   const scopes = request.auth?.credentials?.scope ?? []
 
-  return scopes
+  return getUserTeamIds(scopes)
+}
+
+export function getUserTeamIds(userScopes = []) {
+  return userScopes
     .filter((s) => s.startsWith('team:'))
     .map((s) => s.replace('team:', ''))
 }
