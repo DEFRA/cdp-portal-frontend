@@ -60,7 +60,9 @@ const servicesFavouritesListRoute = {
       },
       serviceFilters: filters.service,
       teamFilters: filters.team,
-      servicesInfo: servicesInfoToDataList(servicesCount)
+      servicesInfo: servicesInfoToDataList(
+        isAdmin ? rows.length : servicesCount
+      )
     })
   }
 }

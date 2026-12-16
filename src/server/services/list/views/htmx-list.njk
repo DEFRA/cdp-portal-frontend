@@ -13,68 +13,69 @@
       intro: "Frontend, backend and prototype microservice details"
     }) }}
 
-    {% call appFilterGroup({
-      action: action,
-      clear: {
-        url: clear
-      },
-      attributes: {
-        'data-hx-action': action,
-        'data-hx-trigger': 'change, submit halt, input delay:200ms from:#app-typeahead-filters-service-input',
-        'data-hx-target': '#results',
-        'data-hx-select': '#results',
-        'data-hx-push-url': 'true',
-        'data-hx-nonce': nonce
-      },
-      info: {
-        html: appEntityDataList({
-          items: servicesInfo
-        })
-      }
-    }) %}
-
-    <div class="app-filters__item">
-      {{ appTypeahead({
-        nonce: nonce,
-        id: "filters-service",
-        name: "service",
-        classes: "app-typeahead--inline",
-        label: {
-          text: "Service name",
-          classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
-        },
-        icon: appSearchIcon(),
-        formGroup: {
-          classes: "app-form-group--inline"
-        },
-        value: query.service or query.service_text,
-        url: "/services/typeahead",
-        placeholder: "Search by service"
-      }) }}
-    </div>
-
-    <div class="app-filters__item">
-      {{ appCombobox({
-        nonce: nonce,
-        id: "filters-team",
-        name: "teamId",
-        classes: "app-combobox--small app-combobox--inline",
-        label: {
-          text: "Team",
-          classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
-        },
-        formGroup: {
-          classes: "app-form-group--inline"
-        },
-        value: query.teamId,
-        options: teamFilters,
-        multiple: true
-      }) }}
-    </div>
-
-    {% endcall %}
-
     {% block xhrContent %}
+
+      {% call appFilterGroup({
+        action: action,
+        clear: {
+          url: clear
+        },
+        attributes: {
+          'data-hx-action': action,
+          'data-hx-trigger': 'change, submit halt, input delay:200ms from:#app-typeahead-filters-service-input',
+          'data-hx-target': '#results',
+          'data-hx-select': '#results',
+          'data-hx-push-url': 'true',
+          'data-hx-nonce': nonce
+        },
+        info: {
+          html: '<hx-partial id="servicesInfo">' + appEntityDataList({
+            items: servicesInfo
+          }) + '</hx-partial>'
+        }
+      }) %}
+
+      <div class="app-filters__item">
+        {{ appTypeahead({
+          nonce: nonce,
+          id: "filters-service",
+          name: "service",
+          classes: "app-typeahead--inline",
+          label: {
+            text: "Service name",
+            classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
+          },
+          icon: appSearchIcon(),
+          formGroup: {
+            classes: "app-form-group--inline"
+          },
+          value: query.service or query.service_text,
+          url: "/services/typeahead",
+          placeholder: "Search by service"
+        }) }}
+      </div>
+
+      <div class="app-filters__item">
+        {{ appCombobox({
+          nonce: nonce,
+          id: "filters-team",
+          name: "teamId",
+          classes: "app-combobox--small app-combobox--inline",
+          label: {
+            text: "Team",
+            classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
+          },
+          formGroup: {
+            classes: "app-form-group--inline"
+          },
+          value: query.teamId,
+          options: teamFilters,
+          multiple: true
+        }) }}
+      </div>
+
+      {% endcall %}
+
       <div id="results">
         {% call(params) appEntityTable(tableData) %}
 

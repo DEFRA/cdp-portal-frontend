@@ -2,7 +2,7 @@ function servicesInfoToDataList(servicesCount) {
   return [
     {
       heading: {
-        text: 'Total'
+        text: 'Count'
       },
       entity: {
         kind: 'text',
