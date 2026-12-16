@@ -92,9 +92,7 @@
 
       <select
         {% for key, value in attributes %}{{ key }}="{{ value }}" {% endfor %}
-        {% if params.value != '' and params.value != undefined %}
-          name="{{ params.name }}"
-        {% endif %}
+        name="{{ params.name }}"
         id="{{ params.id }}"
         class="govuk-select app-select js-hidden{{ ' govuk-select--error' if params.errorMessage.text }}"
         data-testid="app-progressive-input"
