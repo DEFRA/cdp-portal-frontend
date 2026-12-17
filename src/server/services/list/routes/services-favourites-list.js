@@ -8,6 +8,7 @@ import { servicesInfoToDataList } from '../transformers/services-info-to-data-li
 import { buildAllServicesTableData } from '../helpers/build-all-services-table-data.js'
 // import { getUserTeamIds } from '#server/common/helpers/user/get-users-teams.js'
 // import { userIsAdminOrBetaTester } from '#server/common/helpers/user/user-is-admin-or-beta-tester.js'
+// import { isXhr } from '#server/common/helpers/is-xhr.js'
 
 const servicesFavouritesListRoute = {
   options: {
@@ -33,7 +34,7 @@ const servicesFavouritesListRoute = {
     // TODO: Enable for beta
     // if (
     //   !teamId &&
-    //   isAuthenticated &&
+    //   !isXhr(request) &&
     //   !isAdmin &&
     //   userIsAdminOrBetaTester(userScopes)
     // ) {
