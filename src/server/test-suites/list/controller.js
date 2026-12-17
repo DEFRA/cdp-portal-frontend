@@ -18,6 +18,7 @@ const testSuiteListController = {
     validate: {
       query: Joi.object({
         testSuite: Joi.string().allow(''),
+        testSuite_text: Joi.string().allow(''),
         teamId: Joi.array().items(Joi.string()).single(),
         page: Joi.number(),
         size: Joi.number()
@@ -35,7 +36,7 @@ const testSuiteListController = {
     const [testSuites, backendFilters] = await Promise.all([
       fetchTestSuites({
         name: testSuite,
-        teamIds: [teamId]
+        teamIds: teamId
       }),
       fetchFilters({
         type: entityTypes.testSuite,
@@ -69,6 +70,7 @@ const testSuiteListController = {
       pageTitle: 'Test Suites',
       actionUrl: '/test-suites',
       clearUrl: '/test-suites',
+      query: request.query,
       xhrElement: 'test-suites',
       tableData: {
         headers: [
