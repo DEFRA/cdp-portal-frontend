@@ -36,11 +36,11 @@
     }) %}
 
       <div class="app-filters__item">
-        {{ appAutocomplete({
+        {{ appTypeahead({
           nonce: nonce,
           id: "filters-test-suite",
           name: "testSuite",
-          classes: "app-autocomplete--medium app-autocomplete--inline",
+          classes: "app-typeahead--inline",
           label: {
             text: "Test Suite name",
             classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -49,9 +49,8 @@
           formGroup: {
             classes: "app-form-group--inline"
           },
-          value: formValues.testSuite,
-          suggestions: testSuiteFilters,
-          typeahead: true,
+          value: query.testSuite,
+          url: '',
           placeholder: "Search by test suite"
         }) }}
       </div>
@@ -69,7 +68,7 @@
           formGroup: {
             classes: "app-form-group--inline"
           },
-          value: formValues.teamId,
+          value: query.teamId,
           options: teamFilters,
           multiple: true
         }) }}
