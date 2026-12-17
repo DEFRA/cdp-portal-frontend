@@ -18,7 +18,7 @@ const testSuiteListController = {
     validate: {
       query: Joi.object({
         testSuite: Joi.string().allow(''),
-        teamId: Joi.string().allow(''),
+        teamId: Joi.array().items(Joi.string()).single(),
         page: Joi.number(),
         size: Joi.number()
       }),
@@ -28,6 +28,7 @@ const testSuiteListController = {
   handler: async (request, h) => {
     const userSession = request.auth.credentials
     const userScope = userSession?.scope ?? []
+    const isAdmin = request.auth?.credentials?.isAdmin
     const testSuite = request.query.testSuite
     const teamId = request.query.teamId
 
@@ -92,11 +93,11 @@ const testSuiteListController = {
       testSuitesInfo: [
         {
           heading: {
-            text: 'Total'
+            text: 'Count'
           },
           entity: {
             kind: 'text',
-            value: backendFilters.entities.length ?? 0
+            value: isAdmin ? rows.length : backendFilters.entities.length
           }
         }
       ]
