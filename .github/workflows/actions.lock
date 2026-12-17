@@ -13,11 +13,11 @@ workflows:
     '.github/workflows/publish-hotfix.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
-        - 'defra/cdp-build-action@CORE-3812-switch-to-tag-version'
+        - 'defra/cdp-build-action@main'
     '.github/workflows/publish.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
-        - 'defra/cdp-build-action@CORE-3812-switch-to-tag-version'
+        - 'defra/cdp-build-action@main'
         - 'sonarsource/sonarqube-scan-action@v8.5.0'
 dependencies:
     'actions/checkout@v6':
@@ -57,26 +57,20 @@ dependencies:
         repo_id: 541792993
     'aws-actions/configure-aws-credentials@v6':
         ref: 'v6'
-        commit: 'sha1-dc15517bef6b1d2dbba9c6871a971c61ecfbc08e'
+        commit: 'sha1-789683517d297d8e6dae7a179e3ab5483a61a739'
         owner_id: 57468012
         repo_id: 220391287
-    'defra/cdp-build-action@CORE-3812-switch-to-tag-version':
-        ref: 'CORE-3812-switch-to-tag-version'
-        commit: 'sha1-627e931788a4ce3cf63bbb6628db0a8ef79760dd'
+    'defra/cdp-build-action@main':
+        ref: 'main'
+        commit: 'sha1-874fcab0921f697be4bba03117bba95dd9f9ba11'
         owner_id: 5528822
         repo_id: 672954546
         uses:
             - 'aws-actions/amazon-ecr-login@v2'
             - 'aws-actions/aws-secretsmanager-get-secrets@v3'
             - 'aws-actions/configure-aws-credentials@v6'
-            - 'defra/cdp-build-action@main'
             - 'docker/build-push-action@v7'
             - 'docker/login-action@v4'
-    'defra/cdp-build-action@main':
-        ref: 'main'
-        commit: 'sha1-b436c7cbbfba56e7337b0eddaf250bfbff8a7245'
-        owner_id: 5528822
-        repo_id: 672954546
     'defra/cdp-portal-journey-tests@main':
         ref: 'main'
         commit: 'sha1-934b672fe901a5648654070448b14bf2320af309'
