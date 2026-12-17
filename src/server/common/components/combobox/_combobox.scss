@@ -121,6 +121,9 @@ $large-width: 40em;
   position: absolute;
   top: 7px;
   left: 8px;
+  max-width: 60%;
+  overflow-y: hidden;
+  white-space: nowrap;
 }
 
 .app-combobox__clear-button--show {
