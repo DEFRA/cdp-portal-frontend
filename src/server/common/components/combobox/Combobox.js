@@ -108,10 +108,12 @@ export default class Combobox extends NunjucksComponent {
       this.#suggestionsContainer.classList.add(
         'app-combobox__suggestions--show'
       )
+      this.#inputElement.classList.add('app-combobox__focused')
     } else {
       this.#suggestionsContainer.classList.remove(
         'app-combobox__suggestions--show'
       )
+      this.#inputElement.classList.remove('app-combobox__focused')
     }
 
     this.#suggestionsContainer.setAttribute(
