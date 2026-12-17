@@ -122,6 +122,40 @@ const config = convict({
       : 'http://localhost:8000',
     env: 'TERMINAL_PROXY_URL'
   },
+  testReportsUrl: {
+    doc: 'cdp-test-reports base url, serves test suite reports in the report page iframe. Must share the parent domain of the portal so the report auth cookie reaches it (locally: the portal host on another port)',
+    format: String,
+    default: 'http://cdp.127.0.0.1.sslip.io:3002',
+    env: 'TEST_REPORTS_URL'
+  },
+  testReportsAuthCookie: {
+    secret: {
+      doc: 'Secret for signing the test report auth cookie. Reuses the session cookie password, like shellAuthCookie. cdp-test-reports must be given the same value (TEST_REPORTS_AUTH_COOKIE_SECRET)',
+      format: '*',
+      default: 'beepBoopBeepDevelopmentOnlyBeepBoop',
+      sensitive: true,
+      env: 'SESSION_COOKIE_PASSWORD' // reuse the session cookie password
+    },
+    domain: {
+      doc: 'Cookie domain shared by the portal and cdp-test-reports, e.g. .cdp-int.defra.cloud. Must be set in deployed environments. Unset gives a host-only cookie, which is fine locally when both use the portal host',
+      format: String,
+      nullable: true,
+      default: null,
+      env: 'TEST_REPORTS_AUTH_COOKIE_DOMAIN'
+    },
+    isSecure: {
+      doc: 'Test report auth cookie isSecure flag',
+      format: Boolean,
+      default: isProduction,
+      env: 'TEST_REPORTS_AUTH_COOKIE_IS_SECURE'
+    },
+    ttl: {
+      doc: 'Test report auth cookie TTL in milliseconds',
+      format: 'nat',
+      default: 60 * 60 * 1000,
+      env: 'TEST_REPORTS_AUTH_COOKIE_TTL'
+    }
+  },
   shellAuthCookie: {
     secret: {
       doc: 'Secret for signing the shell auth cookie. Reuses the session cookie password. webshell-proxy must be given the same value (USER_AUTH_SECRET, or cookie_secret in the cdp/platform/webshell-proxy secret)',
