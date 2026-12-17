@@ -45,7 +45,7 @@ export function getAssetPath(asset) {
 export async function context(request) {
   const userSession = request?.auth?.credentials
   const isInternetExplorer = isIe(request.headers['user-agent'])
-  const announcements = isXhr.call(request)
+  const announcements = isXhr(request)
     ? []
     : await getAnnouncements({ request, userSession, isInternetExplorer })
   const serviceConfig = config.get('service')
@@ -65,7 +65,7 @@ export async function context(request) {
     isAdmin: userSession?.isAdmin ?? false,
     isAuthenticated: userSession?.isAuthenticated ?? false,
     isTenant: userSession?.isTenant ?? false,
-    isXhr: isXhr.call(request),
+    isXhr: isXhr(request),
     navigation: await buildNavigation(request, userSession),
     noValue,
     routeLookup: (id, options) => request.routeLookup(id, options),
