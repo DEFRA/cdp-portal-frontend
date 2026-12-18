@@ -9,6 +9,9 @@ import { sortByOwner } from '#server/common/helpers/sort/sort-by-owner.js'
 import { buildSuggestions } from '#server/common/components/autocomplete/helpers/build-suggestions.js'
 import { sortByName } from '#server/common/helpers/sort/sort-by-name.js'
 import { sortBy } from '#server/common/helpers/sort/sort-by.js'
+import { getUserTeamIds } from '#server/common/helpers/user/get-users-teams.js'
+import { userIsAdminOrBetaTester } from '#server/common/helpers/user/user-is-admin-or-beta-tester.js'
+import { isXhr } from '#server/common/helpers/is-xhr.js'
 
 import { entityOwnerDecorator } from '../helpers/decorators/entity-owner-decorator.js'
 
@@ -28,25 +31,20 @@ const testSuiteListController = {
   },
   handler: async (request, h) => {
     const userSession = request.auth.credentials
-    const userScope = userSession?.scope ?? []
+    const userScopes = userSession?.scope ?? []
     const isAdmin = request.auth?.credentials?.isAdmin
     const testSuite = request.query.testSuite_text ?? request.query.testSuite
     const teamId = request.query.teamId
+    const isAdminOrBetaTester = userIsAdminOrBetaTester(userScopes)
 
-    // TODO: Enable for beta
-    // if (
-    //   !teamId &&
-    //   !isXhr(request) &&
-    //   !isAdmin &&
-    //   userIsAdminOrBetaTester(userScopes)
-    // ) {
-    //   const userTeamIds = getUserTeamIds(userScopes)
-    //   return h.redirect(
-    //     request.routeLookup('services', {
-    //       query: { service, teamId: userTeamIds }
-    //     })
-    //   )
-    // }
+    if (!teamId && !isXhr(request) && !isAdmin && isAdminOrBetaTester) {
+      const userTeamIds = getUserTeamIds(userScopes)
+      return h.redirect(
+        request.routeLookup('test-suites', {
+          query: { testSuite, teamId: userTeamIds }
+        })
+      )
+    }
 
     const [testSuites, backendFilters] = await Promise.all([
       fetchTestSuites({
@@ -59,7 +57,7 @@ const testSuiteListController = {
       })
     ])
 
-    const ownerDecorator = entityOwnerDecorator(userScope)
+    const ownerDecorator = entityOwnerDecorator(userScopes)
     const ownerSorter = sortByOwner('name')
 
     const rows = testSuites?.map(ownerDecorator).toSorted(ownerSorter)
@@ -86,6 +84,7 @@ const testSuiteListController = {
       actionUrl: '/test-suites',
       clearUrl: '/test-suites',
       query: request.query,
+      isAdminOrBetaTester,
       xhrElement: 'test-suites',
       tableData: {
         headers: [
@@ -114,7 +113,9 @@ const testSuiteListController = {
           },
           entity: {
             kind: 'text',
-            value: isAdmin ? rows.length : backendFilters.entities.length
+            value: isAdminOrBetaTester
+              ? rows.length
+              : backendFilters.entities.length
           }
         }
       ]
