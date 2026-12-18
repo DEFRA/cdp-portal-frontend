@@ -1,4 +1,5 @@
 import { testSuiteListController } from './controller.js'
+import { typeaheadController } from './typeahead.js'
 
 const listTestSuites = {
   plugin: {
@@ -9,6 +10,11 @@ const listTestSuites = {
           method: 'GET',
           path: '/test-suites',
           ...testSuiteListController
+        },
+        {
+          method: 'GET',
+          path: '/test-suites/typeahead',
+          ...typeaheadController
         }
       ])
     }

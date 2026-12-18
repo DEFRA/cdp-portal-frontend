@@ -30,7 +30,7 @@ const testSuiteListController = {
     const userSession = request.auth.credentials
     const userScope = userSession?.scope ?? []
     const isAdmin = request.auth?.credentials?.isAdmin
-    const testSuite = request.query.testSuite
+    const testSuite = request.query.testSuite_text ?? request.query.testSuite
     const teamId = request.query.teamId
 
     const [testSuites, backendFilters] = await Promise.all([
