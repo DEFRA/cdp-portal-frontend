@@ -169,7 +169,7 @@
       {% set showClear = (suggestionText != '' and suggestionText != undefined) or selectedValues.length != 0 %}
       <button
         id="app-combobox-{{ params.id }}-clear-button"
-        class="app-combobox__clear-button {{ ' js-visible app-combobox__clear-button--show' if showClear }}"
+        class="app-combobox__clear-button{{ ' js-visible app-combobox__clear-button--show' if showClear }}"
         type="button"
         tabindex="-1"
         data-testid="app-autocomplete-clear-button"
