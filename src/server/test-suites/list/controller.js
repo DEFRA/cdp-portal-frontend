@@ -33,6 +33,21 @@ const testSuiteListController = {
     const testSuite = request.query.testSuite_text ?? request.query.testSuite
     const teamId = request.query.teamId
 
+    // TODO: Enable for beta
+    // if (
+    //   !teamId &&
+    //   !isXhr(request) &&
+    //   !isAdmin &&
+    //   userIsAdminOrBetaTester(userScopes)
+    // ) {
+    //   const userTeamIds = getUserTeamIds(userScopes)
+    //   return h.redirect(
+    //     request.routeLookup('services', {
+    //       query: { service, teamId: userTeamIds }
+    //     })
+    //   )
+    // }
+
     const [testSuites, backendFilters] = await Promise.all([
       fetchTestSuites({
         name: testSuite,
