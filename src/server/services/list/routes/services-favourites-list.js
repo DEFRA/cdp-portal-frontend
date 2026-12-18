@@ -6,9 +6,9 @@ import Boom from '@hapi/boom'
 import { buildServicesFavouritesTableData } from '../helpers/build-services-favourites-table-data.js'
 import { servicesInfoToDataList } from '../transformers/services-info-to-data-list.js'
 import { buildAllServicesTableData } from '../helpers/build-all-services-table-data.js'
-// import { getUserTeamIds } from '#server/common/helpers/user/get-users-teams.js'
-// import { userIsAdminOrBetaTester } from '#server/common/helpers/user/user-is-admin-or-beta-tester.js'
-// import { isXhr } from '#server/common/helpers/is-xhr.js'
+import { getUserTeamIds } from '#server/common/helpers/user/get-users-teams.js'
+import { userIsAdminOrBetaTester } from '#server/common/helpers/user/user-is-admin-or-beta-tester.js'
+import { isXhr } from '#server/common/helpers/is-xhr.js'
 
 const servicesFavouritesListRoute = {
   options: {
@@ -30,23 +30,18 @@ const servicesFavouritesListRoute = {
     const isAdmin = request.auth?.credentials?.isAdmin
     const service = request.query.service_text ?? request.query.service
     const teamId = request.query.teamId
+    const isAdminOrBetaTester = userIsAdminOrBetaTester(userScopes)
 
-    // TODO: Enable for beta
-    // if (
-    //   !teamId &&
-    //   !isXhr(request) &&
-    //   !isAdmin &&
-    //   userIsAdminOrBetaTester(userScopes)
-    // ) {
-    //   const userTeamIds = getUserTeamIds(userScopes)
-    //   return h.redirect(
-    //     request.routeLookup('services', {
-    //       query: { service, teamId: userTeamIds }
-    //     })
-    //   )
-    // }
+    if (!teamId && !isXhr(request) && !isAdmin && isAdminOrBetaTester) {
+      const userTeamIds = getUserTeamIds(userScopes)
+      return h.redirect(
+        request.routeLookup('services', {
+          query: { service, teamId: userTeamIds }
+        })
+      )
+    }
 
-    const { rows, servicesCount, filters } = isAdmin
+    const { rows, servicesCount, filters } = isAdminOrBetaTester
       ? await buildAllServicesTableData({ service, teamId, userScopes })
       : await buildServicesFavouritesTableData({
           service,
@@ -56,11 +51,13 @@ const servicesFavouritesListRoute = {
     const path = '/services'
 
     return h.view('services/list/views/list', {
-      pageTitle: isAuthenticated && !isAdmin ? 'My Services' : 'Services',
-      caption: isAuthenticated && !isAdmin ? 'My' : null,
+      pageTitle:
+        isAuthenticated && !isAdminOrBetaTester ? 'My Services' : 'Services',
+      caption: isAuthenticated && !isAdminOrBetaTester ? 'My' : null,
       action: path,
       clear: path,
       query: request.query,
+      isAdminOrBetaTester,
       xhrElement: 'my-services',
       tableData: {
         headers: [
@@ -79,7 +76,7 @@ const servicesFavouritesListRoute = {
       serviceFilters: filters.service,
       teamFilters: filters.team,
       servicesInfo: servicesInfoToDataList(
-        isAdmin ? rows.length : servicesCount
+        isAdminOrBetaTester ? rows.length : servicesCount
       )
     })
   }
