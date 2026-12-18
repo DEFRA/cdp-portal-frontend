@@ -30,7 +30,8 @@ describe('testSuiteListController.handler', () => {
 
     request = {
       auth: { credentials: mockUserSession() },
-      query: {}
+      query: {},
+      headers: {}
     }
   })
 
