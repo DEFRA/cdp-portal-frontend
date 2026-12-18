@@ -26,10 +26,12 @@ describe('#transformUserToEntityRow', () => {
         },
         {
           entity: {
-            kind: 'link',
-            newWindow: true,
-            url: 'https://github.com/orgs/DEFRA/people/BABaracus',
-            value: '@BABaracus'
+            kind: 'html',
+            value:
+              '<a class="app-link"\n' +
+              '             href="https://github.com/orgs/DEFRA/people/BABaracus"\n' +
+              '             target="_blank" rel="noopener noreferrer"\n' +
+              '             data-testid="app-link" >@BABaracus</a>'
           },
           headers: 'github-user'
         },
