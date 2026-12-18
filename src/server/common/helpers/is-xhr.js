@@ -1,6 +1,8 @@
-export function isXhr() {
+// TODO: What/Why is this being called using `this`?
+export function isXhr(request = this) {
   return (
-    this?.headers['x-requested-with'] === 'XMLHttpRequest' ||
-    this?.headers['hx-request-type'] === 'partial'
+    request?.headers['x-requested-with'] === 'XMLHttpRequest' ||
+    request?.headers['hx-request-type'] === 'partial' ||
+    request?.headers['hx-request-type'] === 'full'
   )
 }

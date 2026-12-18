@@ -18,7 +18,8 @@ const testSuiteListController = {
     validate: {
       query: Joi.object({
         testSuite: Joi.string().allow(''),
-        teamId: Joi.string().allow(''),
+        testSuite_text: Joi.string().allow(''),
+        teamId: Joi.array().items(Joi.string()).single(),
         page: Joi.number(),
         size: Joi.number()
       }),
@@ -28,13 +29,29 @@ const testSuiteListController = {
   handler: async (request, h) => {
     const userSession = request.auth.credentials
     const userScope = userSession?.scope ?? []
-    const testSuite = request.query.testSuite
+    const isAdmin = request.auth?.credentials?.isAdmin
+    const testSuite = request.query.testSuite_text ?? request.query.testSuite
     const teamId = request.query.teamId
+
+    // TODO: Enable for beta
+    // if (
+    //   !teamId &&
+    //   !isXhr(request) &&
+    //   !isAdmin &&
+    //   userIsAdminOrBetaTester(userScopes)
+    // ) {
+    //   const userTeamIds = getUserTeamIds(userScopes)
+    //   return h.redirect(
+    //     request.routeLookup('services', {
+    //       query: { service, teamId: userTeamIds }
+    //     })
+    //   )
+    // }
 
     const [testSuites, backendFilters] = await Promise.all([
       fetchTestSuites({
         name: testSuite,
-        teamIds: [teamId]
+        teamIds: teamId
       }),
       fetchFilters({
         type: entityTypes.testSuite,
@@ -68,6 +85,7 @@ const testSuiteListController = {
       pageTitle: 'Test Suites',
       actionUrl: '/test-suites',
       clearUrl: '/test-suites',
+      query: request.query,
       xhrElement: 'test-suites',
       tableData: {
         headers: [
@@ -92,11 +110,11 @@ const testSuiteListController = {
       testSuitesInfo: [
         {
           heading: {
-            text: 'Total'
+            text: 'Count'
           },
           entity: {
             kind: 'text',
-            value: backendFilters.entities.length ?? 0
+            value: isAdmin ? rows.length : backendFilters.entities.length
           }
         }
       ]

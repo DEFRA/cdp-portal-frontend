@@ -121,6 +121,9 @@ $large-width: 40em;
   position: absolute;
   top: 7px;
   left: 8px;
+  max-width: 60%;
+  overflow-y: hidden;
+  white-space: nowrap;
 }
 
 .app-combobox__clear-button--show {
@@ -128,7 +131,7 @@ $large-width: 40em;
 }
 
 .app-combobox__input {
-  padding: govuk-spacing(1) govuk-spacing(6) govuk-spacing(1) govuk-spacing(1);
+  padding: govuk-spacing(1) govuk-spacing(7) govuk-spacing(1) govuk-spacing(1);
   border-radius: $app-border-radius-min;
   border: 1px solid govuk-colour('black', $variant: 'tint-80');
 

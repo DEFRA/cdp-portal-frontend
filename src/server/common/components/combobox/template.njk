@@ -141,13 +141,13 @@
 
       {% if lozengeText %}
         {% if selectedValues.length > 1 %}
-          <span class="app-combobox__lozenge">
+          <span class="app-combobox__lozenge js-visible">
             {% call appToolTip({ text: selectedTexts | join(', ') }) %}
               {{ appTag({ text: lozengeText}) }}
             {% endcall %}
           </span>
         {% else %}
-          <span class="app-combobox__lozenge app-combobox__lozenge--single">
+          <span class="app-combobox__lozenge app-combobox__lozenge--single js-visible">
             {{ appTag({ text: lozengeText}) }}
           </span>
         {% endif %}
@@ -169,7 +169,7 @@
       {% set showClear = (suggestionText != '' and suggestionText != undefined) or selectedValues.length != 0 %}
       <button
         id="app-combobox-{{ params.id }}-clear-button"
-        class="app-combobox__clear-button{{ ' app-combobox__clear-button--show' if showClear }}"
+        class="app-combobox__clear-button{{ ' js-visible app-combobox__clear-button--show' if showClear }}"
         type="button"
         tabindex="-1"
         data-testid="app-autocomplete-clear-button"

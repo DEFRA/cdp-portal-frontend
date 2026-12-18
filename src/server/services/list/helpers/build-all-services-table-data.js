@@ -14,7 +14,7 @@ async function buildAllServicesTableData({ service, teamId, userScopes }) {
       type: entityTypes.microservice,
       status: ['Created', 'Creating']
     }),
-    fetchServices({ name: service, teamIds: [teamId] })
+    fetchServices({ name: service, teamIds: teamId })
   ])
 
   const entityFilters = filters.entities
