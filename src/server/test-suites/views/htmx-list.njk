@@ -50,7 +50,7 @@
             classes: "app-form-group--inline"
           },
           value: query.testSuite,
-          url: '',
+          url: '/test-suites/typeahead',
           placeholder: "Search by test suite"
         }) }}
       </div>
@@ -78,7 +78,7 @@
 
     <div id="results">
       {% call(params) appEntityTable(tableData) %}
-        {{  testSuiteRow({
+        {{ testSuiteRow({
           rowClasses: params.rowClasses,
           loopIndex: params.loopIndex,
           isOwner:  params.row.isOwner,
