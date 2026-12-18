@@ -1,5 +1,20 @@
 export const knownVulnerabilities = [
   {
+    id: 'node-26-json-parse-vuln',
+    dependency: { type: 'binary', name: 'node' },
+    action:
+      'Critical: Node.js 26 has DoS/RCE vulnerability in JSON.parse fixed in 26.15.1',
+    source: {
+      text: 'Node.js releases',
+      href: 'https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability'
+    },
+    query: {
+      versionStart: '26.0.0',
+      versionEnd: '26.15.0',
+      tag: 'latest'
+    }
+  },
+  {
     id: 'govuk-prototype-kit-13',
     dependency: { type: 'npm', name: 'govuk-prototype-kit' },
     action:
