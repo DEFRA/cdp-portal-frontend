@@ -58,9 +58,12 @@ const testSuiteListController = {
     ])
 
     const ownerDecorator = entityOwnerDecorator(userScopes)
-    const ownerSorter = sortByOwner('name')
 
-    const rows = testSuites?.map(ownerDecorator).toSorted(ownerSorter)
+    const rows = testSuites?.map(ownerDecorator)
+    if (!isAdminOrBetaTester) {
+      const ownerSorter = sortByOwner('name')
+      rows.sort(ownerSorter)
+    }
 
     const filters = {
       testSuite: buildSuggestions(
