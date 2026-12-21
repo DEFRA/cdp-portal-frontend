@@ -20,6 +20,7 @@ import {
 import { fetchServices } from '../../common/helpers/fetch/fetch-entities.js'
 import { getUserTeamsUnexpanded } from '#server/common/helpers/user/get-users-teams.js'
 import { stringify } from 'qs'
+import { userIsAdminOrBetaTester } from '#server/common/helpers/user/user-is-admin-or-beta-tester.js'
 
 export const deploymentsListController = {
   options: {
@@ -47,7 +48,9 @@ export const deploymentsListController = {
   handler: async (request, h) => {
     const userSession = request.auth.credentials
     const userScopes = userSession?.scope ?? []
-
+    const teamId = request.query.teamId ?? request.query.team // Support old query name as well
+    const isAdminOrBetaTester = userIsAdminOrBetaTester(userScopes)
+    const isAdmin = request.userIsAdmin()
     const environment = request.params?.environment
     const formattedEnvironment = upperFirst(kebabCase(environment))
 
@@ -65,31 +68,32 @@ export const deploymentsListController = {
     const queryMatchesUserTeams = sameTeams(userTeams, queryTeams)
 
     let teamValue
+    if (!isAdminOrBetaTester) {
+      if (queryTeams.length > 1) {
+        teamValue = queryMatchesUserTeams ? 'my-teams' : 'selected-teams'
 
-    if (queryTeams.length > 1) {
-      teamValue = queryMatchesUserTeams ? 'my-teams' : 'selected-teams'
+        if (!queryMatchesUserTeams) {
+          teamFilters.splice(1, 0, {
+            value: 'selected-teams',
+            text: 'Selected Teams',
+            queryParams: {
+              team: queryTeams
+            }
+          })
+        }
+      } else {
+        teamValue = queryTeams[0]
+      }
 
-      if (!queryMatchesUserTeams) {
+      if (userTeams.length > 1) {
         teamFilters.splice(1, 0, {
-          value: 'selected-teams',
-          text: 'Selected Teams',
+          value: 'my-teams',
+          text: 'My Teams',
           queryParams: {
-            team: queryTeams
+            team: userTeams
           }
         })
       }
-    } else {
-      teamValue = queryTeams[0]
-    }
-
-    if (userTeams.length > 1) {
-      teamFilters.splice(1, 0, {
-        value: 'my-teams',
-        text: 'My Teams',
-        queryParams: {
-          team: userTeams
-        }
-      })
     }
 
     const deploymentsResponse = await fetchDeploymentsWithMigrations(
@@ -101,7 +105,7 @@ export const deploymentsListController = {
         service: request.query.service,
         user: request.query.user,
         status: request.query.status,
-        team: request.query.team,
+        team: teamId,
         kind: request.query.kind
       }
     )
@@ -125,9 +129,10 @@ export const deploymentsListController = {
       return rowBuilderMap[entity.kind](entity)
     }
     const entityRows = deploymentsWithTeams?.map(rowBuilder) ?? []
+
     // Only environments with change requests have a Change Record, and the list shows one environment
     const showChangeRecords = entityRows.some((row) => row.hasChangeRecord)
-    const isAdmin = request.userIsAdmin()
+
     const rows = entityRows.map((row) => ({
       ...row,
       showChangeRecords,
@@ -143,6 +148,8 @@ export const deploymentsListController = {
         text: 'Deployments and updates',
         intro: `${formattedEnvironment} microservice deployments and database updates`
       },
+      query: request.query,
+      isAdminOrBetaTester,
       serviceFilters,
       userFilters,
       statusFilters,
