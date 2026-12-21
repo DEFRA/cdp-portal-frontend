@@ -1,5 +1,5 @@
 {# Temp switch between implementations #}
-{% if isAdmin %}
+{% if isAdminOrBetaTester %}
   {% include "./htmx-list.njk" %}
 {% else %}
   {% include "./xhr-list.njk" %}
