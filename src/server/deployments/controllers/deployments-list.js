@@ -7,7 +7,6 @@ import upperFirst from 'lodash/upperFirst.js'
 import { buildPagination } from '../../common/helpers/build-pagination.js'
 import { allEnvironmentsOnlyForAdmin } from '../../common/helpers/ext/all-environments-only-for-admin.js'
 import { buildSuggestions } from '../../common/components/autocomplete/helpers/build-suggestions.js'
-import { provideFormValues } from '../helpers/ext/provide-form-values.js'
 import { decorateRollouts } from '../transformers/decorate-rollouts.js'
 import { fetchDeploymentFilters } from '../helpers/fetch/fetch-deployment-filters.js'
 import { deploymentToEntityRow } from '../transformers/deployment-to-entity-row.js'
@@ -26,8 +25,7 @@ export const deploymentsListController = {
   options: {
     id: 'deployments/{environment}',
     ext: {
-      onPostAuth: [allEnvironmentsOnlyForAdmin],
-      onPostHandler: [provideFormValues]
+      onPostAuth: [allEnvironmentsOnlyForAdmin]
     },
     validate: {
       params: Joi.object({
