@@ -11,15 +11,23 @@
 
   {% call appFilterGroup({
     action: "/deployments/" + environment,
+    clear: {
+      url: "/deployments/" + environment
+    },
+    attributes: {
+      'data-hx-action': "/deployments/" + environment,
+      'data-hx-trigger': 'change, submit halt, input delay:200ms from:#app-typeahead-filters-service-input',
+      'data-hx-target': '#results',
+      'data-hx-select': '#results',
+      'data-hx-push-url': 'true',
+      'data-hx-nonce': nonce
+    },
     legend: {
       text: "Search",
       classes: "govuk-fieldset__legend--l govuk-!-margin-bottom-1"
     },
     caption: {
       text: "Search and filter microservice deployments and database updates"
-    },
-    clear: {
-      url: "/deployments/" + environment
     },
     hiddenInputs: hiddenInputs
   }) %}
@@ -38,7 +46,7 @@
         formGroup: {
           classes: "app-form-group--inline"
         },
-        value: formValues.service,
+        value: qyery.service,
         suggestions: serviceFilters,
         typeahead: true,
         placeholder: "Search by service",
@@ -47,11 +55,11 @@
     </div>
 
     <div class="app-filters__item">
-      {{ appAutocomplete({
+      {{ appCombobox({
         nonce: nonce,
         id: "filters-team",
-        name: "team",
-        classes: "app-autocomplete--small app-autocomplete--inline",
+        name: "teamId",
+        classes: "app-combobox--small app-combobox--inline",
         label: {
           text: "Team",
           classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -59,18 +67,17 @@
         formGroup: {
           classes: "app-form-group--inline"
         },
-        value: teamValue,
-        suggestions: teamFilters,
-        allowReselection: true
+        value: query.teamId,
+        options: teamFilters
       }) }}
     </div>
 
     <div class="app-filters__item">
-      {{ appAutocomplete({
+      {{ appCombobox({
         nonce: nonce,
         id: "filters-user",
         name: "user",
-        classes: "app-autocomplete--inline",
+        classes: "app-combobox--inline",
         label: {
           text: "User",
           classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -78,18 +85,17 @@
         formGroup: {
           classes: "app-form-group--inline"
         },
-        value: formValues.user,
-        suggestions: userFilters,
-        allowReselection: true
+        value: query.user,
+        options: userFilters
       }) }}
     </div>
 
     <div class="app-filters__item">
-      {{ appAutocomplete({
+      {{ appCombobox({
         nonce: nonce,
         id: "filters-status",
         name: "status",
-        classes: "app-autocomplete--tiny app-autocomplete--inline",
+        classes: "app-combobox--tiny app-combobox--inline",
         label: {
           text: "Status",
           classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -97,18 +103,17 @@
         formGroup: {
           classes: "app-form-group--inline"
         },
-        value: formValues.status,
-        suggestions: statusFilters,
-        allowReselection: true
+        value: query.status,
+        options: statusFilters
       }) }}
     </div>
 
     <div class="app-filters__item">
-      {{ appAutocomplete({
+      {{ appCombobox({
         nonce: nonce,
         id: "filters-kind",
         name: "kind",
-        classes: "app-autocomplete--small app-autocomplete--inline",
+        classes: "app-combobox--small app-combobox--inline",
         label: {
           text: "Kind",
           classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -116,9 +121,8 @@
         formGroup: {
           classes: "app-form-group--inline"
         },
-        value: formValues.kind,
-        suggestions: kindFilters,
-        allowReselection: true
+        value: query.kind,
+        options: kindFilters
       }) }}
     </div>
 
@@ -128,7 +132,7 @@
 {% block tabContent %}
   {% block xhrContent %}
 
-    <div data-xhr="deployments">
+    <div id="results">
       {% set tableClasses = [
         "app-entity-table",
         tableData.classes if tableData.classes,

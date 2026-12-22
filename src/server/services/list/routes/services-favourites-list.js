@@ -17,7 +17,7 @@ const servicesFavouritesListRoute = {
       query: Joi.object({
         service: Joi.string().allow(''),
         service_text: Joi.string().allow(''),
-        teamId: Joi.array().items(Joi.string()).single(),
+        teamId: Joi.array().items(Joi.string().allow('')).single(),
         page: Joi.number(),
         size: Joi.number()
       }),
