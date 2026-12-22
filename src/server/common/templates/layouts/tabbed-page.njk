@@ -9,3 +9,9 @@
   {% endcall %}
 
 {% endblock %}
+
+{% block xhrTabs %}
+  <hx-partial id="app-tabs">
+    {{ appTabs(tabDetails) }}
+  </hx-partial>
+{% endblock %}
