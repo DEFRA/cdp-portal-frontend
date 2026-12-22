@@ -35,15 +35,15 @@ export const deploymentsListController = {
       }),
       query: Joi.object({
         service: Joi.string().allow(''),
-        user: userIdValidation.allow(''),
+        user: userIdValidation.allow('').optional(),
         status: Joi.string().allow(''),
         teamId: Joi.array().items(Joi.string().allow('')).single(),
         team: Joi.array().items(Joi.string().allow('')).single(), // Support old query name as well
         kind: Joi.string().allow(''),
         page: Joi.number(),
         size: Joi.number()
-      })
-      // failAction: () => Boom.boomify(Boom.notFound())
+      }),
+      failAction: () => Boom.boomify(Boom.notFound())
     }
   },
   handler: async (request, h) => {
