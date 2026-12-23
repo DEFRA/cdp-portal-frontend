@@ -27,17 +27,8 @@ const deployments = {
           options: {
             id: 'deployments'
           },
-          handler: (request, h) => {
-            return h.redirect(
-              `/deployments/dev${qs.stringify(
-                {
-                  ...request.query,
-                  page: pagination.page,
-                  size: pagination.size
-                },
-                { arrayFormat: 'repeat', addQueryPrefix: true }
-              )}`
-            )
+          handler: (_, h) => {
+            return h.redirect('/deployments/dev')
           }
         },
         {

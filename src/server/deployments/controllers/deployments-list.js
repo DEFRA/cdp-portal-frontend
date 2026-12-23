@@ -51,13 +51,16 @@ export const deploymentsListController = {
     const teamId = request.query.teamId ?? request.query.team // Support old query name as well
     const isAdminOrBetaTester = userIsAdminOrBetaTester(userScopes)
     const isAdmin = request.userIsAdmin()
-    const environment = request.params?.environment
+    const environment = request.params?.environment || 'dev'
     const formattedEnvironment = upperFirst(kebabCase(environment))
 
     if (!teamId && !isXhr(request) && !isAdmin && isAdminOrBetaTester) {
       const userTeamIds = getUserTeamIds(userScopes)
       return h.redirect(
         request.routeLookup('deployments/{environment}', {
+          params: {
+            environment
+          },
           query: { teamId: userTeamIds }
         })
       )
