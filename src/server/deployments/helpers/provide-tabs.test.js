@@ -1,3 +1,4 @@
+import { routeLookup } from '#server/common/helpers/route-lookup/route-lookup.js'
 import { provideTabs } from './provide-tabs.js'
 import { scopes } from '@defra/cdp-validation-kit'
 
@@ -8,7 +9,15 @@ const mockRequest = ({ response, path = '', scope = [] }) => ({
     credentials: {
       scope
     }
-  }
+  },
+  routeLookup: (id, options = {}) =>
+    routeLookup(
+      {
+        lookup: () => ({ path: '/deployments/{environment}' })
+      },
+      id,
+      options
+    )
 })
 
 describe('#provideTabs', () => {

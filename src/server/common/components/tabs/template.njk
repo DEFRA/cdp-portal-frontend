@@ -2,13 +2,8 @@
 {% set classes = ["app-tabs"] | join(" ") | trim %}
 
 {% if(params.displayTabs | default("true") and params.tabs | length) %}
-  <div id="app-tabs" class="{{ classes }}"{% if not params.enhancement %}data-js="app-tabs"{% endif %}>
-    <ul
-      class="app-tabs__list"
-      data-testid="app-tabs-list"
-      role="tablist"
-      aria-label="{{ params.label }}"
-    >
+  <div class="{{ classes }}"{% if not params.enhancement %} data-js="app-tabs"{% endif %}>
+    <ul class="app-tabs__list" data-testid="app-tabs-list" role="tablist" aria-label="{{ params.label }}">
       {% for tab in params.tabs %}
 
         {% set tabId =  tab.label | lower | kebabCase %}
@@ -23,7 +18,9 @@
           <a id="tab-{{ tabId }}"
              class="app-tabs__tab"
              href="{{ tab.url }}"
-             {% if not params.enhancement %}data-js="app-tab"{% endif %}
+             {% if not params.enhancement %}
+             data-js="app-tab"
+             {% endif %}
              role="tab"
              aria-controls="tab-panel-{{ tabId }}"
              aria-selected="{{ tab.isActive }}"
@@ -36,15 +33,14 @@
   </div>
 {% endif %}
 
-
 {% for tab in params.tabs %}
   {% if tab.isActive %}
     {% set content = tab.panel.html | safe if tab.panel.html else tab.panel.text %}
     <section id="tab-panel-{{ activeTabId }}"
-              class="app-tabs__panel"
-              role="tabpanel"
-              aria-labelledby="tab-{{ activeTabId }}"
-              data-testid="app-tabs-panel">
+             class="app-tabs__panel"
+             role="tabpanel"
+             aria-labelledby="tab-{{ activeTabId }}"
+             data-testid="app-tabs-panel">
       {{ caller() if caller else content }}
     </section>
   {% endif %}
