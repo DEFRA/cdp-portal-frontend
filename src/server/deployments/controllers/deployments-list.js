@@ -17,9 +17,10 @@ import {
   userIdValidation
 } from '@defra/cdp-validation-kit'
 import { fetchServices } from '../../common/helpers/fetch/fetch-entities.js'
-import { getUserTeamsUnexpanded } from '#server/common/helpers/user/get-users-teams.js'
+import { getUserTeamIds, getUserTeamsUnexpanded } from '#server/common/helpers/user/get-users-teams.js'
 import { stringify } from 'qs'
 import { userIsAdminOrBetaTester } from '#server/common/helpers/user/user-is-admin-or-beta-tester.js'
+import { isXhr } from '#server/common/helpers/is-xhr.js'
 
 export const deploymentsListController = {
   options: {
@@ -52,6 +53,15 @@ export const deploymentsListController = {
     const isAdmin = request.userIsAdmin()
     const environment = request.params?.environment
     const formattedEnvironment = upperFirst(kebabCase(environment))
+
+    if (!teamId && !isXhr(request) && !isAdmin && isAdminOrBetaTester) {
+      const userTeamIds = getUserTeamIds(userScopes)
+      return h.redirect(
+        request.routeLookup('deployments/{environment}', {
+          query: { teamId: userTeamIds }
+        })
+      )
+    }
 
     const {
       serviceFilters,
