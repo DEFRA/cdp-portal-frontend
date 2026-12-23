@@ -17,7 +17,10 @@ import {
   userIdValidation
 } from '@defra/cdp-validation-kit'
 import { fetchServices } from '../../common/helpers/fetch/fetch-entities.js'
-import { getUserTeamIds, getUserTeamsUnexpanded } from '#server/common/helpers/user/get-users-teams.js'
+import {
+  getUserTeamIds,
+  getUserTeamsUnexpanded
+} from '#server/common/helpers/user/get-users-teams.js'
 import { stringify } from 'qs'
 import { userIsAdminOrBetaTester } from '#server/common/helpers/user/user-is-admin-or-beta-tester.js'
 import { isXhr } from '#server/common/helpers/is-xhr.js'
@@ -34,6 +37,7 @@ export const deploymentsListController = {
       }),
       query: Joi.object({
         service: Joi.string().allow(''),
+        service_text: Joi.string().allow(''),
         user: userIdValidation.allow('').optional(),
         status: Joi.string().allow(''),
         teamId: Joi.array().items(Joi.string().allow('')).single(),

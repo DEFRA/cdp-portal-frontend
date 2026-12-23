@@ -32,11 +32,11 @@
   }) %}
 
     <div class="app-filters__item">
-      {{ appAutocomplete({
+      {{ appTypeahead({
         nonce: nonce,
         id: "filters-service",
         name: "service",
-        classes: "app-autocomplete--medium app-autocomplete--inline",
+        classes: "app-typeahead--inline",
         label: {
           text: "Service name",
           classes: "govuk-label--s app-label--inline govuk-!-margin-bottom-1"
@@ -46,10 +46,8 @@
           classes: "app-form-group--inline"
         },
         value: qyery.service,
-        suggestions: serviceFilters,
-        typeahead: true,
-        placeholder: "Search by service",
-        allowReselection: true
+        url: "/deployments/" + environment + "/typeahead",
+        placeholder: "Search by service"
       }) }}
     </div>
 
