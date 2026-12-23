@@ -2,8 +2,13 @@
 {% set classes = ["app-tabs"] | join(" ") | trim %}
 
 {% if(params.displayTabs | default("true") and params.tabs | length) %}
-  <div id="app-tabs" class="{{ classes }}" data-js="app-tabs">
-    <ul class="app-tabs__list" data-testid="app-tabs-list" role="tablist" aria-label="{{ params.label }}">
+  <div id="app-tabs" class="{{ classes }}"{% if not params.enhancement %}data-js="app-tabs"{% endif %}>
+    <ul
+      class="app-tabs__list"
+      data-testid="app-tabs-list"
+      role="tablist"
+      aria-label="{{ params.label }}"
+    >
       {% for tab in params.tabs %}
 
         {% set tabId =  tab.label | lower | kebabCase %}
@@ -18,7 +23,7 @@
           <a id="tab-{{ tabId }}"
              class="app-tabs__tab"
              href="{{ tab.url }}"
-             data-js="app-tab"
+             {% if not params.enhancement %}data-js="app-tab"{% endif %}
              role="tab"
              aria-controls="tab-panel-{{ tabId }}"
              aria-selected="{{ tab.isActive }}"

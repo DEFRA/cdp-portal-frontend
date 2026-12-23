@@ -10,7 +10,7 @@
 
 ## JavaScript
 
-Uses `data-js="app-tabs"` and `data-js="app-tab"` for JavaScript enhancement.
+Uses `data-js="app-tabs"` and `data-js="app-tab"` for JavaScript "enhancement".
 
 ## Notes
 

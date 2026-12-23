@@ -14,7 +14,8 @@ async function provideTabs(request, h) {
     }
 
     response.source.context.tabDetails = {
-      label: 'Deployment tabs'
+      label: 'Deployment tabs',
+      enhancement: true
     }
 
     response.source.context.tabDetails.tabs = getEnvironments(
