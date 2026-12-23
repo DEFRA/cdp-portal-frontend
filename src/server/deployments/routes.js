@@ -1,10 +1,9 @@
 import { provideTabs } from './helpers/provide-tabs.js'
 import { deploymentController } from './controllers/deployment.js'
 import { deploymentsListController } from './controllers/deployments-list.js'
-import { pagination } from '../common/constants/pagination.js'
 import { databaseUpdateController } from './controllers/database-update.js'
 import { retryChangeRecordController } from './controllers/retry-change-record.js'
-import qs from 'qs'
+import { servicesTypeaheadRoute } from './controllers/services-typeahead.js'
 
 const deployments = {
   plugin: {
@@ -27,23 +26,19 @@ const deployments = {
           options: {
             id: 'deployments'
           },
-          handler: (request, h) => {
-            return h.redirect(
-              `/deployments/dev${qs.stringify(
-                {
-                  ...request.query,
-                  page: pagination.page,
-                  size: pagination.size
-                },
-                { arrayFormat: 'repeat', addQueryPrefix: true }
-              )}`
-            )
+          handler: (_, h) => {
+            return h.redirect('/deployments/dev')
           }
         },
         {
           method: 'GET',
           path: '/deployments/{environment}',
           ...deploymentsListController
+        },
+        {
+          method: 'GET',
+          path: '/deployments/{environment}/typeahead',
+          ...servicesTypeaheadRoute
         },
         {
           method: 'GET',

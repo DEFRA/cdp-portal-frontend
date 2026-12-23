@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" class="govuk-template">
   <head>
@@ -153,7 +154,7 @@ Requests
 
               
               <li class="govuk-service-navigation__item govuk-service-navigation__item--active">
-                  <a class="govuk-service-navigation__link" href="/deployments?team=some-other-team-id&amp;team=aabe63e7-87ef-4beb-a596-c810631fc474" aria-current="page" data-testid="nav-deployments">
+                  <a class="govuk-service-navigation__link" href="/deployments" aria-current="page" data-testid="nav-deployments">
                                     
                   <strong class="govuk-service-navigation__active-fallback">Deployments</strong>
 
@@ -259,8 +260,6 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
 
       </hx-partial>
         <main class="govuk-main-wrapper app-main-wrapper" id="main-content">
-
-
     <span class="govuk-caption-l" data-testid="app-page-heading-caption">Dev</span>
 
 <div class="app-page-heading">
@@ -275,10 +274,12 @@ data-js="app-client-notifications-content"     data-testid="app-banner-content">
 
 
 
-<form action="/deployments/dev" method="get" class="app-filters-form" data-js="app-filters"
-      data-testid="app-filters-form">
+
+<form action="/deployments/dev" method="get" class="app-filter-group-form"
+data-hx-action="/deployments/dev" data-hx-method="get" data-hx-trigger="change, submit halt, input delay:200ms from:#app-typeahead-filters-service-input" data-hx-push-url="true" data-hx-target="#results" data-hx-select="#results" data-hx-nonce=""   data-testid="app-filters-form"
+>
   <fieldset class="govuk-fieldset">
-    <div class="app-filters">
+    <div id="app-filter-group-filters" class="app-filter-group">
       
     <div class="app-filters__item">
       
@@ -396,63 +397,96 @@ selected="selected">
     </div>
 
     <div class="app-filters__item">
-      
+        <app-combobox
+    data-id="filters-team"
+    data-name="teamId"
+    data-multiple="true"
+    data-classes="app-combobox--small app-combobox--inline"
+    data-label-text="Team"
+    data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
+    data-hint-text=""
+    data-hint-html=""
+    data-formgroup-classes="app-form-group--inline"
+    data-icon=""
+  >
 
 
-<script data-testid="app-autocomplete-suggestions" nonce="">
-  window.cdp = window.cdp || {};
-  window.cdp.suggestions = window.cdp.suggestions || {};
-  window.cdp.suggestions["team"] = [{"text":" - - select - - ","disabled":true,"attributes":{"selected":true}},{"value":"my-teams","text":"My Teams","queryParams":{"team":["some-other-team-id","aabe63e7-87ef-4beb-a596-c810631fc474"]}},{"value":"0be2f4a1-3e1c-4675-a8ec-3af6d453b7ca","text":"Forms"},{"value":"aabe63e7-87ef-4beb-a596-c810631fc474","text":"Platform"}]
-</script>
+
+
 
 
 <div
+  id="app-combobox-filters-team"
   class="govuk-form-group app-form-group app-form-group--inline"
-  data-js="app-form-group" data-testid="app-autocomplete-group">
-
-  <label class="govuk-label govuk-label--s app-label--inline govuk-!-margin-bottom-1"
-         id="filters-team-label"
-         for="filters-team"
-         data-testid="app-autocomplete-label">
+  data-js="app-form-group"
+  data-testid="app-autocomplete-group"
+>
+  <label
+    class="govuk-label govuk-label--s app-label--inline govuk-!-margin-bottom-1"
+    id="filters-team-label"
+    for="filters-team"
+    data-testid="app-autocomplete-label"
+  >
     Team
   </label>
 
 
 
 
-
-  <div id="app-autocomplete-filters-team" class="app-autocomplete app-autocomplete--small app-autocomplete--inline"
-       data-js="app-autocomplete"
+  <div class="app-combobox app-combobox--small app-combobox--inline"
        data-testid="app-autocomplete"
   >
-    <div class="app-autocomplete__control">
+    <div class="app-combobox__control">
 
-        <select name="team" id="filters-team" class="govuk-select app-select" data-js="app-progressive-input" data-remove-password-widgets="true" data-testid="app-progressive-input" data-allow-reselection="true" >
-          <option value=""
-selected="selected">
-             - - select - - 
-          </option>
-          <option value="my-teams"
->
-            My Teams
-          </option>
-          <option value="0be2f4a1-3e1c-4675-a8ec-3af6d453b7ca"
->
-            Forms
-          </option>
-          <option value="aabe63e7-87ef-4beb-a596-c810631fc474"
->
-            Platform
-          </option>
-        </select>
 
-      <button class="app-autocomplete__chevron-button js-visible"
-              type="button"
-              tabindex="-1"
-              aria-owns="app-autocomplete-filters-team-suggestions"
-              aria-label="Show"
-              data-js="app-chevron-button"
-              data-testid="app-chevron-button"
+      <select
+        name="teamId"
+        id="filters-team"
+        class="govuk-select app-select js-hidden"
+        data-testid="app-progressive-input"
+          multiple
+          size="1"
+      >
+
+            <option
+              value="0be2f4a1-3e1c-4675-a8ec-3af6d453b7ca"
+            >
+              Forms
+            </option>
+            <option
+              value="aabe63e7-87ef-4beb-a596-c810631fc474"
+            >
+              Platform
+            </option>
+      </select>
+
+      <input
+        id="app-combobox-filters-team-input"
+        type="text"
+        value=""
+        class="govuk-input app-combobox__input js-visible"
+          placeholder=" - - select - - "
+        autocapitalize="none"
+        combobox="off"
+        role="combobox"
+        aria-controls="app-combobox-filters-team-suggestions"
+        aria-combobox="list"
+        aria-expanded="false"
+        data-1p-ignore
+        data-lpignore="true"
+        autocomplete="off"
+      />
+
+
+
+      <button
+        id="app-combobox-filters-team-chevron-button"
+        class="app-combobox__chevron-button js-visible"
+        type="button"
+        tabindex="-1"
+        aria-owns="app-combobox-filters-team-suggestions"
+        aria-label="Show"
+        data-testid="app-chevron-button"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="app-icon app-chevron-icon" width="40" height="40"
      viewBox="0 -960 960 960"
@@ -462,12 +496,12 @@ selected="selected">
 
       </button>
 
-      <button class="app-autocomplete__clear-button"
-              type="button"
-              aria-hidden="true"
-              tabindex="-1"
-              data-js="app-autocomplete-clear-button"
-              data-testid="app-autocomplete-clear-button"
+      <button
+        id="app-combobox-filters-team-clear-button"
+        class="app-combobox__clear-button"
+        type="button"
+        tabindex="-1"
+        data-testid="app-autocomplete-clear-button"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="app-cancel-icon"
      width="48"
@@ -483,77 +517,115 @@ selected="selected">
     </div>
 
     <ul
-      class="app-autocomplete__suggestions"
-      id="app-autocomplete-filters-team-suggestions"
+      class="app-combobox__suggestions"
+      id="app-combobox-filters-team-suggestions"
       aria-labelledby="filters-team-label"
       aria-expanded="false"
       role="listbox"
-      data-js="app-autocomplete-suggestions"
-      data-testid="app-autocomplete-suggestions"></ul>
+      data-testid="app-autocomplete-suggestions"
+    >
+</ul>
   </div>
-  
 </div>
+</app-combobox>
 
     </div>
 
     <div class="app-filters__item">
-      
+        <app-combobox
+    data-id="filters-user"
+    data-name="user"
+    data-multiple=""
+    data-classes="app-combobox--inline"
+    data-label-text="User"
+    data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
+    data-hint-text=""
+    data-hint-html=""
+    data-formgroup-classes="app-form-group--inline"
+    data-icon=""
+  >
 
 
-<script data-testid="app-autocomplete-suggestions" nonce="">
-  window.cdp = window.cdp || {};
-  window.cdp.suggestions = window.cdp.suggestions || {};
-  window.cdp.suggestions["user"] = [{"text":" - - select - - ","disabled":true,"attributes":{"selected":true}},{"value":"1398fa86-98a2-4ee8-84bb-2468cc71d0ec","text":"B. A. Baracus"},{"value":"01b99595-27b5-4ab0-9807-f104c09d2cd0","text":"Mumm-ra"},{"value":"0ddadf17-beaf-4aef-a415-ca044dbdd18d","text":"The Terminator"}]
-</script>
+
+
 
 
 <div
+  id="app-combobox-filters-user"
   class="govuk-form-group app-form-group app-form-group--inline"
-  data-js="app-form-group" data-testid="app-autocomplete-group">
-
-  <label class="govuk-label govuk-label--s app-label--inline govuk-!-margin-bottom-1"
-         id="filters-user-label"
-         for="filters-user"
-         data-testid="app-autocomplete-label">
+  data-js="app-form-group"
+  data-testid="app-autocomplete-group"
+>
+  <label
+    class="govuk-label govuk-label--s app-label--inline govuk-!-margin-bottom-1"
+    id="filters-user-label"
+    for="filters-user"
+    data-testid="app-autocomplete-label"
+  >
     User
   </label>
 
 
 
 
-
-  <div id="app-autocomplete-filters-user" class="app-autocomplete app-autocomplete--inline"
-       data-js="app-autocomplete"
+  <div class="app-combobox app-combobox--inline"
        data-testid="app-autocomplete"
   >
-    <div class="app-autocomplete__control">
+    <div class="app-combobox__control">
 
-        <select name="user" id="filters-user" class="govuk-select app-select" data-js="app-progressive-input" data-remove-password-widgets="true" data-testid="app-progressive-input" data-allow-reselection="true" >
-          <option value=""
-selected="selected">
-             - - select - - 
-          </option>
-          <option value="1398fa86-98a2-4ee8-84bb-2468cc71d0ec"
->
-            B. A. Baracus
-          </option>
-          <option value="01b99595-27b5-4ab0-9807-f104c09d2cd0"
->
-            Mumm-ra
-          </option>
-          <option value="0ddadf17-beaf-4aef-a415-ca044dbdd18d"
->
-            The Terminator
-          </option>
-        </select>
 
-      <button class="app-autocomplete__chevron-button js-visible"
-              type="button"
-              tabindex="-1"
-              aria-owns="app-autocomplete-filters-user-suggestions"
-              aria-label="Show"
-              data-js="app-chevron-button"
-              data-testid="app-chevron-button"
+      <select
+        name="user"
+        id="filters-user"
+        class="govuk-select app-select js-hidden"
+        data-testid="app-progressive-input"
+      >
+          <option value="" selected="selected">- - select - -</option>
+
+            <option
+              value="1398fa86-98a2-4ee8-84bb-2468cc71d0ec"
+            >
+              B. A. Baracus
+            </option>
+            <option
+              value="01b99595-27b5-4ab0-9807-f104c09d2cd0"
+            >
+              Mumm-ra
+            </option>
+            <option
+              value="0ddadf17-beaf-4aef-a415-ca044dbdd18d"
+            >
+              The Terminator
+            </option>
+      </select>
+
+      <input
+        id="app-combobox-filters-user-input"
+        type="text"
+        value=""
+        class="govuk-input app-combobox__input js-visible"
+          placeholder=" - - select - - "
+        autocapitalize="none"
+        combobox="off"
+        role="combobox"
+        aria-controls="app-combobox-filters-user-suggestions"
+        aria-combobox="list"
+        aria-expanded="false"
+        data-1p-ignore
+        data-lpignore="true"
+        autocomplete="off"
+      />
+
+
+
+      <button
+        id="app-combobox-filters-user-chevron-button"
+        class="app-combobox__chevron-button js-visible"
+        type="button"
+        tabindex="-1"
+        aria-owns="app-combobox-filters-user-suggestions"
+        aria-label="Show"
+        data-testid="app-chevron-button"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="app-icon app-chevron-icon" width="40" height="40"
      viewBox="0 -960 960 960"
@@ -563,12 +635,12 @@ selected="selected">
 
       </button>
 
-      <button class="app-autocomplete__clear-button"
-              type="button"
-              aria-hidden="true"
-              tabindex="-1"
-              data-js="app-autocomplete-clear-button"
-              data-testid="app-autocomplete-clear-button"
+      <button
+        id="app-combobox-filters-user-clear-button"
+        class="app-combobox__clear-button"
+        type="button"
+        tabindex="-1"
+        data-testid="app-autocomplete-clear-button"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="app-cancel-icon"
      width="48"
@@ -584,97 +656,140 @@ selected="selected">
     </div>
 
     <ul
-      class="app-autocomplete__suggestions"
-      id="app-autocomplete-filters-user-suggestions"
+      class="app-combobox__suggestions"
+      id="app-combobox-filters-user-suggestions"
       aria-labelledby="filters-user-label"
       aria-expanded="false"
       role="listbox"
-      data-js="app-autocomplete-suggestions"
-      data-testid="app-autocomplete-suggestions"></ul>
+      data-testid="app-autocomplete-suggestions"
+    >
+</ul>
   </div>
-  
 </div>
+</app-combobox>
 
     </div>
 
     <div class="app-filters__item">
-      
+        <app-combobox
+    data-id="filters-status"
+    data-name="status"
+    data-multiple=""
+    data-classes="app-combobox--tiny app-combobox--inline"
+    data-label-text="Status"
+    data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
+    data-hint-text=""
+    data-hint-html=""
+    data-formgroup-classes="app-form-group--inline"
+    data-icon=""
+  >
 
 
-<script data-testid="app-autocomplete-suggestions" nonce="">
-  window.cdp = window.cdp || {};
-  window.cdp.suggestions = window.cdp.suggestions || {};
-  window.cdp.suggestions["status"] = [{"text":" - - select - - ","disabled":true,"attributes":{"selected":true}},{"value":"failed","text":"Failed"},{"value":"pending","text":"Pending"},{"value":"requested","text":"Requested"},{"value":"running","text":"Running"},{"value":"stopped","text":"Stopped"},{"value":"stopping","text":"Stopping"},{"value":"SUCCEEDED","text":"Succeeded"},{"value":"undeployed","text":"Undeployed"}]
-</script>
+
+
 
 
 <div
+  id="app-combobox-filters-status"
   class="govuk-form-group app-form-group app-form-group--inline"
-  data-js="app-form-group" data-testid="app-autocomplete-group">
-
-  <label class="govuk-label govuk-label--s app-label--inline govuk-!-margin-bottom-1"
-         id="filters-status-label"
-         for="filters-status"
-         data-testid="app-autocomplete-label">
+  data-js="app-form-group"
+  data-testid="app-autocomplete-group"
+>
+  <label
+    class="govuk-label govuk-label--s app-label--inline govuk-!-margin-bottom-1"
+    id="filters-status-label"
+    for="filters-status"
+    data-testid="app-autocomplete-label"
+  >
     Status
   </label>
 
 
 
 
-
-  <div id="app-autocomplete-filters-status" class="app-autocomplete app-autocomplete--tiny app-autocomplete--inline"
-       data-js="app-autocomplete"
+  <div class="app-combobox app-combobox--tiny app-combobox--inline"
        data-testid="app-autocomplete"
   >
-    <div class="app-autocomplete__control">
+    <div class="app-combobox__control">
 
-        <select name="status" id="filters-status" class="govuk-select app-select" data-js="app-progressive-input" data-remove-password-widgets="true" data-testid="app-progressive-input" data-allow-reselection="true" >
-          <option value=""
-selected="selected">
-             - - select - - 
-          </option>
-          <option value="failed"
->
-            Failed
-          </option>
-          <option value="pending"
->
-            Pending
-          </option>
-          <option value="requested"
->
-            Requested
-          </option>
-          <option value="running"
->
-            Running
-          </option>
-          <option value="stopped"
->
-            Stopped
-          </option>
-          <option value="stopping"
->
-            Stopping
-          </option>
-          <option value="SUCCEEDED"
->
-            Succeeded
-          </option>
-          <option value="undeployed"
->
-            Undeployed
-          </option>
-        </select>
 
-      <button class="app-autocomplete__chevron-button js-visible"
-              type="button"
-              tabindex="-1"
-              aria-owns="app-autocomplete-filters-status-suggestions"
-              aria-label="Show"
-              data-js="app-chevron-button"
-              data-testid="app-chevron-button"
+      <select
+        name="status"
+        id="filters-status"
+        class="govuk-select app-select js-hidden"
+        data-testid="app-progressive-input"
+      >
+          <option value="" selected="selected">- - select - -</option>
+
+            <option
+              value="failed"
+            >
+              Failed
+            </option>
+            <option
+              value="pending"
+            >
+              Pending
+            </option>
+            <option
+              value="requested"
+            >
+              Requested
+            </option>
+            <option
+              value="running"
+            >
+              Running
+            </option>
+            <option
+              value="stopped"
+            >
+              Stopped
+            </option>
+            <option
+              value="stopping"
+            >
+              Stopping
+            </option>
+            <option
+              value="SUCCEEDED"
+            >
+              Succeeded
+            </option>
+            <option
+              value="undeployed"
+            >
+              Undeployed
+            </option>
+      </select>
+
+      <input
+        id="app-combobox-filters-status-input"
+        type="text"
+        value=""
+        class="govuk-input app-combobox__input js-visible"
+          placeholder=" - - select - - "
+        autocapitalize="none"
+        combobox="off"
+        role="combobox"
+        aria-controls="app-combobox-filters-status-suggestions"
+        aria-combobox="list"
+        aria-expanded="false"
+        data-1p-ignore
+        data-lpignore="true"
+        autocomplete="off"
+      />
+
+
+
+      <button
+        id="app-combobox-filters-status-chevron-button"
+        class="app-combobox__chevron-button js-visible"
+        type="button"
+        tabindex="-1"
+        aria-owns="app-combobox-filters-status-suggestions"
+        aria-label="Show"
+        data-testid="app-chevron-button"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="app-icon app-chevron-icon" width="40" height="40"
      viewBox="0 -960 960 960"
@@ -684,12 +799,12 @@ selected="selected">
 
       </button>
 
-      <button class="app-autocomplete__clear-button"
-              type="button"
-              aria-hidden="true"
-              tabindex="-1"
-              data-js="app-autocomplete-clear-button"
-              data-testid="app-autocomplete-clear-button"
+      <button
+        id="app-combobox-filters-status-clear-button"
+        class="app-combobox__clear-button"
+        type="button"
+        tabindex="-1"
+        data-testid="app-autocomplete-clear-button"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="app-cancel-icon"
      width="48"
@@ -705,73 +820,110 @@ selected="selected">
     </div>
 
     <ul
-      class="app-autocomplete__suggestions"
-      id="app-autocomplete-filters-status-suggestions"
+      class="app-combobox__suggestions"
+      id="app-combobox-filters-status-suggestions"
       aria-labelledby="filters-status-label"
       aria-expanded="false"
       role="listbox"
-      data-js="app-autocomplete-suggestions"
-      data-testid="app-autocomplete-suggestions"></ul>
+      data-testid="app-autocomplete-suggestions"
+    >
+</ul>
   </div>
-  
 </div>
+</app-combobox>
 
     </div>
 
     <div class="app-filters__item">
-      
+        <app-combobox
+    data-id="filters-kind"
+    data-name="kind"
+    data-multiple=""
+    data-classes="app-combobox--small app-combobox--inline"
+    data-label-text="Kind"
+    data-label-classes="govuk-label--s app-label--inline govuk-!-margin-bottom-1"
+    data-hint-text=""
+    data-hint-html=""
+    data-formgroup-classes="app-form-group--inline"
+    data-icon=""
+  >
 
 
-<script data-testid="app-autocomplete-suggestions" nonce="">
-  window.cdp = window.cdp || {};
-  window.cdp.suggestions = window.cdp.suggestions || {};
-  window.cdp.suggestions["kind"] = [{"text":" - - select - - ","disabled":true,"attributes":{"selected":true}},{"value":"deployment","text":"Deployment"},{"value":"migration","text":"Update"}]
-</script>
+
+
 
 
 <div
+  id="app-combobox-filters-kind"
   class="govuk-form-group app-form-group app-form-group--inline"
-  data-js="app-form-group" data-testid="app-autocomplete-group">
-
-  <label class="govuk-label govuk-label--s app-label--inline govuk-!-margin-bottom-1"
-         id="filters-kind-label"
-         for="filters-kind"
-         data-testid="app-autocomplete-label">
+  data-js="app-form-group"
+  data-testid="app-autocomplete-group"
+>
+  <label
+    class="govuk-label govuk-label--s app-label--inline govuk-!-margin-bottom-1"
+    id="filters-kind-label"
+    for="filters-kind"
+    data-testid="app-autocomplete-label"
+  >
     Kind
   </label>
 
 
 
 
-
-  <div id="app-autocomplete-filters-kind" class="app-autocomplete app-autocomplete--small app-autocomplete--inline"
-       data-js="app-autocomplete"
+  <div class="app-combobox app-combobox--small app-combobox--inline"
        data-testid="app-autocomplete"
   >
-    <div class="app-autocomplete__control">
+    <div class="app-combobox__control">
 
-        <select name="kind" id="filters-kind" class="govuk-select app-select" data-js="app-progressive-input" data-remove-password-widgets="true" data-testid="app-progressive-input" data-allow-reselection="true" >
-          <option value=""
-selected="selected">
-             - - select - - 
-          </option>
-          <option value="deployment"
->
-            Deployment
-          </option>
-          <option value="migration"
->
-            Update
-          </option>
-        </select>
 
-      <button class="app-autocomplete__chevron-button js-visible"
-              type="button"
-              tabindex="-1"
-              aria-owns="app-autocomplete-filters-kind-suggestions"
-              aria-label="Show"
-              data-js="app-chevron-button"
-              data-testid="app-chevron-button"
+      <select
+        name="kind"
+        id="filters-kind"
+        class="govuk-select app-select js-hidden"
+        data-testid="app-progressive-input"
+      >
+          <option value="" selected="selected">- - select - -</option>
+
+            <option
+              value="deployment"
+            >
+              Deployment
+            </option>
+            <option
+              value="migration"
+            >
+              Update
+            </option>
+      </select>
+
+      <input
+        id="app-combobox-filters-kind-input"
+        type="text"
+        value=""
+        class="govuk-input app-combobox__input js-visible"
+          placeholder=" - - select - - "
+        autocapitalize="none"
+        combobox="off"
+        role="combobox"
+        aria-controls="app-combobox-filters-kind-suggestions"
+        aria-combobox="list"
+        aria-expanded="false"
+        data-1p-ignore
+        data-lpignore="true"
+        autocomplete="off"
+      />
+
+
+
+      <button
+        id="app-combobox-filters-kind-chevron-button"
+        class="app-combobox__chevron-button js-visible"
+        type="button"
+        tabindex="-1"
+        aria-owns="app-combobox-filters-kind-suggestions"
+        aria-label="Show"
+        data-testid="app-chevron-button"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="app-icon app-chevron-icon" width="40" height="40"
      viewBox="0 -960 960 960"
@@ -781,12 +933,12 @@ selected="selected">
 
       </button>
 
-      <button class="app-autocomplete__clear-button"
-              type="button"
-              aria-hidden="true"
-              tabindex="-1"
-              data-js="app-autocomplete-clear-button"
-              data-testid="app-autocomplete-clear-button"
+      <button
+        id="app-combobox-filters-kind-clear-button"
+        class="app-combobox__clear-button"
+        type="button"
+        tabindex="-1"
+        data-testid="app-autocomplete-clear-button"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="app-cancel-icon"
      width="48"
@@ -802,46 +954,50 @@ selected="selected">
     </div>
 
     <ul
-      class="app-autocomplete__suggestions"
-      id="app-autocomplete-filters-kind-suggestions"
+      class="app-combobox__suggestions"
+      id="app-combobox-filters-kind-suggestions"
       aria-labelledby="filters-kind-label"
       aria-expanded="false"
       role="listbox"
-      data-js="app-autocomplete-suggestions"
-      data-testid="app-autocomplete-suggestions"></ul>
+      data-testid="app-autocomplete-suggestions"
+    >
+</ul>
   </div>
-  
 </div>
+</app-combobox>
 
     </div>
 
 
 
-      <p class="govuk-body-m govuk-!-margin-bottom-0 app-filters__clear-all">
+      <p class="govuk-body-m govuk-!-margin-bottom-0 app-filter-group__clear-all">
         <a href="/deployments/dev"
            class="govuk-link govuk-link--text-colour"
-           data-testid="app-filters-clear-all"
-           data-clear-all="clearFilters"
-           data-js="app-filters-clear-all">
+           data-testid="app-filters-clear-all">
           Clear all
         </a>
       </p>
 
-      <div class="app-filters__info" data-testid="app-filters-info">
+      <div class="app-filter-group__info" data-testid="app-filter-group-info">
       </div>
     </div>
 
       <input type="hidden" name="page" value="1" data-testid="app-filters-hidden-input-page">
       <input type="hidden" name="size" value="50" data-testid="app-filters-hidden-input-size">
 
-    <button type="submit" class="govuk-button app-button app-button--secondary js-hidden govuk-!-margin-top-2" data-module="govuk-button" data-testid="app-filters-submit-button" data-js="app-no-js-submit-button">
+    <noscript>
+      <button type="submit" class="govuk-button app-button app-button--secondary js-hidden govuk-!-margin-top-2" data-module="govuk-button" data-testid="app-filters-submit-button">
   Search
 </button>
+    </noscript>
   </fieldset>
 </form>
 
 
-  <div class="app-tabs" data-js="app-tabs">
+
+    <div id="results">
+
+  <div class="app-tabs">
     <ul class="app-tabs__list" data-testid="app-tabs-list" role="tablist" aria-label="Deployment tabs">
 
 
@@ -852,7 +1008,6 @@ selected="selected">
           <a id="tab-infra-dev"
              class="app-tabs__tab"
              href="/deployments/infra-dev?page=1&amp;size=50"
-             data-js="app-tab"
              role="tab"
              aria-controls="tab-panel-infra-dev"
              aria-selected="false"
@@ -869,7 +1024,6 @@ selected="selected">
           <a id="tab-management"
              class="app-tabs__tab"
              href="/deployments/management?page=1&amp;size=50"
-             data-js="app-tab"
              role="tab"
              aria-controls="tab-panel-management"
              aria-selected="false"
@@ -886,7 +1040,6 @@ selected="selected">
           <a id="tab-dev"
              class="app-tabs__tab"
              href="/deployments/dev?page=1&amp;size=50"
-             data-js="app-tab"
              role="tab"
              aria-controls="tab-panel-dev"
              aria-selected="true"
@@ -903,7 +1056,6 @@ selected="selected">
           <a id="tab-test"
              class="app-tabs__tab"
              href="/deployments/test?page=1&amp;size=50"
-             data-js="app-tab"
              role="tab"
              aria-controls="tab-panel-test"
              aria-selected="false"
@@ -920,7 +1072,6 @@ selected="selected">
           <a id="tab-perf-test"
              class="app-tabs__tab"
              href="/deployments/perf-test?page=1&amp;size=50"
-             data-js="app-tab"
              role="tab"
              aria-controls="tab-panel-perf-test"
              aria-selected="false"
@@ -937,7 +1088,6 @@ selected="selected">
           <a id="tab-prod"
              class="app-tabs__tab"
              href="/deployments/prod?page=1&amp;size=50"
-             data-js="app-tab"
              role="tab"
              aria-controls="tab-panel-prod"
              aria-selected="false"
@@ -954,64 +1104,63 @@ selected="selected">
              aria-labelledby="tab-dev"
              data-testid="app-tabs-panel">
       
-    <div data-xhr="deployments">
 
-      <article>
-        <table class="app-entity-table  app-entity-table--wide app-entity-table--inverse" data-testid="app-entity-table">
-          <thead class="app-entity-table__head" data-testid="app-entity-table-head">
-          <tr>
-            <th id="owner" scope="col"
-                class="app-entity-table__heading app-entity-table__cell--owned"
-                data-testid="app-entity-table-header-1"
-                aria-labelledby="owner">
-              <span id="owner" class="govuk-visually-hidden">owner</span>
-            </th>
-            <th id="service" scope="col"
-                class="app-entity-table__heading app-entity-table__heading--left-aligned"
-                data-testid="app-entity-table-header-2"
-                width="20%">
-              Service
-            </th>
-            <th id="version" scope="col"
-                class="app-entity-table__heading"
-                data-testid="app-entity-table-header-3"
-                width="10%">
-              Version
-            </th>
-            <th id="status" scope="col"
-                class="app-entity-table__heading"
-                data-testid="app-entity-table-header-4"
-                width="10%">
-              Status
-            </th>
-            <th id="kind" scope="col"
-                class="app-entity-table__heading"
-                data-testid="app-entity-table-header-5"
-                width="10%">
-              Kind
-            </th>
-            <th id="by" scope="col"
-                class="app-entity-table__heading"
-                data-testid="app-entity-table-header-6"
-                width="20%">
-              By
-            </th>
-            <th id="team" scope="col"
-                class="app-entity-table__heading"
-                data-testid="app-entity-table-header-7"
-                width="15%">
-              Team
-            </th>
-            <th id="started" scope="col"
-                class="app-entity-table__heading"
-                data-testid="app-entity-table-header-8"
-                width="20%">
-              Started
-            </th>
-          </tr>
-          </thead>
-          <tbody>
-            
+        <article>
+          <table class="app-entity-table  app-entity-table--wide app-entity-table--inverse" data-testid="app-entity-table">
+            <thead class="app-entity-table__head" data-testid="app-entity-table-head">
+            <tr>
+              <th id="owner" scope="col"
+                  class="app-entity-table__heading app-entity-table__cell--owned"
+                  data-testid="app-entity-table-header-1"
+                  aria-labelledby="owner">
+                <span id="owner" class="govuk-visually-hidden">owner</span>
+              </th>
+              <th id="service" scope="col"
+                  class="app-entity-table__heading app-entity-table__heading--left-aligned"
+                  data-testid="app-entity-table-header-2"
+                  width="20%">
+                Service
+              </th>
+              <th id="version" scope="col"
+                  class="app-entity-table__heading"
+                  data-testid="app-entity-table-header-3"
+                  width="10%">
+                Version
+              </th>
+              <th id="status" scope="col"
+                  class="app-entity-table__heading"
+                  data-testid="app-entity-table-header-4"
+                  width="10%">
+                Status
+              </th>
+              <th id="kind" scope="col"
+                  class="app-entity-table__heading"
+                  data-testid="app-entity-table-header-5"
+                  width="10%">
+                Kind
+              </th>
+              <th id="by" scope="col"
+                  class="app-entity-table__heading"
+                  data-testid="app-entity-table-header-6"
+                  width="20%">
+                By
+              </th>
+              <th id="team" scope="col"
+                  class="app-entity-table__heading"
+                  data-testid="app-entity-table-header-7"
+                  width="15%">
+                Team
+              </th>
+              <th id="started" scope="col"
+                  class="app-entity-table__heading"
+                  data-testid="app-entity-table-header-8"
+                  width="20%">
+                Started
+              </th>
+            </tr>
+            </thead>
+            <tbody>
+              
 
   <tr class="app-entity-table__row" data-testid="app-entity-table-row-1">
     <td></td>
@@ -1420,13 +1569,13 @@ selected="selected">
     </td>
   </tr>
 
-          </tbody>
-        </table>
+            </tbody>
+          </table>
 
-      </article>
-    </div>
+        </article>
 
     </section>
+    </div>
 
         </main>
       </div>

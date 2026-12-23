@@ -2,8 +2,6 @@ import { pagination } from '../../common/constants/pagination.js'
 import { getEnvironments } from '../../common/helpers/environments/get-environments.js'
 import upperFirst from 'lodash/upperFirst.js'
 
-const paginationParams = `?page=${pagination.page}&size=${pagination.size}`
-
 async function provideTabs(request, h) {
   const userSession = request.auth.credentials
   const response = request.response
@@ -14,14 +12,24 @@ async function provideTabs(request, h) {
     }
 
     response.source.context.tabDetails = {
-      label: 'Deployment tabs'
+      label: 'Deployment tabs',
+      enhancement: true
     }
 
     response.source.context.tabDetails.tabs = getEnvironments(
       userSession?.scope
     ).map((env) => ({
       isActive: request.path.startsWith(`/deployments/${env}`),
-      url: `/deployments/${env}${paginationParams}`,
+      url: request.routeLookup('deployments/{environment}', {
+        params: {
+          environment: env
+        },
+        query: {
+          ...request.query,
+          page: pagination.page,
+          size: pagination.size
+        }
+      }),
       label: `${upperFirst(env)}`
     }))
   }

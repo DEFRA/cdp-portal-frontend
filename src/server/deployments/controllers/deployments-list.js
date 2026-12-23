@@ -7,7 +7,6 @@ import upperFirst from 'lodash/upperFirst.js'
 import { buildPagination } from '../../common/helpers/build-pagination.js'
 import { allEnvironmentsOnlyForAdmin } from '../../common/helpers/ext/all-environments-only-for-admin.js'
 import { buildSuggestions } from '../../common/components/autocomplete/helpers/build-suggestions.js'
-import { provideFormValues } from '../helpers/ext/provide-form-values.js'
 import { decorateRollouts } from '../transformers/decorate-rollouts.js'
 import { fetchDeploymentFilters } from '../helpers/fetch/fetch-deployment-filters.js'
 import { deploymentToEntityRow } from '../transformers/deployment-to-entity-row.js'
@@ -18,15 +17,19 @@ import {
   userIdValidation
 } from '@defra/cdp-validation-kit'
 import { fetchServices } from '../../common/helpers/fetch/fetch-entities.js'
-import { getUserTeamsUnexpanded } from '#server/common/helpers/user/get-users-teams.js'
+import {
+  getUserTeamIds,
+  getUserTeamsUnexpanded
+} from '#server/common/helpers/user/get-users-teams.js'
 import { stringify } from 'qs'
+import { userIsAdminOrBetaTester } from '#server/common/helpers/user/user-is-admin-or-beta-tester.js'
+import { isXhr } from '#server/common/helpers/is-xhr.js'
 
 export const deploymentsListController = {
   options: {
     id: 'deployments/{environment}',
     ext: {
-      onPostAuth: [allEnvironmentsOnlyForAdmin],
-      onPostHandler: [provideFormValues]
+      onPostAuth: [allEnvironmentsOnlyForAdmin]
     },
     validate: {
       params: Joi.object({
@@ -34,9 +37,11 @@ export const deploymentsListController = {
       }),
       query: Joi.object({
         service: Joi.string().allow(''),
+        service_text: Joi.string().allow(''),
         user: userIdValidation.allow('').optional(),
         status: Joi.string().allow(''),
-        team: Joi.array().items(Joi.string()).single(),
+        teamId: Joi.array().items(Joi.string().allow('')).single(),
+        team: Joi.array().items(Joi.string().allow('')).single(), // Support old query name as well
         kind: Joi.string().allow(''),
         page: Joi.number(),
         size: Joi.number()
@@ -47,9 +52,23 @@ export const deploymentsListController = {
   handler: async (request, h) => {
     const userSession = request.auth.credentials
     const userScopes = userSession?.scope ?? []
-
-    const environment = request.params?.environment
+    const teamId = request.query.teamId ?? request.query.team // Support old query name as well
+    const isAdminOrBetaTester = userIsAdminOrBetaTester(userScopes)
+    const isAdmin = request.userIsAdmin()
+    const environment = request.params?.environment || 'dev'
     const formattedEnvironment = upperFirst(kebabCase(environment))
+
+    if (!teamId && !isXhr(request) && !isAdmin && isAdminOrBetaTester) {
+      const userTeamIds = getUserTeamIds(userScopes)
+      return h.redirect(
+        request.routeLookup('deployments/{environment}', {
+          params: {
+            environment
+          },
+          query: { teamId: userTeamIds }
+        })
+      )
+    }
 
     const {
       serviceFilters,
@@ -65,31 +84,32 @@ export const deploymentsListController = {
     const queryMatchesUserTeams = sameTeams(userTeams, queryTeams)
 
     let teamValue
+    if (!isAdminOrBetaTester) {
+      if (queryTeams.length > 1) {
+        teamValue = queryMatchesUserTeams ? 'my-teams' : 'selected-teams'
 
-    if (queryTeams.length > 1) {
-      teamValue = queryMatchesUserTeams ? 'my-teams' : 'selected-teams'
+        if (!queryMatchesUserTeams) {
+          teamFilters.splice(1, 0, {
+            value: 'selected-teams',
+            text: 'Selected Teams',
+            queryParams: {
+              team: queryTeams
+            }
+          })
+        }
+      } else {
+        teamValue = queryTeams[0]
+      }
 
-      if (!queryMatchesUserTeams) {
+      if (userTeams.length > 1) {
         teamFilters.splice(1, 0, {
-          value: 'selected-teams',
-          text: 'Selected Teams',
+          value: 'my-teams',
+          text: 'My Teams',
           queryParams: {
-            team: queryTeams
+            team: userTeams
           }
         })
       }
-    } else {
-      teamValue = queryTeams[0]
-    }
-
-    if (userTeams.length > 1) {
-      teamFilters.splice(1, 0, {
-        value: 'my-teams',
-        text: 'My Teams',
-        queryParams: {
-          team: userTeams
-        }
-      })
     }
 
     const deploymentsResponse = await fetchDeploymentsWithMigrations(
@@ -101,7 +121,7 @@ export const deploymentsListController = {
         service: request.query.service,
         user: request.query.user,
         status: request.query.status,
-        team: request.query.team,
+        team: teamId,
         kind: request.query.kind
       }
     )
@@ -125,9 +145,10 @@ export const deploymentsListController = {
       return rowBuilderMap[entity.kind](entity)
     }
     const entityRows = deploymentsWithTeams?.map(rowBuilder) ?? []
+
     // Only environments with change requests have a Change Record, and the list shows one environment
     const showChangeRecords = entityRows.some((row) => row.hasChangeRecord)
-    const isAdmin = request.userIsAdmin()
+
     const rows = entityRows.map((row) => ({
       ...row,
       showChangeRecords,
@@ -143,6 +164,8 @@ export const deploymentsListController = {
         text: 'Deployments and updates',
         intro: `${formattedEnvironment} microservice deployments and database updates`
       },
+      query: request.query,
+      isAdminOrBetaTester,
       serviceFilters,
       userFilters,
       statusFilters,

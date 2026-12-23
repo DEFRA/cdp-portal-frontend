@@ -26,14 +26,7 @@ export async function buildNavigation(request, userSession) {
       { arrayFormat: 'repeat', addQueryPrefix: true }
     )
   const deployServicePath = request.routeLookup('deploy-service')
-
-  const deploymentsPath =
-    request.routeLookup('deployments') +
-    // TODO: Stop doing this in nav
-    qs.stringify(
-      { team: teamIds },
-      { arrayFormat: 'repeat', addQueryPrefix: true }
-    )
+  const deploymentsPath = request.routeLookup('deployments')
 
   const createPath = request.routeLookup('create')
   const adminPath = request.routeLookup('admin')
