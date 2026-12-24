@@ -2,6 +2,7 @@ import { buildOptions } from '../../../common/helpers/options/build-options.js'
 import { fetchEntities } from '../../../common/helpers/fetch/fetch-entities.js'
 import { sortByName } from '../../../common/helpers/sort/sort-by-name.js'
 import { checkFeatureToggle } from '../../features/helpers/check-feature-toggle.js'
+import { entityStatuses } from '@defra/cdp-validation-kit/src/constants/entities.js'
 
 const decommissionFormController = {
   options: {
@@ -9,7 +10,7 @@ const decommissionFormController = {
     pre: [checkFeatureToggle]
   },
   handler: async (request, h) => {
-    const entities = await fetchEntities()
+    const entities = await fetchEntities({ status: entityStatuses.created })
 
     const entityNames =
       entities
@@ -20,7 +21,7 @@ const decommissionFormController = {
     const repositoriesOptions = buildOptions(entityNames)
 
     return h.view('admin/decommissions/views/decommission-form', {
-      pageTitle: 'Decommission Microservice, Test-Suite and Repository',
+      pageTitle: 'Decommission Microservices and Test-Suites',
       repositoriesOptions,
       splitPaneBreadcrumbs: [
         {
