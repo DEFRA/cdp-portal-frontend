@@ -9,7 +9,7 @@ const decommissionFormController = {
     pre: [checkFeatureToggle]
   },
   handler: async (request, h) => {
-    const entities = await fetchEntities()
+    const entities = await fetchEntities({ status: 'Created' })
 
     const entityNames =
       entities
@@ -20,7 +20,7 @@ const decommissionFormController = {
     const repositoriesOptions = buildOptions(entityNames)
 
     return h.view('admin/decommissions/views/decommission-form', {
-      pageTitle: 'Decommission Microservice, Test-Suite and Repository',
+      pageTitle: 'Decommission Microservices and Test-Suites',
       repositoriesOptions,
       splitPaneBreadcrumbs: [
         {
