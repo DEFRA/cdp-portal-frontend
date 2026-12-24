@@ -11,7 +11,8 @@ export const knownVulnerabilities = [
     query: {
       versionStart: '26.0.0',
       versionEnd: '26.15.0',
-      tag: 'latest'
+      tag: 'latest',
+      stage: 'runtime'
     }
   },
   {
@@ -23,7 +24,7 @@ export const knownVulnerabilities = [
       text: 'Advisory',
       href: 'https://github.com/alphagov/govuk-prototype-kit/security/advisories/GHSA-9vx8-m7qr-2fjm'
     },
-    query: { versionEnd: '13.20.6', tag: 'latest' }
+    query: { versionEnd: '13.20.6', tag: 'latest', stage: 'runtime' }
   },
   {
     id: 'govuk-prototype-kit-14',
@@ -34,7 +35,12 @@ export const knownVulnerabilities = [
       text: 'Advisory',
       href: 'https://github.com/alphagov/govuk-prototype-kit/security/advisories/GHSA-9vx8-m7qr-2fjm'
     },
-    query: { versionStart: '14.0.0', versionEnd: '14.0.4', tag: 'latest' }
+    query: {
+      versionStart: '14.0.0',
+      versionEnd: '14.0.4',
+      tag: 'latest',
+      stage: 'runtime'
+    }
   },
   {
     id: 'node-21-and-earlier',
