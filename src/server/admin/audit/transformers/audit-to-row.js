@@ -7,6 +7,7 @@ function tagMap(action) {
     case 'Granted':
       return 'govuk-tag--green'
     case 'Removed':
+    case 'Deleted':
       return 'govuk-tag--red'
     case 'TerminalAccess':
       return 'govuk-tag--blue'
@@ -22,7 +23,7 @@ function details(audit) {
     case 'Granted':
       return audit.details?.reason
     default:
-      return ''
+      return audit.details?.reason ?? ''
   }
 }
 
