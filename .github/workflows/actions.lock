@@ -5,18 +5,18 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/check-pull-request.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'actions/upload-artifact@v7'
         - 'defra/cdp-portal-journey-tests@main'
         - 'sonarsource/sonarqube-scan-action@v8.5.1'
     '.github/workflows/journey-tests.yml': []
     '.github/workflows/publish-hotfix.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'defra/cdp-build-action@main'
     '.github/workflows/publish.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.1.0'
+        - 'actions/setup-node@v7.2.0'
         - 'defra/cdp-build-action@main'
         - 'sonarsource/sonarqube-scan-action@v8.5.1'
 dependencies:
@@ -35,9 +35,9 @@ dependencies:
         commit: 'sha1-249970729cb0ef3589644e2896645e5dc5ba9c38'
         owner_id: 44036562
         repo_id: 189476904
-    'actions/setup-node@v7.1.0':
-        ref: 'v7.1.0'
-        commit: 'sha1-949feb2413d6458794dcd2491c4babbbce0c15c1'
+    'actions/setup-node@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
     'actions/upload-artifact@v7':
